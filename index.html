@@ -17,6 +17,9 @@
             --alert-bg: #fdf2f2;
             --alert-border: #de6b6b;
             --alert-text: #9b2c2c;
+            --info-blue-bg: #edf7fc;
+            --info-blue-border: #3182ce;
+            --info-blue-text: #1a4971;
             --text-main: #2d2b2a;
             --text-muted: #6e6963;
             --border-light: #e5dec9;
@@ -42,48 +45,57 @@
             text-align: center;
             padding: 2.2rem 1rem 1.5rem;
             box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        /* 頁籤選單 (Tab Navigation) - 單行橫向滑動設計，避免多行換行遮擋螢幕 */
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            color: var(--accent-soft);
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* 頁籤選單 (Tab Navigation) - 手機橫向滾動與點擊操作優化 */
         .tab-nav {
             display: flex;
             justify-content: flex-start;
             gap: 8px;
-            margin-top: 12px;
-            padding: 10px 4px;
-            flex-wrap: nowrap;
+            margin-top: 20px;
             overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none;
+            padding-bottom: 8px;
             position: sticky;
-            top: 0;
+            top: 10px;
             z-index: 100;
-            background: rgba(249, 246, 240, 0.95);
-            backdrop-filter: blur(6px);
-            border-bottom: 1px solid var(--border-light);
+            background: var(--bg-main);
+            scrollbar-width: none;
         }
 
         .tab-nav::-webkit-scrollbar {
             display: none;
         }
 
-        @media (min-width: 860px) {
-            .tab-nav {
-                justify-content: center;
-            }
-        }
-
         .tab-btn {
             background-color: #e2d9cc;
             color: var(--primary-dark);
             border: 1px solid var(--border-light);
-            padding: 8px 15px;
+            padding: 10px 18px;
             border-radius: 20px;
             font-weight: bold;
-            font-size: 0.9rem;
-            white-space: nowrap;
-            flex-shrink: 0;
+            font-size: 0.92rem;
             cursor: pointer;
+            white-space: nowrap;
             transition: all 0.3s ease;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            -webkit-tap-highlight-color: transparent;
         }
 
         .tab-btn:hover {
@@ -175,7 +187,33 @@
         }
 
         .alert-box li {
-            margin-bottom: 4px;
+            margin-bottom: 6px;
+        }
+
+        /* 電子票操作專屬提示盒 */
+        .epass-box {
+            background-color: var(--info-blue-bg);
+            border: 1px solid var(--info-blue-border);
+            border-left: 5px solid var(--info-blue-border);
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            color: var(--info-blue-text);
+        }
+
+        .epass-box h4 {
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+            color: #103252;
+        }
+
+        .epass-box ul {
+            padding-left: 20px;
+            font-size: 0.95rem;
+        }
+
+        .epass-box li {
+            margin-bottom: 6px;
         }
 
         /* 每日行程抬頭 */
@@ -226,6 +264,7 @@
             justify-content: center;
             font-size: 0.92rem;
             border-bottom: 1px solid var(--border-light);
+            text-align: center;
         }
 
         @media (min-width: 640px) {
@@ -253,6 +292,32 @@
 
         .highlight-important strong {
             color: #d97724;
+        }
+
+        /* 票券標籤徽章 */
+        .ticket-tag {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: bold;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+        .tag-pass {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .tag-buy {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .tag-ic {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
         }
 
         /* 地點超連結 */
@@ -285,17 +350,17 @@
             margin-bottom: 4px;
         }
 
-        /* 日文對照表格 */
+        /* 表格樣式 */
         .jp-table {
             width: 100%;
             border-collapse: collapse;
             margin-top: 10px;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
         }
 
         .jp-table th, .jp-table td {
             border: 1px solid var(--border-light);
-            padding: 8px 12px;
+            padding: 8px 10px;
             text-align: left;
         }
 
@@ -304,20 +369,32 @@
             color: var(--primary-dark);
         }
 
-        /* 分段小標題 */
-        .section-divider {
-            margin-top: 24px;
-            margin-bottom: 12px;
-            padding: 10px 16px;
-            background-color: #f0e6d9;
-            color: var(--primary-dark);
-            border-left: 5px solid var(--accent-warm);
-            border-radius: 6px;
-            font-weight: bold;
-            font-size: 1.08rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
+        /* 伴手禮卡片網格 */
+        .souvenir-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-top: 15px;
+        }
+        .souvenir-card {
+            background: var(--bg-main);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 15px;
+        }
+        .souvenir-card h4 {
+            color: var(--primary-earth);
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+            border-bottom: 1px dashed var(--border-light);
+            padding-bottom: 5px;
+        }
+        .souvenir-card ul {
+            padding-left: 18px;
+            font-size: 0.93rem;
+        }
+        .souvenir-card li {
+            margin-bottom: 6px;
         }
     </style>
 </head>
@@ -325,23 +402,24 @@
 
 <header>
     <h1>四國三日行程表（2026/12/10 - 12/12）</h1>
-    <p>關西機場進 ➔ 丸龜・高知 ➔ 松山道後・日出 ➔ 岡山離境</p>
+    <p>關西機場進 ➔ 丸龜・高知 ➔ 松山道後 ➔ 岡山漫步離境</p>
 </header>
 
-<div class="container" id="main-container">
+<div class="container">
 
-    <!-- 行程天數頁籤選單 -->
+    <!-- 行程天數頁籤選單 (手機可橫向滑動點擊) -->
     <div class="tab-nav">
-        <button class="tab-btn active" onclick="switchTab(event, 'overview')">📌 總覽與注意事項</button>
-        <button class="tab-btn" onclick="switchTab(event, 'day1')">Day 1 正案（丸龜・高知）</button>
-        <button class="tab-btn" onclick="switchTab(event, 'day1-backup')">Day 1 備案（晚到高知）</button>
-        <button class="tab-btn" onclick="switchTab(event, 'day2')">Day 2（高知・松山・道後）</button>
-        <button class="tab-btn" onclick="switchTab(event, 'day3')">Day 3（松山道後日出）</button>
-        <button class="tab-btn" onclick="switchTab(event, 'day3-backup')">Day 3 備案（丸龜城快閃）</button>
-        <button class="tab-btn" onclick="switchTab(event, 'jp-tools')">🗣️ 實用日文與清單</button>
+        <button class="tab-btn active" onclick="switchTab(this, 'overview')">📌 總覽與電子票指南</button>
+        <button class="tab-btn" onclick="switchTab(this, 'day1')">Day 1 正案（丸龜・高知）</button>
+        <button class="tab-btn" onclick="switchTab(this, 'day1-backup')">Day 1 備案</button>
+        <button class="tab-btn" onclick="switchTab(this, 'day2')">Day 2（高知・松山・道後）</button>
+        <button class="tab-btn" onclick="switchTab(this, 'day3')">Day 3（07:02松山➔岡山慢遊➔機場）</button>
+        <button class="tab-btn" onclick="switchTab(this, 'day3-backup')">Day 3 備案（丸龜城）</button>
+        <button class="tab-btn" onclick="switchTab(this, 'souvenirs')">🛍️ 伴手禮清單</button>
+        <button class="tab-btn" onclick="switchTab(this, 'jp-tools')">🗣️ 實用日文</button>
     </div>
 
-    <!-- 頁籤內容：總覽與注意事項 -->
+    <!-- 頁籤內容：總覽與電子票指南 -->
     <div id="overview" class="tab-content active">
         <div class="card">
             <h2 class="card-title">📌 航班資訊與住宿總覽</h2>
@@ -352,34 +430,99 @@
                     <p>正案入境時間：06:00 – 07:30</p>
                     <p>備案入境時間：10:00 抵達（班機晚到時啟動備案）</p>
                     <hr style="margin: 8px 0; border: 0; border-top: 1px dashed #ccc;">
-                    <p><strong>回程（12/12 週六）：</strong>台灣虎航 IT215 離境</p>
-                    <p>起飛時間：<strong>15:55</strong>（<a href="https://maps.google.com/?q=Okayama+Airport" target="_blank" class="map-link">岡山桃太郎空港 OKJ</a> ➔ 17:40 抵台）</p>
-                    <p>報到與關櫃：13:25 抵達報到（<strong>15:10 關櫃</strong>，15:45 登機截止）</p>
+                    <p><strong>回程（12/12 週六）：</strong>台灣虎航 離境</p>
+                    <p>起飛時間：<strong>15:25</strong>（<a href="https://maps.google.com/?q=Okayama+Airport" target="_blank" class="map-link">岡山機場 OKJ</a>）</p>
+                    <p>報到登機時間：13:30 – 15:25</p>
                 </div>
                 <div class="info-box">
                     <h4>🏨 飯店住宿資訊</h4>
-                    <p><strong>D1 住宿：</strong><a href="https://maps.google.com/?q=Dormy+Inn+Kochi" target="_blank" class="map-link">多美迎高知飯店 (Dormy Inn)</a></p>
+                    <p><strong>D1 住宿：</strong><a href="https://maps.google.com/?q=Dormy+Inn+Kochi" target="_blank" class="map-link">多美迎高知飯店 (Dormy Inn)</a>（鄰近超市買水果超方便）</p>
                     <p><strong>D2 住宿：</strong><a href="https://maps.google.com/?q=Toyoko+Inn+Matsuyama+Ichibancho" target="_blank" class="map-link">東橫INN 松山一番町</a></p>
-                    <p><strong>D3：</strong>道後溫泉看日出 ➔ 搭乘潮風 12 號往岡山機場搭機返台（亦可選擇 D3 丸龜城快閃備案）</p>
+                    <p><strong>D3：</strong>松山 07:02 出發 ➔ 岡山城／後樂園漫步 ➔ 岡山機場搭機返台</p>
                 </div>
             </div>
         </div>
 
         <div class="card">
-            <h2 class="card-title">⚠️ 交通購票、劃位與銜接注意事項</h2>
-            <div class="alert-box">
-                <h4>🚨 劃位與銜接 key points（請出發前核對時刻）：</h4>
+            <h2 class="card-title">📱 JR 四國 3 日券（已購電子票）實戰操作指南</h2>
+            <div class="epass-box">
+                <h4>🎫 電子票（QR Code 版）啟用與進出站規則：</h4>
                 <ul>
-                    <li><strong>車票圖例說明：</strong>JR四國周遊券（兒島以南可搭）；刷 ICOCA / Suica（伊予鐵道市內電車、岡山機場巴士可刷，JR 不能刷 IC）；另購（需另外買票）。</li>
-                    <li><strong>D1 岡山站補票：</strong>抵達岡山後，下至 2F 綠色售票機補買「岡山 ➔ 兒島」特急券（¥1,270）。</li>
-                    <li><strong>D1 特急南風號（岡山/丸龜➔高知）：</strong>劃位務必選<strong>左側（D/E 席）</strong>，可觀賞大步危與吉野川溪谷景色。</li>
-                    <li><strong>D2 高速巴士 Whale Express：</strong>11:50 播磨屋橋出發，請預先確認是否需提前預約劃位。</li>
-                    <li><strong>D3 特急潮風 12 號（しおかぜ 12 号）：</strong>09:15 松山站 1 號月台發車，<strong>務必搭乘 1 至 5 號車廂</strong>（宇多津站會與高松車廂分離）。</li>
-                    <li><strong>D3 岡山站補票與轉乘：</strong>12:11 抵達岡山站 6 號月台，持四國周遊券需走 2 樓人工改札口補繳「兒島至岡山」車資（¥1,270）；建議 12:35 前至西口 21 號月台排隊搭機場巴士。</li>
-                    <li><strong>D3 岡山機場提醒：</strong>超過 100ml 的白桃果凍等液體伴手禮務必先託運，虎航 IT215 <strong>15:10 關櫃</strong>。</li>
-                    <li><strong>D3 丸龜城備案風險：</strong>若採用丸龜快閃備案，時間緊湊，務必準時搭上回岡山列車以免錯過機場巴士。</li>
+                    <li><strong>何時啟用（Activate）：</strong>請於 <strong>12/10（Day 1）準備進入兒島以南（或丸龜站出站）時</strong>再點擊啟用，一旦啟用即開始計算連續 3 天（12/10 – 12/12），<strong>切勿提前一天按啟用</strong>。</li>
+                    <li><strong>動態 QR Code 規定：</strong>過閘門與查票時需保持網路連線、調高螢幕亮度開啟即時網頁（<strong>不接受截圖</strong>）。隨身請務必攜帶行動電源。</li>
+                    <li><strong>進出站方式：</strong>主要車站（丸龜、高知、JR松山）有 QR Code 掃描閘門可直接感應；若遇無掃描機的閘門或<strong>跨區路段（岡山 ⇄ 兒島）</strong>，請走<strong>人工通道</strong>同時出示「手機電子票」與「紙本補票券」。</li>
+                    <li><strong>座位與劃位規定：</strong>電子票含「普通車自由席」（建議提早 15 分鐘排隊選<strong>左側 D/E 席</strong>看海景與溪谷）；若想搭指定席，可持電子票與護照至 JR 四國主要車站綠色窗口加購外國人專用指定席回數券（4張 ¥1,200）。</li>
                 </ul>
             </div>
+
+            <div class="alert-box">
+                <h4>🚨 跨區補票與路面電車「刷卡差異」重點提醒：</h4>
+                <ul>
+                    <li><strong>【D1 補票】岡山 ➔ 兒島（¥1,270）：</strong>抵達岡山站後，先至 2F 綠色售票機買好「岡山 ➔ 兒島」紙本乘車券＋自由席特急券，直接放入自動閘門進站。</li>
+                    <li><strong>【D3 補票】兒島 ➔ 岡山（¥1,270）：</strong>早上 06:35 到 JR 松山站時，先在綠色窗口／售票機買好「兒島 ➔ 岡山」紙本車票，進松山站掃手機 QR Code，到岡山站走人工通道出示兩者直接出站（免排隊精算補票，省時間逛岡山！）。</li>
+                    <li><strong>【D2 高知路面電車】土佐電交通：</strong>✅ <strong>可用電子周遊券</strong>（下車向司機出示手機動態畫面即可）。</li>
+                    <li><strong>【D2-D3 松山路面電車】伊予鐵道：</strong>❌ <strong>不可用周遊券！</strong>（2026/3/7 起已退出周遊券範圍），往返道後溫泉與 JR 松山站請直接<strong>刷 ICOCA</strong>。</li>
+                    <li><strong>【D3 岡山觀光底線】</strong>11:50 前必須離開岡山城／後樂園景區返回車站；若 10:30 仍未抵達岡山，則僅在岡山站周邊商場採買。</li>
+                </ul>
+            </div>
+
+            <h3 style="font-size: 1.05rem; color: var(--primary-dark); margin: 16px 0 8px;">📊 全程各段交通票券對照速查表</h3>
+            <table class="jp-table">
+                <thead>
+                    <tr>
+                        <th>天數</th>
+                        <th>移動區間</th>
+                        <th>票券使用方式</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>D1</td>
+                        <td>關西機場 ➔ 新大阪 ➔ 岡山</td>
+                        <td><span class="ticket-tag tag-buy">另購車票</span> JR 西日本 Haruka ＋ 新幹線</td>
+                    </tr>
+                    <tr>
+                        <td>D1</td>
+                        <td>岡山 ➔ 兒島（特急南風號）</td>
+                        <td><span class="ticket-tag tag-buy">補票 ¥1,270</span> 岡山站事先買紙本自由席券進站</td>
+                    </tr>
+                    <tr>
+                        <td>D1</td>
+                        <td>兒島 ➔ 丸龜 ➔ 高知</td>
+                        <td><span class="ticket-tag tag-pass">JR 四國電子票</span> 兒島以南直接適用（免下車）</td>
+                    </tr>
+                    <tr>
+                        <td>D2</td>
+                        <td>高知市區路面電車（土佐電）</td>
+                        <td><span class="ticket-tag tag-pass">JR 四國電子票</span> 下車出示手機動態 QR 畫面</td>
+                    </tr>
+                    <tr>
+                        <td>D2</td>
+                        <td>高知 ➔ 松山（高速巴士）</td>
+                        <td><span class="ticket-tag tag-buy">另購車票</span> Whale Express（建議提前預約）</td>
+                    </tr>
+                    <tr>
+                        <td>D2-D3</td>
+                        <td>松山市區路面電車（伊予鐵道）</td>
+                        <td><span class="ticket-tag tag-ic">刷 ICOCA</span> 2026/3/7起不適用周遊券</td>
+                    </tr>
+                    <tr>
+                        <td>D3</td>
+                        <td>JR 松山（07:02）➔（丸龜）➔ 兒島</td>
+                        <td><span class="ticket-tag tag-pass">JR 四國電子票</span> 松山站掃 QR Code 進站</td>
+                    </tr>
+                    <tr>
+                        <td>D3</td>
+                        <td>兒島 ➔ 岡山（特急潮風號）</td>
+                        <td><span class="ticket-tag tag-buy">補票 ¥1,270</span> 建議早上在松山站先買好紙本券</td>
+                    </tr>
+                    <tr>
+                        <td>D3</td>
+                        <td>岡山站 ➔ 岡山機場（巴士）</td>
+                        <td><span class="ticket-tag tag-buy">另購車票</span> 岡山站西口售票機購票或刷 IC 卡</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
     </div>
 
@@ -395,76 +538,62 @@
                 <div class="time-badge">06:00 – 07:30</div>
                 <div class="timeline-content">
                     <strong><a href="https://maps.google.com/?q=Kansai+International+Airport" target="_blank" class="map-link">關西國際機場</a> 入境通關</strong>
-                    <p>辦理入境、領行李、購買 Haruka 車票。（班機晚到則改搭下一班，後續順延）</p>
+                    <p>辦理入境、領行李、購買 Haruka 車票。</p>
                 </div>
             </div>
-
             <div class="timeline-item">
                 <div class="time-badge">07:27 左右</div>
                 <div class="timeline-content">
-                    <strong>特急 Haruka</strong>：關西機場 ➔ <a href="https://maps.google.com/?q=Shin-Osaka+Station" target="_blank" class="map-link">新大阪站</a>（約 50 分鐘；可視情況提早搭更早班次，待確認）
+                    <strong>特急 Haruka</strong>：關西機場 ➔ <a href="https://maps.google.com/?q=Shin-Osaka+Station" target="_blank" class="map-link">新大阪站</a> <span class="ticket-tag tag-buy">另購車票</span>
                 </div>
             </div>
-
             <div class="timeline-item">
                 <div class="time-badge">09:41 – 10:25</div>
                 <div class="timeline-content">
-                    <strong>新幹線 Nozomi 9 號</strong>：新大阪 ➔ <a href="https://maps.google.com/?q=Okayama+Station" target="_blank" class="map-link">岡山站</a>（約 45 分鐘，需另購票，待確認）
+                    <strong>新幹線 Nozomi 9 號</strong>：新大阪 ➔ <a href="https://maps.google.com/?q=Okayama+Station" target="_blank" class="map-link">岡山站</a> <span class="ticket-tag tag-buy">另購車票</span>
                 </div>
             </div>
-
             <div class="timeline-item">
                 <div class="time-badge">10:25 – 11:00</div>
                 <div class="timeline-content">
                     <div class="highlight-important">
-                        <strong>⚠️ 補票提醒：</strong>至岡山站 2F 綠色售票機補買「岡山 ➔ 兒島」特急券（¥1,270），並採買車上點心。
+                        <strong>⚠️ 跨區補票與電子票啟用步驟：</strong><br>
+1. 至岡山站 2F 綠色售票機買好<strong>「岡山 ➔ 兒島」紙本車票（¥1,270）</strong>，將紙本票放入自動閘門進站。<br>
+2. 準備進入兒島站時，於手機點擊<strong>啟用（Activate）JR 四國 3 日電子票</strong>。
                     </div>
                 </div>
             </div>
-
             <div class="timeline-item">
                 <div class="time-badge">11:05 – 11:46</div>
                 <div class="timeline-content">
-                    <strong>特急南風 7 號</strong>：岡山 ➔ <a href="https://maps.google.com/?q=Marugame+Station" target="_blank" class="map-link">丸龜站</a>（兒島以南可使用 JR四國周遊券，待確認）
+                    <strong>特急南風 7 號</strong>：岡山 ➔ <a href="https://maps.google.com/?q=Marugame+Station" target="_blank" class="map-link">丸龜站</a> <span class="ticket-tag tag-pass">兒島以南用電子票</span>
                 </div>
             </div>
-
             <div class="timeline-item">
                 <div class="time-badge">11:50 – 13:40</div>
                 <div class="timeline-content">
-                    <strong>丸龜快閃（行李寄放 <a href="https://maps.google.com/?q=Marugame+Station" target="_blank" class="map-link">丸龜車站</a> 寄物櫃）</strong>
+                    <strong>丸龜快閃（車站寄物）</strong>
                     <ul class="item-details">
-                        <li><strong>11:50–12:30</strong> 享用讚岐烏龍麵午餐。</li>
-                        <li><strong>12:35–13:25</strong> 散步至 <a href="https://maps.google.com/?q=Marugame+Castle" target="_blank" class="map-link">丸龜城</a> 登頂參觀（坡陡，注意步行體力與時間）。</li>
-                        <li><strong>13:40</strong> 返回丸龜站取行李進站。</li>
+                        <li>11:50–12:30 享用讚岐烏龍麵午餐。</li>
+                        <li>12:35–13:25 散步至 <a href="https://maps.google.com/?q=Marugame+Castle" target="_blank" class="map-link">丸龜城</a> 登頂參觀。</li>
                     </ul>
-                    <div class="highlight-important">
-                        <strong>⚠️ 時間提示：</strong>丸龜時間緊湊，若時間耽誤可彈性改搭 14:54 的南風號。
-                    </div>
                 </div>
             </div>
-
             <div class="timeline-item">
                 <div class="time-badge">13:54 左右起</div>
                 <div class="timeline-content">
-                    <strong>特急南風號</strong>：丸龜 ➔ <a href="https://maps.google.com/?q=Kochi+Station" target="_blank" class="map-link">高知站</a>（車程約 2 小時，若錯過可改搭 14:54 班次）
+                    <strong>特急南風號</strong>：丸龜 ➔ <a href="https://maps.google.com/?q=Kochi+Station" target="_blank" class="map-link">高知站</a> <span class="ticket-tag tag-pass">電子票掃碼進出</span>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;">自由席提早排隊選<strong>右側（A 席）</strong>觀賞大步危與吉野川峽谷風光。</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-badge">18:00 – 21:00</div>
+                <div class="timeline-content">
+                    入住 <a href="https://maps.google.com/?q=Dormy+Inn+Kochi" target="_blank" class="map-link">多美迎高知飯店</a>，逛 <a href="https://maps.google.com/?q=Hirome+Market" target="_blank" class="map-link">弘人市場</a> 晚餐。
                     <div class="highlight-important">
-                        <strong>💡 劃位指定：</strong>劃位請選<strong>左側（D/E 席）</strong>，可觀賞大步危與吉野川景色。
+                        🛒 <strong>高知買水果推薦：</strong><br>
+- <strong><a href="https://maps.google.com/?q=イオンモール高知" target="_blank" class="map-link">永旺夢樂城高知 (AEON Mall Kochi)</a></strong> 或高知市區超商／弘人市場附近生鮮超商。高知產的柑橘類（如柚子、小夏蜜柑）非常有名，晚間去超市常有切片水果折價！
                     </div>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">約 15:50 – 17:30</div>
-                <div class="timeline-content">
-                    抵達高知，前往 <a href="https://maps.google.com/?q=Dormy+Inn+Kochi" target="_blank" class="map-link">多美迎高知飯店 (Dormy Inn)</a> Check-in 與休息。
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">18:00 – 20:30</div>
-                <div class="timeline-content">
-                    前往 <a href="https://maps.google.com/?q=Hirome+Market" target="_blank" class="map-link">弘人市場</a> 品嚐炙燒鰹魚，飯後逛 <a href="https://maps.google.com/?q=mont-bell+Kochi" target="_blank" class="map-link">Mont-bell 高知店</a>，回飯店泡湯。
                 </div>
             </div>
         </div>
@@ -473,77 +602,24 @@
     <!-- 頁籤內容：Day 1 備案 -->
     <div id="day1-backup" class="tab-content">
         <div class="day-header" style="background: linear-gradient(135deg, #c0392b, #78281f);">
-            <span>DAY 1 備案（10:00 抵達關西機場）：直達高知（不去丸龜）</span>
+            <span>DAY 1 備案（10:00 抵達）：直達高知</span>
             <span>備用方案</span>
         </div>
-
         <div class="timeline">
             <div class="timeline-item">
-                <div class="time-badge">10:00 – 11:00</div>
-                <div class="timeline-content">
-                    <strong><a href="https://maps.google.com/?q=Kansai+International+Airport" target="_blank" class="map-link">關西國際機場</a> 通關</strong>
-                    <p>入境、領行李、買 Haruka 車票（可預先完成 Visit Japan Web 填寫以加速通關）。</p>
-                </div>
+                <div class="time-badge">10:00 – 13:35</div>
+                <div class="timeline-content">關西機場通關 ➔ 搭 Haruka 至新大阪 ➔ 轉新幹線至岡山站 <span class="ticket-tag tag-buy">另購車票</span>。</div>
             </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">11:10 左右</div>
-                <div class="timeline-content">
-                    <strong>特急 Haruka</strong>：關西機場 ➔ <a href="https://maps.google.com/?q=Shin-Osaka+Station" target="_blank" class="map-link">新大阪站</a>（約 50 分鐘，待確認）
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">約 12:20</div>
-                <div class="timeline-content">
-                    新大阪站轉乘，採買鐵道便當帶上新幹線享用。
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">約 12:50 左右</div>
-                <div class="timeline-content">
-                    <strong>新幹線</strong>：新大阪 ➔ <a href="https://maps.google.com/?q=Okayama+Station" target="_blank" class="map-link">岡山站</a>（約 45 分鐘，需另購票）
-                </div>
-            </div>
-
             <div class="timeline-item">
                 <div class="time-badge">13:35 – 13:50</div>
                 <div class="timeline-content">
-                    <div class="highlight-important">
-                        <strong>⚠️ 務必先辦：</strong>岡山站 2F 綠色售票機補買「岡山 ➔ 兒島」特急券（¥1,270），務必先辦。
-                    </div>
+                    岡山站 2F 綠色售票機補買<strong>「岡山 ➔ 兒島」紙本車票（¥1,270）</strong>進站，並啟用 JR 四國電子票。
                 </div>
             </div>
-
             <div class="timeline-item">
-                <div class="time-badge">約 14:00 – 14:30 起</div>
+                <div class="time-badge">14:00 後</div>
                 <div class="timeline-content">
-                    <strong>特急南風號</strong>：岡山 ➔ <a href="https://maps.google.com/?q=Kochi+Station" target="_blank" class="map-link">高知站</a>（車程約 2.5 小時，兒島以南用周遊券，岡山➔兒島另購；劃位靠左側；大步危約 15:30-16:00 經過）
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">約 17:00 抵達</div>
-                <div class="timeline-content">
-                    抵達高知，前往 <a href="https://maps.google.com/?q=Dormy+Inn+Kochi" target="_blank" class="map-link">多美迎高知飯店</a> Check-in。
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">18:00 – 20:30</div>
-                <div class="timeline-content">
-                    弘人市場晚餐、逛 Mont-bell、返回飯店泡湯。
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">🚨 極端備案</div>
-                <div class="timeline-content">
-                    <ul class="item-details">
-                        <li><strong>錯過一班南風號：</strong>改搭下一班，約 17:30–18:00 抵達高知，晚餐壓縮至 1 小時。</li>
-                        <li><strong>最壞情況（17:30 後才到岡山）：</strong>考慮在岡山住一晚，D2 改搭早班車前往高知（待確認）。</li>
-                    </ul>
+                    搭特急南風號直奔高知站 <span class="ticket-tag tag-pass">兒島以南用電子票</span>，約 17:00 抵達 Check-in 後逛弘人市場與附近超商買新鮮水果。
                 </div>
             </div>
         </div>
@@ -555,239 +631,107 @@
             <span>DAY 2（12/11 週五）：高知 ➔ 松山 ➔ 道後溫泉</span>
             <span>宿：東橫INN 松山一番町</span>
         </div>
-
         <div class="timeline">
             <div class="timeline-item">
-                <div class="time-badge">07:45 – 08:45</div>
+                <div class="time-badge">07:45 – 10:30</div>
                 <div class="timeline-content">
-                    早餐：前往高知老字號純喫茶 <a href="https://maps.google.com/?q=Lamp+Kochi" target="_blank" class="map-link">珈琲屋らんぷ (Lamp)</a> 享用朝食（營業時間請確認）。
+                    <a href="https://maps.google.com/?q=Lamp+Kochi" target="_blank" class="map-link">咖啡屋らんぷ</a> 朝食 ➔ 參訪 <a href="https://maps.google.com/?q=Kochi+Castle" target="_blank" class="map-link">高知城 🏯</a>（市區電車出示 <span class="ticket-tag tag-pass">JR電子票</span> 免費）。
                 </div>
             </div>
-
             <div class="timeline-item">
-                <div class="time-badge">09:00 – 10:30</div>
+                <div class="time-badge">11:50 – 14:30</div>
                 <div class="timeline-content">
-                    參訪 <a href="https://maps.google.com/?q=Kochi+Castle" target="_blank" class="map-link">高知城 🏯</a>：完整參觀現存天守。
+                    搭乘<strong>高速巴士 Whale Express</strong>：播磨屋橋 ➔ 大街道 <span class="ticket-tag tag-buy">另購車票</span>。
                 </div>
             </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">10:30 – 11:30</div>
-                <div class="timeline-content">
-                    散步至 <a href="https://maps.google.com/?q=Harimayabashi" target="_blank" class="map-link">播磨屋橋</a>，午餐：<a href="https://maps.google.com/?q=熟成麺+宴" target="_blank" class="map-link">熟成麵 宴</a>（開店時間請確認；備案為車站便當）。
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">11:50 左右起</div>
-                <div class="timeline-content">
-                    <strong>高速巴士 Whale Express</strong>：播磨屋橋 ➔ <a href="https://maps.google.com/?q=Okaido+Station" target="_blank" class="map-link">大街道</a>（車程約 2.5 小時，需另購票，請確認是否需預約）。
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">約 14:30</div>
-                <div class="timeline-content">
-                    至 <a href="https://maps.google.com/?q=Toyoko+Inn+Matsuyama+Ichibancho" target="_blank" class="map-link">東橫INN 松山一番町</a> 辦理行李寄放。
-                </div>
-            </div>
-
             <div class="timeline-item">
                 <div class="time-badge">14:40 – 16:00</div>
                 <div class="timeline-content">
-                    前往 <a href="https://maps.google.com/?q=Matsuyama+Castle" target="_blank" class="map-link">松山城 🏯</a>（搭乘纜車/空中吊椅上山，待確認）。
+                    東橫INN 寄行李 ➔ <a href="https://maps.google.com/?q=Matsuyama+Castle" target="_blank" class="map-link">松山城 🏯</a> 參觀。
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-badge">16:05 – 21:00</div>
+                <div class="timeline-content">
+                    搭路面電車前往道後溫泉 <span class="ticket-tag tag-ic">刷 ICOCA</span> ➔ 伊佐爾波神社 ➔ 道後商店街與溫泉本館。
                     <div class="highlight-important">
-                        <strong>⚠️ 注意事項：</strong>天守最後入場約 16:00，建議 15:30 開始下山。若巴士晚於 14:40 抵達，松山城只參觀天守。
+                        🛒 <strong>愛媛松山買水果推薦（愛媛是柑橘王國！）：</strong><br>
+- <strong><a href="https://maps.google.com/?q=Matsuyama+Mitsukoshi" target="_blank" class="map-link">松山三越百貨 B1 超市</a></strong>（在大街道站旁，步行即達）：有販售高品質、精選產地的高級蜜柑與當季美味切片水果。<br>
+- <strong><a href="https://maps.google.com/?q=Fuji+Grand+Matsuyama" target="_blank" class="map-link">Fuji Grand 松山店 (フジグラン松山)</a></strong> 或松山市區大型超市：在地人愛逛的大型超市，各種品種的愛媛蜜柑（紅マドンナ、溫州蜜柑等）、平價蘋果與草莓選擇極多又新鮮！
                     </div>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">16:05 – 16:35</div>
-                <div class="timeline-content">
-                    搭乘路面電車前往道後溫泉區域（可刷 ICOCA）。
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">16:40 – 17:00</div>
-                <div class="timeline-content">
-                    攀登 <a href="https://maps.google.com/?q=Isaniwa+Shrine" target="_blank" class="map-link">伊佐爾波神社</a> 135 階石階觀賞夕陽。
-                    <div class="highlight-important">
-                        <strong>💡 日落時間：</strong>冬季日落約 17:00；若巴士晚於 14:40 到達，松山城只上天守。
-                    </div>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">17:30 – 19:30</div>
-                <div class="timeline-content">
-                    逛 <a href="https://maps.google.com/?q=Dogo+Onsen+Shopping+Street" target="_blank" class="map-link">道後商店街</a>、<a href="https://maps.google.com/?q=Dogo+Onsen+Honkan" target="_blank" class="map-link">道後溫泉本館</a> 泡湯與享用晚餐。
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">20:00 之後</div>
-                <div class="timeline-content">
-                    搭乘路面電車返回大街道（可刷 ICOCA），入住飯店休息。
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- 頁籤內容：Day 3 正案 -->
+    <!-- 頁籤內容：Day 3（07:02 松山出發 ➔ 岡山走走 ➔ 岡山機場） -->
     <div id="day3" class="tab-content">
         <div class="day-header">
-            <span>DAY 3（12/12 週六）：道後日出 ➔ 岡山機場 ✈️ 返台</span>
-            <span>定案（15:55 虎航 IT215 起飛）</span>
+            <span>DAY 3（12/12 週六）：松山 07:02 ➔ 岡山漫步 ➔ 岡山機場 ✈️ 返台</span>
+            <span>天氣不佳取消日出・提早逛岡山</span>
         </div>
 
-        <div class="section-divider">🌅 清晨日出與飯店早餐（06:10 - 08:15）</div>
         <div class="timeline">
             <div class="timeline-item">
-                <div class="time-badge">06:10</div>
+                <div class="time-badge">06:15 – 06:50</div>
                 <div class="timeline-content">
-                    <strong><a href="https://maps.google.com/?q=Toyoko+Inn+Matsuyama+Ichibancho" target="_blank" class="map-link">東橫INN 松山一番町</a> 輕裝步行出發</strong>
-                    <p>行李先留在房間，穿好防風保暖衣物並自備小毛巾（泡免費足湯擦腳用）。沿路面電車軌道（縣道 187 號）往「上一萬」、道後溫泉方向直走，步行約 25 至 30 分鐘。</p>
+                    <strong>東橫INN 退房前往 JR 松山站</strong>
+                    <ul class="item-details">
+                        <li>清晨天氣不優取消道後日出行程，睡飽整裝後於大街道搭路面電車至 <a href="https://maps.google.com/?q=Matsuyama+Station" target="_blank" class="map-link">JR 松山站</a> <span class="ticket-tag tag-ic">刷 ICOCA</span>。</li>
+                        <li>抵達車站後，先在綠色窗口／售票機買好<strong>「兒島 ➔ 岡山」補票券（¥1,270）</strong>，再掃手機 QR Code 進站。</li>
+                    </ul>
                 </div>
             </div>
 
             <div class="timeline-item">
-                <div class="time-badge">06:40</div>
+                <div class="time-badge">07:02 – 09:41</div>
                 <div class="timeline-content">
-                    <strong>抵達道後溫泉區與空中散步道</strong>
-                    <p>先在無人的 <a href="https://maps.google.com/?q=Dogo+Onsen+Honkan" target="_blank" class="map-link">道後溫泉本館</a> 前拍清晨微光照片，接著走上本館旁的 <a href="https://maps.google.com/?q=Dogo+Onsen+Sora+no+Sanpomichi" target="_blank" class="map-link">道後溫泉空中散步道（空の散歩道）</a>，一邊泡免費足湯暖腳、一邊等待日出。</p>
+                    <strong>特急しおかぜ 6 號（潮風號）</strong>：JR 松山站 ➔ <a href="https://maps.google.com/?q=Okayama+Station" target="_blank" class="map-link">岡山站</a> <span class="ticket-tag tag-pass">松山➔兒島用電子票</span> <span class="ticket-tag tag-buy">兒島➔岡山補票</span>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;">提早約 15 分鐘至月台排隊，自由席建議坐<strong>左側（D/E 席）</strong>，經過瀨戶大橋時可遠眺瀨戶內海景致。</p>
                 </div>
             </div>
 
             <div class="timeline-item">
-                <div class="time-badge">07:05 – 07:18</div>
+                <div class="time-badge">09:41 – 10:00</div>
                 <div class="timeline-content">
-                    <strong>欣賞道後溫泉日出</strong>
-                    <p>07:05 為松山市理論日出時間，約 07:15 太陽越過東側山稜線照亮本館屋頂。</p>
+                    <strong>抵達岡山站・人工通道出站＆寄放行李</strong>
+                    <p>出站時走<strong>人工通道</strong>同時出示「手機電子票」與「兒島➔岡山紙本補票券」，隨即將行李寄放於岡山站置物櫃。</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="time-badge">10:00 – 11:50</div>
+                <div class="timeline-content">
+                    <strong>岡山城＆後樂園悠閒走走（約 1 小時 50 分）</strong>
+                    <ul class="item-details">
+                        <li>搭岡山路面電車（東山線至「城下」站，刷 ICOCA）或沿桃太郎大通散步前往 <a href="https://maps.google.com/?q=Okayama+Castle" target="_blank" class="map-link">岡山城 🏯</a> 參觀漆黑天守閣。</li>
+                        <li>時間充裕可順遊一橋之隔的日本三大名園 <a href="https://maps.google.com/?q=Okayama+Korakuen" target="_blank" class="map-link">岡山後樂園</a> 散步拍照，或逛逛 <a href="https://maps.google.com/?q=Omotecho+Shopping+Street+Okayama" target="_blank" class="map-link">表町商店街</a> 感受在地氛圍。</li>
+                    </ul>
                     <div class="highlight-important">
-                        <strong>⏰ 時間提醒：</strong>拍完照後請於 <strong>07:20</strong> 準時下山走到車站。
+                        <strong>⚠️ 嚴格時間底線：</strong>最晚 <strong>11:50</strong> 必須離開景區搭車返回岡山站，預留充足午餐與採買時間！
                     </div>
                 </div>
             </div>
 
             <div class="timeline-item">
-                <div class="time-badge">07:25</div>
+                <div class="time-badge">12:00 – 12:45</div>
                 <div class="timeline-content">
-                    <strong>搭乘市內電車返回飯店</strong>
-                    <p>於「<a href="https://maps.google.com/?q=Dogo+Onsen+Station" target="_blank" class="map-link">道後溫泉站</a>」搭乘伊予鐵道市內電車返回「勝山町站」（車程約 10 分鐘，刷 IC 卡 230 日圓 / 現金 250 日圓），07:35 抵達飯店。</p>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">07:35 – 08:10</div>
-                <div class="timeline-content">
-                    <strong>悠閒享用免費早餐與退房</strong>
-                    <p>回到東橫INN 享用免費自助早餐（有充足的 40 分鐘用餐與整理行李時間），辦理退房後步行 1 分鐘至門口的「<a href="https://maps.google.com/?q=Katsuyamacho+Station" target="_blank" class="map-link">勝山町站</a>」。</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="section-divider">🚄 前往松山車站＆逛新商場（08:10 - 09:15）</div>
-        <div class="timeline">
-            <div class="timeline-item">
-                <div class="time-badge">08:10</div>
-                <div class="timeline-content">
-                    <strong>搭乘市內電車前往 JR 松山站</strong>
-                    <p>認明車頭顯示 <strong>「5 JR松山駅前」</strong> 的伊予鐵道市內電車 5 系統，車程約 15 至 20 分鐘。</p>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">08:30 – 09:10</div>
-                <div class="timeline-content">
-                    <strong><a href="https://maps.google.com/?q=JR+Matsuyama+Station" target="_blank" class="map-link">JR 松山站</a> 逛新商場（預留 20 分鐘）</strong>
-                    <p>抵達高架化後的 JR 松山站，逛「<a href="https://maps.google.com/?q=JR松山駅だんだん通り" target="_blank" class="map-link">JR松山駅だんだん通り</a>」採買一六蛋糕捲、母惠夢、愛媛柑橘果汁或咖啡，並於 <strong>08:50</strong> 前進站前往 1 號月台候車。</p>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">09:15</div>
-                <div class="timeline-content">
-                    <strong>搭乘特急「潮風 12 號（しおかぜ 12 号）」</strong>
-                    <p>於 JR 松山站 1 號月台發車直達岡山。</p>
+                    <strong>返回岡山站・採買便當、伴手禮並領取行李</strong>
                     <div class="highlight-important">
-                        <strong>⚠️ 車廂提醒：</strong>請務必確認搭乘 <strong>1 至 5 號車廂</strong>，途中宇多津站會與高松方向車廂分離！
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="section-divider">✈️ 岡山轉乘巴士＆返台搭機（12:11 - 15:55）</div>
-        <div class="timeline">
-            <div class="timeline-item">
-                <div class="time-badge">12:11</div>
-                <div class="timeline-content">
-                    <strong>抵達 <a href="https://maps.google.com/?q=Okayama+Station" target="_blank" class="map-link">JR 岡山站</a></strong>
-                    <p>停靠岡山站 6 號月台。</p>
-                    <div class="highlight-important">
-                        <strong>💳 補票方式：</strong>若持四國鐵路周遊券，需走 <strong>2 樓人工改札口</strong>出示周遊券並補繳「兒島至岡山」區間車資（大人 1,270 日圓）。
+                        🛒 <strong>岡山買水果／伴手禮最後補貨：</strong><br>
+- <strong><a href="https://maps.google.com/?q=岡山駅一番街+サンステーションテラス岡山" target="_blank" class="map-link">岡山站 Sun Station Terrace (さんすて岡山) 內超市 / 土產街</a></strong>：岡山是水果王國，站內商場有新鮮當季草莓、白桃甜點禮盒與各式鐵路便當，領行李前一次買齊最方便！
                     </div>
                 </div>
             </div>
 
             <div class="timeline-item">
-                <div class="time-badge">12:15</div>
-                <div class="timeline-content">
-                    <strong>前往 <a href="https://maps.google.com/?q=Okayama+Station+West+Exit+Bus+Terminal" target="_blank" class="map-link">岡山站西口 21 號乘車處</a></strong>
-                    <p>從 2 樓中央改札口出站向右轉，搭電梯或手扶梯下至 1 樓西口巴士總站 21 號月台（步行約 2 至 3 分鐘）。週六搭車人潮較多，建議 <strong>12:35</strong> 前到月台排隊確保第一班車有座位，空檔可先在車站 2 樓「<a href="https://maps.google.com/?q=さんすて岡山" target="_blank" class="map-link">さんすて岡山</a>」買鐵路便當。</p>
-                </div>
+                <div class="time-badge">12:55 – 13:25</div>
+                <div class="timeline-content">於岡山站西口搭乘機場利木津巴士前往 <a href="https://maps.google.com/?q=Okayama+Airport" target="_blank" class="map-link">岡山機場</a> <span class="ticket-tag tag-buy">另購巴士票 / IC卡</span>。</div>
             </div>
 
             <div class="timeline-item">
-                <div class="time-badge">12:55</div>
-                <div class="timeline-content">
-                    <strong>搭乘岡山桃太郎空港利木津巴士</strong>
-                    <p>免預約直接排隊上車，可刷 Suica / ICOCA（上下車皆需感應）或於西口待合室售票機購票，車資成人 1,000 日圓，車程約 30 分鐘。</p>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">13:25</div>
-                <div class="timeline-content">
-                    <strong>抵達 <a href="https://maps.google.com/?q=Okayama+Airport" target="_blank" class="map-link">岡山桃太郎空港</a> 並辦理報到</strong>
-                    <p>下車即為 1 樓航廈入口，直接前往 <strong>台灣虎航（IT215）</strong> 櫃檯辦理登機報到與行李託運（<strong>15:10 關櫃</strong>）。</p>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">14:00</div>
-                <div class="timeline-content">
-                    <strong>機場午餐與最後採買</strong>
-                    <p>建議先在 2 樓管制區外餐廳用午餐，並於 <strong>岡山特産館 桃太郎</strong> 或 <strong>天滿屋</strong> 買齊伴手禮。</p>
-                    <div class="highlight-important">
-                        <strong>⚠️ 託運提醒：</strong>超過 100ml 的白桃果凍等液體務必先託運，不可隨身攜帶上機！
-                    </div>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">14:50</div>
-                <div class="timeline-content">
-                    <strong>隨身行李安檢與出境審查</strong>
-                    <p>進入國際線管制區，可順道逛逛 <strong>岡山機場免稅商店</strong>（營業時間 10:00 - 18:00）。</p>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">15:10 – 15:45</div>
-                <div class="timeline-content">
-                    <strong>登機門候機</strong>
-                    <p>最晚於起飛前 10 分鐘（<strong>15:45</strong>）完成登機。</p>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">15:55</div>
-                <div class="timeline-content">
-                    <strong>搭乘台灣虎航 IT215 班機返台 ✈️</strong>
-                    <p>預計 <strong>17:40</strong> 抵達桃園國際機場。</p>
-                </div>
+                <div class="time-badge">13:30 – 15:25</div>
+                <div class="timeline-content">抵達岡山機場，辦理台灣虎航報到、逛免稅店，搭乘 <strong>15:25</strong> 航班快樂返台 ✈️。</div>
             </div>
         </div>
     </div>
@@ -795,86 +739,55 @@
     <!-- 頁籤內容：Day 3 備案 (丸龜城快閃) -->
     <div id="day3-backup" class="tab-content">
         <div class="day-header" style="background: linear-gradient(135deg, #d35400, #b9770e);">
-            <span>DAY 3 備案（12/12 週六）：松山 ➔ 丸龜城快閃 ➔ 岡山 ➔ 機場返台</span>
-            <span>備用方案（丸龜城快閃）</span>
+            <span>DAY 3 備案：松山 ➔ 丸龜城快閃 ➔ 岡山 ➔ 機場</span>
+            <span>備用方案</span>
         </div>
-
         <div class="timeline">
             <div class="timeline-item">
-                <div class="time-badge">06:10 – 06:40</div>
-                <div class="timeline-content">
-                    退房，搭乘路面電車前往 <a href="https://maps.google.com/?q=JR+Matsuyama+Station" target="_blank" class="map-link">JR 松山站</a>（與主版相同，可刷 ICOCA）。
-                </div>
+                <div class="time-badge">07:02 – 09:01</div>
+                <div class="timeline-content">特急しおかぜ 6 號：松山 ➔ 丸龜站 <span class="ticket-tag tag-pass">電子票</span>，快閃丸龜城（若 Day 1 未去到丸龜可改今天補去）。</div>
             </div>
-
             <div class="timeline-item">
-                <div class="time-badge">06:40 – 07:15</div>
-                <div class="timeline-content">
-                    抵達松山站，買票、買早餐（適用 JR四國周遊券，有周遊券可用 QR code 進站）。
-                </div>
+                <div class="time-badge">10:39 左右</div>
+                <div class="timeline-content">搭特急南風號前往岡山站（約 11:20 抵達），在岡山站內超市快速買水果與午餐後，搭 12:55 機場巴士前往岡山機場。</div>
             </div>
+        </div>
+    </div>
 
-            <div class="timeline-item">
-                <div class="time-badge">07:20 – 約 09:20</div>
-                <div class="timeline-content">
-                    <strong>JR 特急しおかぜ 8 号</strong>：松山 ➔ <a href="https://maps.google.com/?q=Marugame+Station" target="_blank" class="map-link">丸龜站</a>（約 09:20 到達，由 07:20 至 10:00 到岡山推估，請核對；自由席建議選左側 D/E 席）
+    <!-- 頁籤內容：高知、松山、岡山機場必買清單 -->
+    <div id="souvenirs" class="tab-content">
+        <div class="card">
+            <h2 class="card-title">🛍️ 四國・岡山必買伴手禮與水果指南</h2>
+            <p style="margin-bottom: 12px; color: var(--text-muted);">網羅各地必買土產與水果情報：</p>
+            
+            <div class="souvenir-grid">
+                <div class="souvenir-card">
+                    <h4>🍊 高知必買特產與水果</h4>
+                    <ul>
+                        <li><strong>在地鮮果</strong>：高知的柚子（ゆず）、小夏蜜柑，香氣濃郁，超市或市場常有平價販售。</li>
+                        <li><strong>野村煎豆加工店「米蕾餅乾」</strong>：鹹甜酥脆國民餅乾。</li>
+                        <li><strong>水車亭「鹽味地瓜條」</strong>：甜鹹交織、脆度十足。</li>
+                        <li><strong>馬路村「柚子醋醬」</strong>：高知產有機柚子調味醬。</li>
+                    </ul>
                 </div>
-            </div>
 
-            <div class="timeline-item">
-                <div class="time-badge">約 09:20 – 09:30</div>
-                <div class="timeline-content">
-                    抵達丸龜站，出站將大行李寄放於車站寄物櫃（請備好零錢）。
+                <div class="souvenir-card">
+                    <h4>♨️ 松山 / 愛媛必買與水果</h4>
+                    <ul>
+                        <li><strong>愛媛蜜柑 / 柑橘類鮮果</strong>：愛媛是日本頂級柑橘之鄉，12 月正值溫州蜜柑與多款特色柑橘產季，在松山三越 B1 或 Fuji 超市必買！</li>
+                        <li><strong>一六本舖「一六毛巾捲蛋糕」</strong>：經典柚子風味海綿蛋糕。</li>
+                        <li><strong>つぼや菓子舗「少爺糰子」</strong>：三色紅豆手工糰子。</li>
+                        <li><strong>今治毛巾</strong>：觸感頂級的日本第一毛巾。</li>
+                    </ul>
                 </div>
-            </div>
 
-            <div class="timeline-item">
-                <div class="time-badge">09:30 – 10:50</div>
-                <div class="timeline-content">
-                    <strong>丸龜城 🏯 快閃參觀</strong>
-                    <p>步行至丸龜城、登天守（停留約 50 分，往返步行各約 10-12 分；城約 9:00 開放），回車站。</p>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">10:50 – 11:03</div>
-                <div class="timeline-content">
-                    領行李、買點心、進站（午餐改到岡山吃）。
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">11:03 左右起</div>
-                <div class="timeline-content">
-                    <strong>JR 特急</strong>：丸龜 ➔ <a href="https://maps.google.com/?q=Okayama+Station" target="_blank" class="map-link">岡山站</a>（約 40-45 分；兒島以南可用周遊券，兒島➔岡山另購）。
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">約 11:45 抵達</div>
-                <div class="timeline-content">
-                    抵達岡山，午餐、買伴手禮（在さんすて岡山或站前吃，預留約 1 小時）。
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">12:55 – 13:25</div>
-                <div class="timeline-content">
-                    搭乘岡山站西口發車的機場巴士前往 <a href="https://maps.google.com/?q=Okayama+Airport" target="_blank" class="map-link">岡山機場</a>（需另購票，班次請確認）。
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">13:30 – 15:25</div>
-                <div class="timeline-content">
-                    抵達岡山機場，辦理虎航報到與登機手續（報到截止時間請先查），搭乘 <strong>15:25</strong> 航班順利返台 ✈️。
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">🚨 備案提示</div>
-                <div class="timeline-content">
-                    <p><strong>趕不上 11:03 那班（待確認）：</strong>改搭下一班（約 12:03 發，約 12:45 到岡山），12:55 的巴士只剩約 10 分鐘，請先查下一班巴士。</p>
+                <div class="souvenir-card">
+                    <h4>✈️ 岡山必買 / 水果最後補貨</h4>
+                    <ul>
+                        <li><strong>岡山當季水果</strong>：岡山車站站內商場（さんすて岡山）超市可買到高品質草莓、白桃加工品或葡萄禮盒。</li>
+                        <li><strong>山方永壽堂「吉備糰子」</strong>：桃太郎傳說Ｑ軟小米麻糬。</li>
+                        <li><strong>岡山白桃起司貓舌餅乾</strong>：濃郁白桃香氣夾心。</li>
+                    </ul>
                 </div>
             </div>
         </div>
@@ -883,7 +796,7 @@
     <!-- 頁籤內容：實用日文與確認清單 -->
     <div id="jp-tools" class="tab-content">
         <div class="card">
-            <h2 class="card-title">🗣️ 旅途實用日文對話與出發前清單</h2>
+            <h2 class="card-title">🗣️ 旅途實用日文對話（含買水果用語）</h2>
             
             <table class="jp-table">
                 <thead>
@@ -894,103 +807,61 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td>請問這班車到○○嗎？</td>
-                        <td>この電車は○○に行きますか？</td>
+                        <td>請問這是哪裡的產地？ / 請問這個甜嗎？</td>
+                        <td>これはどこの産地ですか？ / これは甘いですか？</td>
                     </tr>
                     <tr>
-                        <td>請問○○站在哪裡？</td>
-                        <td>○○駅はどこですか？</td>
+                        <td>請給我一盒這個。</td>
+                        <td>これを一箱（ひとばこ）ください。</td>
                     </tr>
                     <tr>
-                        <td>我要買一張到○○的票</td>
-                        <td>○○までの切符を一枚ください</td>
+                        <td>請問可以幫我切好嗎？（若超市有賣切片盒裝）</td>
+                        <td>カットフルーツはありますか？</td>
+                    </tr>
+                    <tr>
+                        <td>我要買「岡山到兒島」的乘車券與自由席特急券</td>
+                        <td>岡山から児島までの乗車券と自由席特急券をください</td>
+                    </tr>
+                    <tr>
+                        <td>我要買「兒島到岡山」的乘車券與自由席特急券</td>
+                        <td>児島から岡山までの乗車券と自由席特急券をください</td>
+                    </tr>
+                    <tr>
+                        <td>我使用 JR 四國電子周遊券（出示 QR Code 畫面）</td>
+                        <td>JR四国のデジタルパスを使っています</td>
                     </tr>
                     <tr>
                         <td>請問可以寄放行李嗎？</td>
                         <td>荷物を預かってもらえますか？</td>
                     </tr>
                     <tr>
-                        <td>我有訂位，名字是○○</td>
-                        <td>○○で予約しています</td>
-                    </tr>
-                    <tr>
-                        <td>請給我菜單 / 我要這個</td>
-                        <td>メニューをお願いします / これをください</td>
-                    </tr>
-                    <tr>
                         <td>請幫我結帳 / 可以刷卡嗎？</td>
                         <td>お会計をお願いします / カードは使えますか？</td>
                     </tr>
-                    <tr>
-                        <td>有沒有不含○○的料理？</td>
-                        <td>○○なしの料理はありますか？</td>
-                    </tr>
-                    <tr>
-                        <td>我想辦理入住</td>
-                        <td>チェックインをお願いします</td>
-                    </tr>
-                    <tr>
-                        <td>請問廁所在哪裡？</td>
-                        <td>トイレはどこですか？</td>
-                    </tr>
-                    <tr>
-                        <td>我迷路了，可以幫我嗎？</td>
-                        <td>道に迷いました。助けてください</td>
-                    </tr>
-                    <tr>
-                        <td>我不舒服，請叫救護車</td>
-                        <td>具合が悪いです。救急車を呼んでください</td>
-                    </tr>
                 </tbody>
             </table>
-
-            <div class="alert-box" style="margin-top: 20px;">
-                <h4>✅ 出發前關鍵確認清單 (Checklist)</h4>
-                <ul>
-                    <li>Haruka、のぞみ、南風的實際時刻與劃位。</li>
-                    <li>Whale Express 是否需預約，以及 11:50 班次狀況。</li>
-                    <li>Lamp、熟成麵宴的營業時間。</li>
-                    <li>松山城冬季天守與纜車最後入場時間。</li>
-                    <li>D3 備案：丸龜 12:03 班次、岡山機場巴士班次與虎航報到截止時間。</li>
-                    <li>周遊券與 ICOCA 的使用範圍。</li>
-                </ul>
-            </div>
         </div>
     </div>
 
 </div>
 
 <script>
-    function switchTab(event, tabId) {
-        // 隱藏所有頁籤內容
-        var contents = document.getElementsByClassName('tab-content');
-        for (var i = 0; i < contents.length; i++) {
-            contents[i].classList.remove('active');
-        }
-
+    function switchTab(btn, tabId) {
         // 移除所有按鈕的 active 樣式
-        var buttons = document.getElementsByClassName('tab-btn');
-        for (var i = 0; i < buttons.length; i++) {
-            buttons[i].classList.remove('active');
-        }
+        const buttons = document.querySelectorAll('.tab-btn');
+        buttons.forEach(b => b.classList.remove('active'));
 
-        // 顯示點擊的頁籤內容並加上 active 樣式
+        // 隱藏所有分頁內容
+        const contents = document.querySelectorAll('.tab-content');
+        contents.forEach(c => c.classList.remove('active'));
+
+        // 啟用點擊的按鈕與對應內容
+        btn.classList.add('active');
         document.getElementById(tabId).classList.add('active');
-        
-        // 確保點擊的按鈕被高亮，並自動水平置中顯示該頁籤按鈕
-        if (event && event.currentTarget) {
-            event.currentTarget.classList.add('active');
-            event.currentTarget.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-        }
-
-        // 切換頁籤時自動捲動至內容區頂部，避免停留在前一頁的底部位置
-        var container = document.getElementById('main-container');
-        if (container && window.scrollY > container.offsetTop) {
-            window.scrollTo({ top: container.offsetTop, behavior: 'smooth' });
-        }
     }
 </script>
 
 </body>
 </html>
+
 
