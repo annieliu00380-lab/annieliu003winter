@@ -25,6 +25,9 @@
             --weather-text: #22543d;
             --sunset-bg: #fff5eb;
             --sunset-border: #dd6b20;
+            --stamp-bg: #faf5ff;
+            --stamp-border: #805ad5;
+            --stamp-text: #44337a;
             --text-main: #2d2b2a;
             --text-muted: #6e6963;
             --border-light: #e5dec9;
@@ -283,6 +286,18 @@
             color: #7b341e;
         }
 
+        /* 百名城章提醒盒 */
+        .stamp-box {
+            background-color: var(--stamp-bg);
+            border: 1px solid #d6bcfa;
+            border-left: 5px solid var(--stamp-border);
+            padding: 10px 14px;
+            border-radius: 6px;
+            margin-top: 8px;
+            font-size: 0.92rem;
+            color: var(--stamp-text);
+        }
+
         /* 警示與提醒盒 */
         .alert-box {
             background-color: var(--alert-bg);
@@ -499,18 +514,23 @@
             width: 100%;
             border-collapse: collapse;
             margin-top: 10px;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
         }
 
         .jp-table th, .jp-table td {
             border: 1px solid var(--border-light);
-            padding: 8px 10px;
+            padding: 7px 10px;
             text-align: left;
         }
 
         .jp-table th {
             background-color: #f0e6d9;
             color: var(--primary-dark);
+        }
+
+        .jp-table tr.row-highlight {
+            background-color: #fff3e6;
+            font-weight: bold;
         }
 
         /* 伴手禮卡片網格 */
@@ -540,12 +560,76 @@
         .souvenir-card li {
             margin-bottom: 6px;
         }
+
+        /* 互動檢查清單樣式 */
+        .checklist-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg-main);
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border-light);
+            margin-bottom: 16px;
+        }
+
+        .reset-btn {
+            background-color: #ffffff;
+            color: var(--primary-dark);
+            border: 1px solid var(--primary-earth);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .reset-btn:hover {
+            background-color: var(--primary-earth);
+            color: #ffffff;
+        }
+
+        .checklist-group {
+            margin-bottom: 18px;
+        }
+
+        .checklist-group h4 {
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 8px 10px;
+            border-bottom: 1px dashed var(--border-light);
+            cursor: pointer;
+            font-size: 0.94rem;
+        }
+
+        .check-item input[type="checkbox"] {
+            margin-top: 3px;
+            width: 17px;
+            height: 17px;
+            accent-color: var(--primary-earth);
+            cursor: pointer;
+        }
+
+        .check-item.checked span {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
     </style>
 </head>
 <body>
 
 <header>
-    <h1>四國三日行程表（2026/12/10 - 12/12）</h1>
+    <h1>四國三日優化行程（2026/12/10 - 12/12）</h1>
     <p>關西機場進 ➔ 丸龜・高知 ➔ 松山道後夕陽 ➔ 岡山漫步離境</p>
 </header>
 
@@ -560,6 +644,7 @@
         <button class="tab-btn" onclick="switchTab(this, 'day3')">Day 3（07:02松山➔岡山慢遊➔機場）</button>
         <button class="tab-btn" onclick="switchTab(this, 'day3-backup')">Day 3 備案（丸龜城）</button>
         <button class="tab-btn" onclick="switchTab(this, 'souvenirs')">🛍️ 伴手禮清單</button>
+        <button class="tab-btn" onclick="switchTab(this, 'checklist')">✅ 行前清單</button>
         <button class="tab-btn" onclick="switchTab(this, 'jp-tools')">🗣️ 實用日文</button>
     </div>
 
@@ -604,6 +689,53 @@
                     <p><strong>穿搭建議：</strong>請穿保暖厚外套、防水好走的鞋，備妥雨具。</p>
                 </div>
             </div>
+        </div>
+
+        <div class="card">
+            <h2 class="card-title">🚌 全程巴士上下車點防呆指南（非同一站牌）</h2>
+            <div class="alert-box" style="margin-bottom: 0;">
+                <h4>⚠️ 各段巴士搭車位置不同，請務必看清楚再候車：</h4>
+                <ul>
+                    <li><strong>【D2 高知 ➔ 松山】播磨屋橋（はりまや橋）上車 ➔ 大街道下車：</strong>往松山方向的「Whale Express」與「南國快車號」是在<strong>播磨屋橋周邊的高速巴士站牌</strong>候車（非高知站巴士總站；播磨屋橋一帶有多個公車與路面電車站牌，建議提前 10 分鐘抵達核對站牌上的「松山」字樣）。抵達松山後於<strong>「大街道」</strong>下車，步行至東橫INN 松山一番町與松山城纜車站都很近。</li>
+                    <li><strong>【D3 強風備案】松山 ➔ 岡山站西口（Madonna Express）：</strong>若遇瀨戶大橋線強風停開改搭 Madonna Express，請依當日乘車指示在<strong>大街道</strong>或 <strong>JR 松山站前</strong>對應站牌上車，終點抵達<strong>岡山站西口</strong>。</li>
+                    <li><strong>【D3 岡山站 ➔ 岡山機場】務必在「岡山站西口」搭乘（非東口）：</strong>去機場的利木津巴士是在<strong>岡山站「西口」</strong>巴士乘車處搭乘，<strong>不是</strong>「東口」（桃太郎雕像與路面電車那一側）。從車站往「西口」方向走出即可看到機場巴士乘車處。</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 class="card-title">🏯 沿途日本百名城印章位置總表</h2>
+            <table class="jp-table">
+                <thead>
+                    <tr>
+                        <th>城郭名稱</th>
+                        <th>百名城章放置地點</th>
+                        <th>行程與蓋章提醒</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>丸龜城</strong></td>
+                        <td>大手二之門售票處／天守入口附近（視開放與管理處位置）</td>
+                        <td>D1 12:35–13:25 登頂參觀時留意蓋章</td>
+                    </tr>
+                    <tr>
+                        <td><strong>高知城</strong></td>
+                        <td><strong>天守閣入口處（售票／剪票口旁）</strong></td>
+                        <td>D2 09:00 準時進場，只看天守＋蓋章約 45–55 分鐘即可完成</td>
+                    </tr>
+                    <tr>
+                        <td><strong>松山城</strong></td>
+                        <td>天守閣入口管理處／本丸售票處附近</td>
+                        <td>D2 下午搭纜車上山參觀時順道蓋章，注意 15:55 前準備下山赴道後</td>
+                    </tr>
+                    <tr>
+                        <td><strong>岡山城</strong></td>
+                        <td>天守閣入口售票／接待櫃檯處</td>
+                        <td>D3 10:00–11:50 岡山漫步時順道蓋章（11:50 前離開景區）</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
 
         <div class="card">
@@ -684,7 +816,7 @@
                     <tr>
                         <td>D2</td>
                         <td>高知 ➔ 松山（高速巴士）</td>
-                        <td><span class="ticket-tag tag-buy">另購車票</span> Whale Express（建議提前預約）</td>
+                        <td><span class="ticket-tag tag-buy">已購 11:50 保底</span> 播磨屋橋上車／大街道下車，可視進度於 10:25 前改訂 10:25</td>
                     </tr>
                     <tr>
                         <td>D2-D3</td>
@@ -703,8 +835,8 @@
                     </tr>
                     <tr>
                         <td>D3</td>
-                        <td>岡山站 ➔ 岡山機場（巴士）</td>
-                        <td><span class="ticket-tag tag-buy">另購車票</span> 岡山站西口售票機購票或刷 IC 卡</td>
+                        <td>岡山站西口 ➔ 岡山機場（巴士）</td>
+                        <td><span class="ticket-tag tag-buy">另購車票</span> 岡山站「西口」乘車處購票或刷 IC 卡</td>
                     </tr>
                 </tbody>
             </table>
@@ -773,6 +905,9 @@
                         <li>11:50–12:30 享用讚岐烏龍麵午餐。</li>
                         <li>12:35–13:25 散步至 <a href="https://maps.google.com/?q=Marugame+Castle" target="_blank" class="map-link">丸龜城</a> 登頂參觀。</li>
                     </ul>
+                    <div class="stamp-box">
+                        🏯 <strong>百名城章提示（丸龜城）：</strong>請於售票處／天守入口附近留意印章放置處，蓋完章再搭車前往高知。
+                    </div>
                 </div>
             </div>
             <div class="timeline-item">
@@ -840,21 +975,77 @@
 
         <div class="timeline">
             <div class="timeline-item">
-                <div class="time-badge">07:45 – 10:30</div>
+                <div class="time-badge">07:45 – 10:15</div>
                 <div class="timeline-content">
-                    <a href="https://maps.google.com/?q=Lamp+Kochi" target="_blank" class="map-link">咖啡屋らんぷ</a> 朝食 ➔ 參訪 <a href="https://maps.google.com/?q=Kochi+Castle" target="_blank" class="map-link">高知城 🏯</a>（市區電車出示 <span class="ticket-tag tag-pass">JR電子票</span> 免費）。
+                    <a href="https://maps.google.com/?q=Lamp+Kochi" target="_blank" class="map-link">咖啡屋らんぷ</a> 朝食 ➔ 09:00 準時參訪 <a href="https://maps.google.com/?q=Kochi+Castle" target="_blank" class="map-link">高知城 🏯</a>（市區電車出示 <span class="ticket-tag tag-pass">JR電子票</span> 免費）。
+                    <div class="stamp-box">
+                        🏯 <strong>高知城快閃＋百名城章位置：</strong>若只鎖定「看天守閣」與「蓋百名城章（位於<strong>天守閣入口處／售票剪票口旁</strong>）」，約 <strong>45–55 分鐘</strong>即可完成；若想悠閒慢逛，11:15 前離開去播磨屋橋搭 11:50 原票班次也完全從容。
+                    </div>
                 </div>
             </div>
             <div class="timeline-item">
-                <div class="time-badge">11:50 – 14:30</div>
+                <div class="time-badge">11:50 – 14:13<br>（可彈性改 10:25）</div>
                 <div class="timeline-content">
-                    搭乘<strong>高速巴士 Whale Express</strong>：播磨屋橋 ➔ 大街道 <span class="ticket-tag tag-buy">另購車票</span>。
+                    <strong>高速巴士</strong>：<a href="https://maps.google.com/?q=Harimayabashi+Bus+Stop+Kochi" target="_blank" class="map-link">播磨屋橋</a> ➔ <a href="https://maps.google.com/?q=Okaido+Matsuyama" target="_blank" class="map-link">大街道</a> <span class="ticket-tag tag-buy">已購 11:50 保底</span>
+                    <ul class="item-details">
+                        <li><strong>乘車位置提醒：</strong>請在<strong>播磨屋橋周邊的高速巴士站牌</strong>上車（<strong>不是</strong>高知站巴士總站；播磨屋橋附近公車與路面電車站牌多，建議提早 10 分鐘抵達核對站牌上的「松山」路線名稱）。</li>
+                        <li><strong>下車位置：</strong>於松山<strong>「大街道」</strong>下車，步行至東橫INN 松山一番町與松山城纜車站都很近。</li>
+                    </ul>
+                    <div class="highlight-important">
+                        🔄 <strong>已購 11:50 車票「當天彈性改搭 10:25」操作指南：</strong><br>
+                        • <strong>保底原則：</strong>11:50（Whale Express）已購票可安心保底；若 <strong>09:45</strong> 提早逛完高知城、時間充裕，可在 <strong>10:25 發車前</strong>改搭「南國快車號」（10:25 播磨屋橋發 ➔ 12:57 抵大街道）。<br>
+                        • <strong>改票方式：</strong>11:50 與 10:25 為不同聯營公司班次，通常需先退票（手續費約 ¥100）再重訂。<strong>播磨屋橋站牌現場無售票窗口</strong>——網路購票者請直接在手機原訂票網站線上退票重訂；持紙本票者需至<strong>高知站巴士總站窗口</strong>辦理。
+                        <table class="jp-table">
+                            <thead>
+                                <tr>
+                                    <th>路線名稱</th>
+                                    <th>高知站出發</th>
+                                    <th>播磨屋橋出發</th>
+                                    <th>抵達大街道</th>
+                                    <th>備註</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Whale Express</td>
+                                    <td>07:30</td>
+                                    <td>07:35</td>
+                                    <td>10:04</td>
+                                    <td>高知城 09:00 尚未開門</td>
+                                </tr>
+                                <tr>
+                                    <td>南國快車號</td>
+                                    <td>08:30</td>
+                                    <td>08:35</td>
+                                    <td>11:07</td>
+                                    <td>高知城 09:00 尚未開門</td>
+                                </tr>
+                                <tr>
+                                    <td>南國快車號（可改搭）</td>
+                                    <td>10:20</td>
+                                    <td>10:25</td>
+                                    <td>12:57</td>
+                                    <td>09:45 逛完高知城可於 10:25 前改訂</td>
+                                </tr>
+                                <tr class="row-highlight">
+                                    <td>✅ Whale Express（已購保底）</td>
+                                    <td>11:45</td>
+                                    <td>11:50</td>
+                                    <td>14:13</td>
+                                    <td>原訂班次，節奏從容不趕場</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
             <div class="timeline-item">
-                <div class="time-badge">14:40 – 15:55</div>
+                <div class="time-badge">14:30 – 15:55</div>
                 <div class="timeline-content">
                     東橫INN 寄行李 ➔ <a href="https://maps.google.com/?q=Matsuyama+Castle" target="_blank" class="map-link">松山城 🏯</a> 參觀（留意時間，15:55 前搭纜車下山準備前往道後追夕陽）。
+                    <div class="stamp-box">
+                        🏯 <strong>百名城章提示（松山城）：</strong>請於天守閣入口管理處或本丸售票處附近蓋章。
+                    </div>
                 </div>
             </div>
             <div class="timeline-item">
@@ -906,7 +1097,7 @@
             <h4>🌪️ 冬季極端強風停駛緊急備案（若瀨戶大橋線停開）：</h4>
             <ul>
                 <li><strong>觸發條件：</strong>若 12/11 晚間或 12/12 早上 06:00 點開上方「JR 四國運行情報」顯示<strong>宇多津～兒島間因強風（強風のため）停駛（運転見合わせ）</strong>。</li>
-                <li><strong>替代交通方案：</strong>高速公路防風門檻比鐵道寬鬆，請直接於<strong>大街道巴士站</strong>或 <strong>JR 松山站前</strong>改搭高速巴士 <strong>「マドンナエクスプレス（Madonna Express）」</strong>（伊予鐵巴士／兩備巴士聯營）直達<strong>岡山站西口</strong>（車程約 2 小時 45 分～3 小時），抵達岡山站西口後即可直接在同站轉乘機場巴士前往岡山機場趕 15:25 航班！</li>
+                <li><strong>替代交通方案：</strong>高速公路防風門檻比鐵道寬鬆，請直接於<strong>大街道巴士站</strong>或 <strong>JR 松山站前</strong>對應站牌改搭高速巴士 <strong>「マドンナエクスプレス（Madonna Express）」</strong>（伊予鐵巴士／兩備巴士聯營）直達<strong>岡山站西口</strong>（車程約 2 小時 45 分～3 小時），抵達岡山站西口後即可直接在同站轉乘機場巴士前往岡山機場趕 15:25 航班！</li>
             </ul>
         </div>
 
@@ -946,6 +1137,9 @@
                         <li>搭岡山路面電車（東山線至「城下」站，刷 ICOCA）或沿桃太郎大通散步前往 <a href="https://maps.google.com/?q=Okayama+Castle" target="_blank" class="map-link">岡山城 🏯</a> 參觀漆黑天守閣（雨天也可在天守閣內部展示館輕鬆參觀）。</li>
                         <li>若雨勢不大可順遊一橋之隔的日本三大名園 <a href="https://maps.google.com/?q=Okayama+Korakuen" target="_blank" class="map-link">岡山後樂園</a>；若遇雨勢較大則可轉往有遮雨棚的 <a href="https://maps.google.com/?q=Omotecho+Shopping+Street+Okayama" target="_blank" class="map-link">表町商店街</a> 散步逛街。</li>
                     </ul>
+                    <div class="stamp-box">
+                        🏯 <strong>百名城章提示（岡山城）：</strong>請於天守閣入口售票／接待櫃檯處蓋章。
+                    </div>
                     <div class="highlight-important">
                         <strong>⚠️ 嚴格時間底線：</strong>最晚 <strong>11:50</strong> 必須離開景區搭車返回岡山站，預留充足午餐與採買時間！
                     </div>
@@ -965,7 +1159,10 @@
 
             <div class="timeline-item">
                 <div class="time-badge">12:55 – 13:25</div>
-                <div class="timeline-content">於岡山站西口搭乘機場利木津巴士前往 <a href="https://maps.google.com/?q=Okayama+Airport" target="_blank" class="map-link">岡山機場</a> <span class="ticket-tag tag-buy">另購巴士票 / IC卡</span>。</div>
+                <div class="timeline-content">
+                    於 <a href="https://maps.google.com/?q=Okayama+Station+West+Exit+Bus+Stop" target="_blank" class="map-link">岡山站西口</a> 搭乘機場利木津巴士前往 <a href="https://maps.google.com/?q=Okayama+Airport" target="_blank" class="map-link">岡山機場</a> <span class="ticket-tag tag-buy">另購巴士票 / IC卡</span>。
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;"><strong>搭車位置提醒：</strong>務必至岡山站<strong>「西口」</strong>巴士乘車處搭乘（<strong>非東口</strong>的桃太郎雕像與路面電車側）。</p>
+                </div>
             </div>
 
             <div class="timeline-item">
@@ -988,7 +1185,7 @@
             </div>
             <div class="timeline-item">
                 <div class="time-badge">10:39 左右</div>
-                <div class="timeline-content">搭特急南風號前往岡山站（約 11:20 抵達），在岡山站內超市快速買水果與午餐後，搭 12:55 機場巴士前往岡山機場。</div>
+                <div class="timeline-content">搭特急南風號前往岡山站（約 11:20 抵達），在岡山站內超市快速買水果與午餐後，至<strong>岡山站西口（非東口）</strong>搭 12:55 機場巴士前往岡山機場。</div>
             </div>
         </div>
     </div>
@@ -1032,10 +1229,81 @@
         </div>
     </div>
 
+    <!-- 頁籤內容：行前準備與百名城章檢查清單（localStorage 自動記憶） -->
+    <div id="checklist" class="tab-content">
+        <div class="card">
+            <h2 class="card-title">✅ 行前準備與百名城章檢查清單（自動記憶勾選）</h2>
+            <div class="checklist-toolbar">
+                <span id="checklistProgress" style="font-weight: bold; color: var(--primary-dark);">已完成：0 / 12 項</span>
+                <button type="button" class="reset-btn" onclick="resetChecklist()">🔄 重設所有勾選</button>
+            </div>
+
+            <div class="checklist-group">
+                <h4>🏯 百名城章、證件與票券</h4>
+                <label class="check-item" data-key="chk-passport">
+                    <input type="checkbox" onchange="toggleCheckItem(this)">
+                    <span>護照（效期充足）、Visit Japan Web 登錄、日圓現金與 ICOCA</span>
+                </label>
+                <label class="check-item" data-key="chk-stampbook">
+                    <input type="checkbox" onchange="toggleCheckItem(this)">
+                    <span>日本百名城集印本／印章簿與集章筆（丸龜城・高知城・松山城・岡山城）</span>
+                </label>
+                <label class="check-item" data-key="chk-bus-ticket">
+                    <input type="checkbox" onchange="toggleCheckItem(this)">
+                    <span>高知 ➔ 松山高速巴士（11:50 Whale Express）訂票／取票憑證</span>
+                </label>
+            </div>
+
+            <div class="checklist-group">
+                <h4>📱 電子票與行動電源</h4>
+                <label class="check-item" data-key="chk-epass">
+                    <input type="checkbox" onchange="toggleCheckItem(this)">
+                    <span>JR 四國 3 日電子票帳號與網路連線確認（12/10 進兒島以南再按啟用，勿截圖）</span>
+                </label>
+                <label class="check-item" data-key="chk-powerbank">
+                    <input type="checkbox" onchange="toggleCheckItem(this)">
+                    <span>大容量行動電源與充電線（全程需保持手機電量與動態 QR Code 顯示）</span>
+                </label>
+                <label class="check-item" data-key="chk-sim">
+                    <input type="checkbox" onchange="toggleCheckItem(this)">
+                    <span>日本上網 SIM 卡／eSIM 與漫遊設定完成</span>
+                </label>
+            </div>
+
+            <div class="checklist-group">
+                <h4>🧥 7°C – 19°C 晴雨穿搭與裝備</h4>
+                <label class="check-item" data-key="chk-layers">
+                    <input type="checkbox" onchange="toggleCheckItem(this)">
+                    <span>洋蔥式保暖衣物（發熱衣、針織衫／刷毛層、防風外套，應對岡山 7°C 與高知 19°C 溫差）</span>
+                </label>
+                <label class="check-item" data-key="chk-scarf">
+                    <input type="checkbox" onchange="toggleCheckItem(this)">
+                    <span>圍巾／毛帽與保暖手套（D2 傍晚伊佐爾波神社夕陽與 D3 岡山早晚防風）</span>
+                </label>
+                <label class="check-item" data-key="chk-umbrella">
+                    <input type="checkbox" onchange="toggleCheckItem(this)">
+                    <span>輕量摺疊傘／防潑水外套（D2 高知上午與 D3 松山・岡山皆有陣雨機率）</span>
+                </label>
+                <label class="check-item" data-key="chk-shoes">
+                    <input type="checkbox" onchange="toggleCheckItem(this)">
+                    <span>好走防滑的健行／步行鞋（爬城垣石階與伊佐爾波神社 135 階石階必備）</span>
+                </label>
+                <label class="check-item" data-key="chk-fruitbag">
+                    <input type="checkbox" onchange="toggleCheckItem(this)">
+                    <span>可裝水果與伴手禮的折疊購物袋、濕紙巾與保鮮袋</span>
+                </label>
+                <label class="check-item" data-key="chk-meds">
+                    <input type="checkbox" onchange="toggleCheckItem(this)">
+                    <span>個人常備藥品與護唇膏／護手霜（冬季空氣較乾冷）</span>
+                </label>
+            </div>
+        </div>
+    </div>
+
     <!-- 頁籤內容：實用日文與確認清單 -->
     <div id="jp-tools" class="tab-content">
         <div class="card">
-            <h2 class="card-title">🗣️ 旅途實用日文對話（含買水果用語）</h2>
+            <h2 class="card-title">🗣️ 旅途實用日文對話（含買水果・巴士改票・百名城章・機場巴士）</h2>
             
             <table class="jp-table">
                 <thead>
@@ -1070,6 +1338,18 @@
                         <td>JR四国のデジタルパスを使っています</td>
                     </tr>
                     <tr>
+                        <td>我想把這張高速巴士車票退票／改搭較早的班次</td>
+                        <td>この高速バスのチケットを払い戻して、早い便に変更したいです</td>
+                    </tr>
+                    <tr>
+                        <td>請問百名城的印章放在哪裡？</td>
+                        <td>100名城のスタンプはどこにありますか？</td>
+                    </tr>
+                    <tr>
+                        <td>請問去岡山機場的巴士在「西口」的幾號站牌搭乘？</td>
+                        <td>岡山空港行きのバスは、西口の何番乗り場から出ますか？</td>
+                    </tr>
+                    <tr>
                         <td>請問可以寄放行李嗎？</td>
                         <td>荷物を預かってもらえますか？</td>
                     </tr>
@@ -1085,6 +1365,8 @@
 </div>
 
 <script>
+    const CHECKLIST_STORAGE_KEY = 'shikoku_2026_checklist_v1';
+
     function switchTab(btn, tabId) {
         const buttons = document.querySelectorAll('.tab-btn');
         buttons.forEach(b => b.classList.remove('active'));
@@ -1095,13 +1377,72 @@
         btn.classList.add('active');
         document.getElementById(tabId).classList.add('active');
     }
+
+    function loadChecklistState() {
+        let saved = {};
+        try {
+            saved = JSON.parse(localStorage.getItem(CHECKLIST_STORAGE_KEY) || '{}');
+        } catch (e) {
+            saved = {};
+        }
+
+        const items = document.querySelectorAll('#checklist .check-item');
+        items.forEach(item => {
+            const key = item.getAttribute('data-key');
+            const checkbox = item.querySelector('input[type="checkbox"]');
+            const isChecked = Boolean(saved[key]);
+            checkbox.checked = isChecked;
+            item.classList.toggle('checked', isChecked);
+        });
+        updateChecklistProgress();
+    }
+
+    function toggleCheckItem(checkbox) {
+        const item = checkbox.closest('.check-item');
+        const key = item.getAttribute('data-key');
+        item.classList.toggle('checked', checkbox.checked);
+
+        let saved = {};
+        try {
+            saved = JSON.parse(localStorage.getItem(CHECKLIST_STORAGE_KEY) || '{}');
+        } catch (e) {
+            saved = {};
+        }
+        saved[key] = checkbox.checked;
+        try {
+            localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(saved));
+        } catch (e) {}
+
+        updateChecklistProgress();
+    }
+
+    function resetChecklist() {
+        const items = document.querySelectorAll('#checklist .check-item');
+        items.forEach(item => {
+            const checkbox = item.querySelector('input[type="checkbox"]');
+            checkbox.checked = false;
+            item.classList.remove('checked');
+        });
+        try {
+            localStorage.removeItem(CHECKLIST_STORAGE_KEY);
+        } catch (e) {}
+        updateChecklistProgress();
+    }
+
+    function updateChecklistProgress() {
+        const items = document.querySelectorAll('#checklist .check-item');
+        const checkedCount = document.querySelectorAll('#checklist .check-item input[type="checkbox"]:checked').length;
+        const progressEl = document.getElementById('checklistProgress');
+        if (progressEl) {
+            progressEl.textContent = `已完成：${checkedCount} / ${items.length} 項`;
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadChecklistState);
 </script>
 
 </body>
 </html>
-
-
-
 
 
 
