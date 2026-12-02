@@ -206,6 +206,43 @@
             font-size: 0.94rem;
         }
 
+        /* tenki.jp 天氣快捷按鈕樣式 */
+        .weather-btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+            align-items: center;
+        }
+
+        .weather-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background-color: #2f855a;
+            color: #ffffff !important;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: background-color 0.2s, transform 0.15s;
+        }
+
+        .weather-btn:hover {
+            background-color: #276749;
+            transform: translateY(-1px);
+        }
+
+        .weather-btn.secondary {
+            background-color: #2b6cb0;
+        }
+
+        .weather-btn.secondary:hover {
+            background-color: #2c5282;
+        }
+
         /* 夕陽專屬資訊盒 */
         .sunset-box {
             background: linear-gradient(to right, #fff8f1, #ffedd5);
@@ -475,8 +512,18 @@
     <!-- 頁籤內容：總覽與電子票指南 -->
     <div id="overview" class="tab-content active">
         <div class="card">
-            <h2 class="card-title">⛅ D1 – D3 當地天氣預測總覽（12/2 氣象預報）</h2>
-            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">※ 8–10 天長期預報仍有變動可能，出發前 2 日請再確認日本氣象廳最新動態。</p>
+            <h2 class="card-title">⛅ D1 – D3 當地天氣預測與即時查詢捷徑</h2>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">※ 當地天氣會隨鋒面移動而變化，點擊下方綠色按鈕可直接開啟 <strong>tenki.jp</strong> 官方每小時預報（1時間天気）：</p>
+            
+            <div class="weather-btn-group" style="margin-bottom: 14px; background: #f4f9f6; padding: 10px 12px; border-radius: 8px; border: 1px dashed #9ae6b4;">
+                <span style="font-weight: bold; font-size: 0.9rem; color: #22543d;">📲 即時每小時預報：</span>
+                <a href="https://tenki.jp/forecast/8/40/7200/37202/1hour.html" target="_blank" class="weather-btn">⛅ 丸龜市 (1時間天気)</a>
+                <a href="https://tenki.jp/forecast/8/42/7410/39201/1hour.html" target="_blank" class="weather-btn">⛅ 高知市 (1時間天気)</a>
+                <a href="https://tenki.jp/forecast/8/41/7310/38201/1hour.html" target="_blank" class="weather-btn">⛅ 松山市 (1時間天気)</a>
+                <a href="https://tenki.jp/forecast/7/36/6610/33100/1hour.html" target="_blank" class="weather-btn">⛅ 岡山市 (1時間天気)</a>
+                <a href="https://www.jma.go.jp/bosai/forecast/" target="_blank" class="weather-btn secondary">🇯🇵 日本氣象廳 JMA</a>
+            </div>
+
             <div class="weather-grid">
                 <div class="weather-card">
                     <h4><span>D1（12/10 週四）丸龜・高知</span><span>☁️ 多雲</span></h4>
@@ -613,6 +660,10 @@
 
         <div class="weather-banner">
             <strong>☁️ 今日天氣預測（12/10）：</strong>丸龜・高知整日以<strong>多雲</strong>為主，降雨機率低，能見度佳。高知市氣溫 <strong>12°C – 18°C</strong>（體感舒適微涼，傍晚逛弘人市場與超市建議加件防風外套）。
+            <div class="weather-btn-group">
+                <a href="https://tenki.jp/forecast/8/40/7200/37202/1hour.html" target="_blank" class="weather-btn">⛅ 查看丸龜市每小時預報</a>
+                <a href="https://tenki.jp/forecast/8/42/7410/39201/1hour.html" target="_blank" class="weather-btn">⛅ 查看高知市每小時預報</a>
+            </div>
         </div>
         
         <div class="timeline">
@@ -718,6 +769,10 @@
             <strong>🌦️ 今日天氣預測（12/11）：</strong><br>
             • <strong>上午高知：</strong>多雲偶有短暫陣雨（降雨機率 60%，氣溫 <strong>10°C – 19°C</strong>），早晨逛高知城請攜帶雨具。<br>
             • <strong>下午～晚間松山：</strong>轉為<strong>多雲天氣（氣溫 10°C – 17°C）</strong>，傍晚降雨機率低，適合登高看夕陽與夜逛道後溫泉街。
+            <div class="weather-btn-group">
+                <a href="https://tenki.jp/forecast/8/42/7410/39201/1hour.html" target="_blank" class="weather-btn">🌦️ 查看高知市每小時預報</a>
+                <a href="https://tenki.jp/forecast/8/41/7310/38201/1hour.html" target="_blank" class="weather-btn">🌅 查看松山市每小時預報</a>
+            </div>
         </div>
 
         <div class="timeline">
@@ -776,6 +831,10 @@
             <strong>🌧️ 今日天氣預測（12/12）：</strong><br>
             • <strong>清晨松山：</strong>多雲時有陣雨（10°C – 14°C），因此取消日出行程直接搭車前往岡山。<br>
             • <strong>白天岡山：</strong><strong>多雲時有陣雨（降雨機率 60%，氣溫 7°C – 12°C）</strong>，氣溫明顯轉冷且吹東北風，參觀岡山城與後樂園請務必穿暖並隨身攜帶雨具。
+            <div class="weather-btn-group">
+                <a href="https://tenki.jp/forecast/8/41/7310/38201/1hour.html" target="_blank" class="weather-btn">🌧️ 查看松山市每小時預報</a>
+                <a href="https://tenki.jp/forecast/7/36/6610/33100/1hour.html" target="_blank" class="weather-btn">🌧️ 查看岡山市每小時預報</a>
+            </div>
         </div>
 
         <div class="timeline">
@@ -967,6 +1026,7 @@
 
 </body>
 </html>
+
 
 
 
