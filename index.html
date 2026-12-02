@@ -20,6 +20,11 @@
             --info-blue-bg: #edf7fc;
             --info-blue-border: #3182ce;
             --info-blue-text: #1a4971;
+            --weather-bg: #f0f7f4;
+            --weather-border: #38a169;
+            --weather-text: #22543d;
+            --sunset-bg: #fff5eb;
+            --sunset-border: #dd6b20;
             --text-main: #2d2b2a;
             --text-muted: #6e6963;
             --border-light: #e5dec9;
@@ -64,7 +69,7 @@
             padding: 0 16px;
         }
 
-        /* 頁籤選單 (Tab Navigation) - 手機橫向滾動與點擊操作優化 */
+        /* 頁籤選單 (Tab Navigation) */
         .tab-nav {
             display: flex;
             justify-content: flex-start;
@@ -163,6 +168,54 @@
         .info-box h4 {
             color: var(--primary-dark);
             margin-bottom: 8px;
+        }
+
+        /* 天氣預報卡片 */
+        .weather-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+        }
+
+        .weather-card {
+            background-color: var(--weather-bg);
+            border: 1px solid #c6f6d5;
+            border-left: 5px solid var(--weather-border);
+            border-radius: 8px;
+            padding: 14px 16px;
+            color: var(--weather-text);
+        }
+
+        .weather-card h4 {
+            font-size: 1.02rem;
+            margin-bottom: 6px;
+            color: #1c4532;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .weather-banner {
+            background-color: var(--weather-bg);
+            border: 1px solid #c6f6d5;
+            border-left: 5px solid var(--weather-border);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-top: 14px;
+            color: var(--weather-text);
+            font-size: 0.94rem;
+        }
+
+        /* 夕陽專屬資訊盒 */
+        .sunset-box {
+            background: linear-gradient(to right, #fff8f1, #ffedd5);
+            border: 1px solid #fbd38d;
+            border-left: 5px solid var(--sunset-border);
+            padding: 12px 14px;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-size: 0.93rem;
+            color: #7b341e;
         }
 
         /* 警示與提醒盒 */
@@ -402,17 +455,17 @@
 
 <header>
     <h1>四國三日行程表（2026/12/10 - 12/12）</h1>
-    <p>關西機場進 ➔ 丸龜・高知 ➔ 松山道後 ➔ 岡山漫步離境</p>
+    <p>關西機場進 ➔ 丸龜・高知 ➔ 松山道後夕陽 ➔ 岡山漫步離境</p>
 </header>
 
 <div class="container">
 
-    <!-- 行程天數頁籤選單 (手機可橫向滑動點擊) -->
+    <!-- 行程天數頁籤選單 -->
     <div class="tab-nav">
-        <button class="tab-btn active" onclick="switchTab(this, 'overview')">📌 總覽與電子票指南</button>
+        <button class="tab-btn active" onclick="switchTab(this, 'overview')">📌 總覽・天氣・電子票</button>
         <button class="tab-btn" onclick="switchTab(this, 'day1')">Day 1 正案（丸龜・高知）</button>
         <button class="tab-btn" onclick="switchTab(this, 'day1-backup')">Day 1 備案</button>
-        <button class="tab-btn" onclick="switchTab(this, 'day2')">Day 2（高知・松山・道後）</button>
+        <button class="tab-btn" onclick="switchTab(this, 'day2')">Day 2（高知・松山・道後夕陽）</button>
         <button class="tab-btn" onclick="switchTab(this, 'day3')">Day 3（07:02松山➔岡山慢遊➔機場）</button>
         <button class="tab-btn" onclick="switchTab(this, 'day3-backup')">Day 3 備案（丸龜城）</button>
         <button class="tab-btn" onclick="switchTab(this, 'souvenirs')">🛍️ 伴手禮清單</button>
@@ -421,6 +474,31 @@
 
     <!-- 頁籤內容：總覽與電子票指南 -->
     <div id="overview" class="tab-content active">
+        <div class="card">
+            <h2 class="card-title">⛅ D1 – D3 當地天氣預測總覽（12/2 氣象預報）</h2>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">※ 8–10 天長期預報仍有變動可能，出發前 2 日請再確認日本氣象廳最新動態。</p>
+            <div class="weather-grid">
+                <div class="weather-card">
+                    <h4><span>D1（12/10 週四）丸龜・高知</span><span>☁️ 多雲</span></h4>
+                    <p><strong>氣溫：</strong>高知 <strong>12°C – 18°C</strong>（岡山 8°C – 14°C）</p>
+                    <p><strong>降雨機率：</strong>低（多雲為主，適合丸龜城登高與峽谷列車觀景）</p>
+                    <p><strong>穿搭建議：</strong>洋蔥式穿法（發熱衣＋針織衫＋防風外套），早晚略涼。</p>
+                </div>
+                <div class="weather-card">
+                    <h4><span>D2（12/11 週五）高知 ➔ 松山</span><span>🌦️ 轉多雲</span></h4>
+                    <p><strong>氣溫：</strong>高知 10°C – 19°C ／ 松山 <strong>10°C – 17°C</strong></p>
+                    <p><strong>降雨機率：</strong>高知白天有短暫陣雨（60%）；下午抵達松山為<strong>多雲無雨</strong>，<strong>17:00 伊佐爾波神社夕陽</strong>有機會見霞光！</p>
+                    <p><strong>穿搭建議：</strong>隨身帶摺疊傘，傍晚在道後吹風需戴圍巾。</p>
+                </div>
+                <div class="weather-card">
+                    <h4><span>D3（12/12 週六）松山 ➔ 岡山</span><span>🌧️ 多雲偶雨</span></h4>
+                    <p><strong>氣溫：</strong>松山 10°C – 14°C ／ 岡山 <strong>7°C – 12°C</strong></p>
+                    <p><strong>降雨機率：</strong><strong>60%</strong>（清晨天氣不優故取消日出；岡山白天多雲時有陣雨且氣溫明顯轉冷）</p>
+                    <p><strong>穿搭建議：</strong>請穿保暖厚外套、防水好走的鞋，備妥雨具。</p>
+                </div>
+            </div>
+        </div>
+
         <div class="card">
             <h2 class="card-title">📌 航班資訊與住宿總覽</h2>
             <div class="info-grid">
@@ -532,6 +610,10 @@
             <span>DAY 1（12/10 週四）：關西機場 ➔ 丸龜城 ➔ 高知</span>
             <span>宿：多美迎高知飯店</span>
         </div>
+
+        <div class="weather-banner">
+            <strong>☁️ 今日天氣預測（12/10）：</strong>丸龜・高知整日以<strong>多雲</strong>為主，降雨機率低，能見度佳。高知市氣溫 <strong>12°C – 18°C</strong>（體感舒適微涼，傍晚逛弘人市場與超市建議加件防風外套）。
+        </div>
         
         <div class="timeline">
             <div class="timeline-item">
@@ -628,9 +710,16 @@
     <!-- 頁籤內容：Day 2 -->
     <div id="day2" class="tab-content">
         <div class="day-header">
-            <span>DAY 2（12/11 週五）：高知 ➔ 松山 ➔ 道後溫泉</span>
+            <span>DAY 2（12/11 週五）：高知 ➔ 松山 ➔ 伊佐爾波神社夕陽・道後溫泉</span>
             <span>宿：東橫INN 松山一番町</span>
         </div>
+
+        <div class="weather-banner">
+            <strong>🌦️ 今日天氣預測（12/11）：</strong><br>
+            • <strong>上午高知：</strong>多雲偶有短暫陣雨（降雨機率 60%，氣溫 <strong>10°C – 19°C</strong>），早晨逛高知城請攜帶雨具。<br>
+            • <strong>下午～晚間松山：</strong>轉為<strong>多雲天氣（氣溫 10°C – 17°C）</strong>，傍晚降雨機率低，適合登高看夕陽與夜逛道後溫泉街。
+        </div>
+
         <div class="timeline">
             <div class="timeline-item">
                 <div class="time-badge">07:45 – 10:30</div>
@@ -645,15 +734,27 @@
                 </div>
             </div>
             <div class="timeline-item">
-                <div class="time-badge">14:40 – 16:00</div>
+                <div class="time-badge">14:40 – 15:55</div>
                 <div class="timeline-content">
-                    東橫INN 寄行李 ➔ <a href="https://maps.google.com/?q=Matsuyama+Castle" target="_blank" class="map-link">松山城 🏯</a> 參觀。
+                    東橫INN 寄行李 ➔ <a href="https://maps.google.com/?q=Matsuyama+Castle" target="_blank" class="map-link">松山城 🏯</a> 參觀（留意時間，15:55 前搭纜車下山準備前往道後追夕陽）。
                 </div>
             </div>
             <div class="timeline-item">
-                <div class="time-badge">16:05 – 21:00</div>
+                <div class="time-badge">16:00 – 17:20</div>
                 <div class="timeline-content">
-                    搭路面電車前往道後溫泉 <span class="ticket-tag tag-ic">刷 ICOCA</span> ➔ 伊佐爾波神社 ➔ 道後商店街與溫泉本館。
+                    <strong>搭路面電車前往道後溫泉 <span class="ticket-tag tag-ic">刷 ICOCA</span> ➔ <a href="https://maps.google.com/?q=Isaniwa+Shrine" target="_blank" class="map-link">伊佐爾波神社（伊波爾神社）</a> 賞夕陽</strong>
+                    <div class="sunset-box">
+                        🌅 <strong>12/11 伊佐爾波神社夕陽時刻與拍攝攻略：</strong><br>
+                        • <strong>當日日落（日の入り）時刻：</strong><strong>17:00</strong>（暮光餘暉約持續至 <strong>17:16</strong>）。<br>
+                        • <strong>最佳抵達時間：</strong>建議 <strong>16:25 – 16:35</strong> 抵達神社山腳，爬上 135 階石階後正好迎接 16:40–17:00 的金黃色魔幻時刻（Magic Hour）。<br>
+                        • <strong>觀景亮點：</strong>日本三大八幡造之一的朱紅色樓門在夕陽斜射下極為耀眼，回望階梯下方還能將松山市區與遠方山巒落日餘暉盡收眼底。
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-badge">17:20 – 21:00</div>
+                <div class="timeline-content">
+                    漫步道後商店街（少爺機關鐘整點報時）、道後溫泉本館與飛鳥乃湯泉泡湯晚餐。
                     <div class="highlight-important">
                         🛒 <strong>愛媛松山買水果推薦（愛媛是柑橘王國！）：</strong><br>
 - <strong><a href="https://maps.google.com/?q=Matsuyama+Mitsukoshi" target="_blank" class="map-link">松山三越百貨 B1 超市</a></strong>（在大街道站旁，步行即達）：有販售高品質、精選產地的高級蜜柑與當季美味切片水果。<br>
@@ -671,13 +772,19 @@
             <span>天氣不佳取消日出・提早逛岡山</span>
         </div>
 
+        <div class="weather-banner">
+            <strong>🌧️ 今日天氣預測（12/12）：</strong><br>
+            • <strong>清晨松山：</strong>多雲時有陣雨（10°C – 14°C），因此取消日出行程直接搭車前往岡山。<br>
+            • <strong>白天岡山：</strong><strong>多雲時有陣雨（降雨機率 60%，氣溫 7°C – 12°C）</strong>，氣溫明顯轉冷且吹東北風，參觀岡山城與後樂園請務必穿暖並隨身攜帶雨具。
+        </div>
+
         <div class="timeline">
             <div class="timeline-item">
                 <div class="time-badge">06:15 – 06:50</div>
                 <div class="timeline-content">
                     <strong>東橫INN 退房前往 JR 松山站</strong>
                     <ul class="item-details">
-                        <li>清晨天氣不優取消道後日出行程，睡飽整裝後於大街道搭路面電車至 <a href="https://maps.google.com/?q=Matsuyama+Station" target="_blank" class="map-link">JR 松山站</a> <span class="ticket-tag tag-ic">刷 ICOCA</span>。</li>
+                        <li>清晨天氣不優取消道後日出行程，整裝後於大街道搭路面電車至 <a href="https://maps.google.com/?q=Matsuyama+Station" target="_blank" class="map-link">JR 松山站</a> <span class="ticket-tag tag-ic">刷 ICOCA</span>。</li>
                         <li>抵達車站後，先在綠色窗口／售票機買好<strong>「兒島 ➔ 岡山」補票券（¥1,270）</strong>，再掃手機 QR Code 進站。</li>
                     </ul>
                 </div>
@@ -704,8 +811,8 @@
                 <div class="timeline-content">
                     <strong>岡山城＆後樂園悠閒走走（約 1 小時 50 分）</strong>
                     <ul class="item-details">
-                        <li>搭岡山路面電車（東山線至「城下」站，刷 ICOCA）或沿桃太郎大通散步前往 <a href="https://maps.google.com/?q=Okayama+Castle" target="_blank" class="map-link">岡山城 🏯</a> 參觀漆黑天守閣。</li>
-                        <li>時間充裕可順遊一橋之隔的日本三大名園 <a href="https://maps.google.com/?q=Okayama+Korakuen" target="_blank" class="map-link">岡山後樂園</a> 散步拍照，或逛逛 <a href="https://maps.google.com/?q=Omotecho+Shopping+Street+Okayama" target="_blank" class="map-link">表町商店街</a> 感受在地氛圍。</li>
+                        <li>搭岡山路面電車（東山線至「城下」站，刷 ICOCA）或沿桃太郎大通散步前往 <a href="https://maps.google.com/?q=Okayama+Castle" target="_blank" class="map-link">岡山城 🏯</a> 參觀漆黑天守閣（雨天也可在天守閣內部展示館輕鬆參觀）。</li>
+                        <li>若雨勢不大可順遊一橋之隔的日本三大名園 <a href="https://maps.google.com/?q=Okayama+Korakuen" target="_blank" class="map-link">岡山後樂園</a>；若遇雨勢較大則可轉往有遮雨棚的 <a href="https://maps.google.com/?q=Omotecho+Shopping+Street+Okayama" target="_blank" class="map-link">表町商店街</a> 散步逛街。</li>
                     </ul>
                     <div class="highlight-important">
                         <strong>⚠️ 嚴格時間底線：</strong>最晚 <strong>11:50</strong> 必須離開景區搭車返回岡山站，預留充足午餐與採買時間！
@@ -847,15 +954,12 @@
 
 <script>
     function switchTab(btn, tabId) {
-        // 移除所有按鈕的 active 樣式
         const buttons = document.querySelectorAll('.tab-btn');
         buttons.forEach(b => b.classList.remove('active'));
 
-        // 隱藏所有分頁內容
         const contents = document.querySelectorAll('.tab-content');
         contents.forEach(c => c.classList.remove('active'));
 
-        // 啟用點擊的按鈕與對應內容
         btn.classList.add('active');
         document.getElementById(tabId).classList.add('active');
     }
@@ -863,5 +967,7 @@
 
 </body>
 </html>
+
+
 
 
