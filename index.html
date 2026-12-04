@@ -151,7 +151,53 @@
             margin-bottom: 16px;
             display: flex;
             align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
             gap: 8px;
+        }
+
+        /* 自動天氣同步狀態列 */
+        .sync-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            background-color: #e6fffa;
+            border: 1px solid #81e6d9;
+            border-radius: 8px;
+            padding: 8px 14px;
+            margin-bottom: 12px;
+            font-size: 0.88rem;
+            color: #234e52;
+        }
+
+        .sync-btn {
+            background-color: #2c7a7b;
+            color: #ffffff;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .sync-btn:hover {
+            background-color: #234e52;
+        }
+
+        .wind-alert-dynamic {
+            display: none;
+            background-color: #fff5f5;
+            border: 2px solid #e53e3e;
+            border-radius: 8px;
+            padding: 12px 15px;
+            margin-bottom: 14px;
+            color: #9b2c2c;
+            font-size: 0.93rem;
+            font-weight: 600;
         }
 
         /* 總覽資訊 */
@@ -637,7 +683,7 @@
 
     <!-- 行程天數頁籤選單 -->
     <div class="tab-nav">
-        <button class="tab-btn active" onclick="switchTab(this, 'overview')">📌 總覽・天氣・JR運行</button>
+        <button class="tab-btn active" onclick="switchTab(this, 'overview')">📌 總覽・自動天氣・JR運行</button>
         <button class="tab-btn" onclick="switchTab(this, 'day1')">Day 1 正案（丸龜・高知）</button>
         <button class="tab-btn" onclick="switchTab(this, 'day1-backup')">Day 1 備案</button>
         <button class="tab-btn" onclick="switchTab(this, 'day2')">Day 2（高知・松山・道後夕陽）</button>
@@ -651,7 +697,17 @@
     <!-- 頁籤內容：總覽與電子票指南 -->
     <div id="overview" class="tab-content active">
         <div class="card">
-            <h2 class="card-title">⛅ D1 – D3 當地天氣與 JR 列車運行即時查詢</h2>
+            <h2 class="card-title">
+                <span>⛅ D1 – D3 當地天氣（自動同步日本氣象廳）與 JR 列車運行</span>
+            </h2>
+
+            <div class="sync-bar">
+                <span id="weatherSyncStatus">⏳ 正在自動連線日本氣象廳（JMA）模型更新 12/10–12/12 最新預報...</span>
+                <button type="button" class="sync-btn" onclick="fetchLatestJapanWeather()">🔄 立即重新抓取</button>
+            </div>
+
+            <div id="setoWindAlert" class="wind-alert-dynamic"></div>
+
             <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 10px;">※ 冬季瀨戶大橋線（宇多津 ⇄ 兒島）受海上強風影響大於降雨，出發前與當天早上請善用下方按鈕確認最新動態：</p>
             
             <div class="weather-btn-group" style="margin-bottom: 8px; background: #f4f9f6; padding: 10px 12px; border-radius: 8px; border: 1px dashed #9ae6b4;">
@@ -671,21 +727,21 @@
 
             <div class="weather-grid">
                 <div class="weather-card">
-                    <h4><span>D1（12/10 週四）丸龜・高知</span><span>☁️ 多雲</span></h4>
-                    <p><strong>氣溫：</strong>高知 <strong>12°C – 18°C</strong>（岡山 8°C – 14°C）</p>
-                    <p><strong>運行評估：</strong>多雲、降雨機率低，特急南風號正常行駛機率高（95%+）。</p>
+                    <h4><span>D1（12/10 週四）丸龜・高知</span><span id="ov-d1-icon">☁️ 多雲</span></h4>
+                    <p id="ov-d1-temp"><strong>氣溫：</strong>高知 <strong>13°C – 19°C</strong> ／ 丸龜 <strong>10°C – 16°C</strong></p>
+                    <p id="ov-d1-desc"><strong>運行評估：</strong>多雲、降雨機率低，特急南風號正常行駛機率高。</p>
                     <p><strong>穿搭建議：</strong>洋蔥式穿法（發熱衣＋針織衫＋防風外套），早晚略涼。</p>
                 </div>
                 <div class="weather-card">
-                    <h4><span>D2（12/11 週五）高知 ➔ 松山</span><span>🌦️ 轉多雲</span></h4>
-                    <p><strong>氣溫：</strong>高知 10°C – 19°C ／ 松山 <strong>10°C – 17°C</strong></p>
-                    <p><strong>天氣動態：</strong>高知白天有短暫陣雨（60%）；下午抵達松山轉為<strong>多雲無雨</strong>，<strong>17:00 伊佐爾波神社夕陽</strong>有機會見霞光！</p>
+                    <h4><span>D2（12/11 週五）高知 ➔ 松山</span><span id="ov-d2-icon">☁️ 多雲偶雨</span></h4>
+                    <p id="ov-d2-temp"><strong>氣溫：</strong>高知 <strong>10°C – 18°C</strong> ／ 松山 <strong>12°C – 18°C</strong></p>
+                    <p id="ov-d2-desc"><strong>天氣動態：</strong>高知多雲（10°C–18°C）；松山多雲、晚間可能有小雨，16:00 抵達道後先看西方雲層決定是否登神社看夕陽。</p>
                     <p><strong>穿搭建議：</strong>隨身帶摺疊傘，傍晚在道後吹風需戴圍巾。</p>
                 </div>
                 <div class="weather-card">
-                    <h4><span>D3（12/12 週六）松山 ➔ 岡山</span><span>🌧️ 多雲偶雨</span></h4>
-                    <p><strong>氣溫：</strong>松山 10°C – 14°C ／ 岡山 <strong>7°C – 12°C</strong></p>
-                    <p><strong>運行評估：</strong>07:02 潮風號準時發車機率高，但需留意瀨戶大橋是否吹起強風（已預留 3 小時+緩衝與巴士備案）。</p>
+                    <h4><span>D3（12/12 週六）松山 ➔ 岡山</span><span id="ov-d3-icon">🌧️ 多雲偶雨</span></h4>
+                    <p id="ov-d3-temp"><strong>氣溫：</strong>松山 <strong>10°C – 14°C</strong> ／ 岡山 <strong>7°C – 12°C</strong></p>
+                    <p id="ov-d3-desc"><strong>運行評估：</strong>07:02 潮風號準時發車機率高，但需留意瀨戶大橋是否吹起強風（已預留緩衝與巴士備案）。</p>
                     <p><strong>穿搭建議：</strong>請穿保暖厚外套、防水好走的鞋，備妥雨具。</p>
                 </div>
             </div>
@@ -850,9 +906,9 @@
             <span>宿：多美迎高知飯店</span>
         </div>
 
-        <div class="weather-banner">
+        <div class="weather-banner" id="d1-weather-banner">
             <strong>☁️ 今日天氣與列車運行評估（12/10）：</strong><br>
-            丸龜・高知整日以<strong>多雲</strong>為主，降雨機率低，特急南風號正常開行機率極高。高知市氣溫 <strong>12°C – 18°C</strong>（體感舒適微涼，傍晚逛弘人市場與超市建議加件防風外套）。
+            <span id="d1-weather-text">丸龜（<strong>10°C – 16°C</strong>）・高知（<strong>13°C – 19°C</strong>）整日以<strong>多雲</strong>為主，降雨機率低，特急南風號正常開行機率極高（傍晚逛弘人市場與超市建議加件防風外套）。</span>
             <div class="weather-btn-group">
                 <a href="https://tenki.jp/forecast/8/40/7200/37202/1hour.html" target="_blank" class="weather-btn">⛅ 丸龜市每小時預報</a>
                 <a href="https://tenki.jp/forecast/8/42/7410/39201/1hour.html" target="_blank" class="weather-btn">⛅ 高知市每小時預報</a>
@@ -964,12 +1020,11 @@
             <span>宿：東橫INN 松山一番町</span>
         </div>
 
-        <div class="weather-banner">
-            <strong>🌦️ 今日天氣預測（12/11）：</strong><br>
-            • <strong>上午高知：</strong>多雲偶有短暫陣雨（降雨機率 60%，氣溫 <strong>10°C – 19°C</strong>），早晨逛高知城請攜帶雨具。<br>
-            • <strong>下午～晚間松山：</strong>轉為<strong>多雲天氣（氣溫 10°C – 17°C）</strong>，傍晚降雨機率低，適合登高看夕陽與夜逛道後溫泉街。
+        <div class="weather-banner" id="d2-weather-banner">
+            <strong>☁️ 今日天氣預測（12/11）：</strong><br>
+            <span id="d2-weather-text">• <strong>上午高知：</strong>多雲（氣溫 <strong>10°C – 18°C</strong>），早晨逛高知城舒適涼爽。<br>• <strong>下午～晚間松山（道後溫泉）：</strong><strong>多雲、晚間可能有小雨（氣溫 12°C – 18°C）</strong>，下午戶外參觀影響不大，傍晚彩霞機率中等，請隨身帶摺疊傘。</span>
             <div class="weather-btn-group">
-                <a href="https://tenki.jp/forecast/8/42/7410/39201/1hour.html" target="_blank" class="weather-btn">🌦️ 查看高知市每小時預報</a>
+                <a href="https://tenki.jp/forecast/8/42/7410/39201/1hour.html" target="_blank" class="weather-btn">⛅ 查看高知市每小時預報</a>
                 <a href="https://tenki.jp/forecast/8/41/7310/38201/1hour.html" target="_blank" class="weather-btn">🌅 查看松山市每小時預報</a>
             </div>
         </div>
@@ -1059,10 +1114,9 @@
                 <div class="timeline-content">
                     <strong>搭路面電車前往道後溫泉 <span class="ticket-tag tag-ic">刷 ICOCA</span> ➔ <a href="https://maps.google.com/?q=Isaniwa+Shrine" target="_blank" class="map-link">伊佐爾波神社（伊波爾神社）</a> 賞夕陽</strong>
                     <div class="sunset-box">
-                        🌅 <strong>12/11 伊佐爾波神社夕陽時刻與拍攝攻略：</strong><br>
+                        🌅 <strong>12/11 伊佐爾波神社夕陽時刻與看雲層應變攻略：</strong><br>
                         • <strong>當日日落（日の入り）時刻：</strong><strong>17:00</strong>（暮光餘暉約持續至 <strong>17:16</strong>）。<br>
-                        • <strong>最佳抵達時間：</strong>建議 <strong>16:25 – 16:35</strong> 抵達神社山腳，爬上 135 階石階後正好迎接 16:40–17:00 的金黃色魔幻時刻（Magic Hour）。<br>
-                        • <strong>觀景亮點：</strong>日本三大八幡造之一的朱紅色樓門在夕陽斜射下極為耀眼，回望階梯下方還能將松山市區與遠方山巒落日餘暉盡收眼底。
+                        • <strong>現場看雲層決定動線（彩霞機率約 40%–50%）：</strong><strong>16:00</strong> 抵達道後溫泉站時先抬頭觀察<strong>西方天際線雲層</strong>——若西方雲層有破口或透光，建議 <strong>16:25–16:35</strong> 爬上 135 階石階迎接夕陽霞光；若低雲厚重完全遮蔽西方，則不必爬階梯吹冷風，直接逛道後商店街喝熱蜜柑汁或先去泡湯！
                     </div>
                 </div>
             </div>
@@ -1093,10 +1147,9 @@
             <span>天氣不佳取消日出・提早逛岡山</span>
         </div>
 
-        <div class="weather-banner">
+        <div class="weather-banner" id="d3-weather-banner">
             <strong>🌧️ 今日天氣與列車運行評估（12/12）：</strong><br>
-            • <strong>清晨松山（07:02 潮風號）：</strong>多雲時有陣雨（10°C – 14°C），首發區間準時發車機率高（85–90%），主要需留意<strong>瀨戶大橋海上風速</strong>。<br>
-            • <strong>白天岡山：</strong><strong>多雲時有陣雨（降雨機率 60%，氣溫 7°C – 12°C）</strong>，氣溫明顯轉冷，參觀岡山城與後樂園請務必穿暖並隨身攜帶雨具。
+            <span id="d3-weather-text">• <strong>清晨松山（07:02 潮風號）：</strong>多雲時有陣雨（<strong>10°C – 14°C</strong>），首發區間準時發車機率高（85–90%），主要需留意<strong>瀨戶大橋海上風速</strong>。<br>• <strong>白天岡山：</strong><strong>多雲時有陣雨（氣溫 7°C – 12°C）</strong>，氣溫明顯轉冷，參觀岡山城與後樂園請務必穿暖並隨身攜帶雨具。</span>
             <div class="weather-btn-group">
                 <a href="https://tenki.jp/forecast/8/41/7310/38201/1hour.html" target="_blank" class="weather-btn">🌧️ 松山市每小時預報</a>
                 <a href="https://tenki.jp/forecast/7/36/6610/33100/1hour.html" target="_blank" class="weather-btn">🌧️ 岡山市每小時預報</a>
@@ -1104,6 +1157,8 @@
                 <a href="https://trafficinfo.westjr.co.jp/chugoku.html" target="_blank" class="train-btn jr-west">🚄 JR 西日本運行情報</a>
             </div>
         </div>
+
+        <div id="d3WindAlert" class="wind-alert-dynamic" style="margin-top: 12px;"></div>
 
         <div class="contingency-box">
             <h4>🌪️ 冬季極端強風停駛緊急備案（若瀨戶大橋線停開）：</h4>
@@ -1303,7 +1358,7 @@
                 </label>
                 <label class="check-item" data-key="chk-umbrella">
                     <input type="checkbox" onchange="toggleCheckItem(this)">
-                    <span>輕量摺疊傘／防潑水外套（D2 高知上午與 D3 松山・岡山皆有陣雨機率）</span>
+                    <span>輕量摺疊傘／防潑水外套（D2 高知與 D3 松山・岡山皆有陣雨機率）</span>
                 </label>
                 <label class="check-item" data-key="chk-shoes">
                     <input type="checkbox" onchange="toggleCheckItem(this)">
@@ -1463,11 +1518,130 @@
         }
     }
 
-    document.addEventListener('DOMContentLoaded', loadChecklistState);
+    // WMO 天氣代碼轉換為中文與圖示
+    function decodeWmoWeather(code) {
+        if (code === 0) return { icon: '☀️', text: '晴朗' };
+        if (code === 1) return { icon: '🌤️', text: '大致晴朗' };
+        if (code === 2) return { icon: '⛅', text: '多雲時晴' };
+        if (code === 3) return { icon: '☁️', text: '陰天多雲' };
+        if (code === 45 || code === 48) return { icon: '🌫️', text: '起霧' };
+        if ([51, 53, 55, 56, 57].includes(code)) return { icon: '🌦️', text: '毛毛雨' };
+        if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return { icon: '🌧️', text: '陣雨／降雨' };
+        if ([71, 73, 75, 77, 85, 86].includes(code)) return { icon: '❄️', text: '降雪' };
+        if ([95, 96, 99].includes(code)) return { icon: '⛈️', text: '雷陣雨' };
+        return { icon: '⛅', text: '多雲' };
+    }
+
+    // 自動連線日本氣象廳 (JMA via Open-Meteo) 更新 2026/12/10 - 12/12 天氣與瀨戶大橋風速
+    async function fetchLatestJapanWeather() {
+        const statusEl = document.getElementById('weatherSyncStatus');
+        if (statusEl) {
+            statusEl.textContent = '⏳ 正在自動連線日本氣象廳（JMA）模型更新 12/10–12/12 最新預報...';
+        }
+
+        const cities = [
+            { name: '丸龜', lat: 34.289, lon: 133.797 },
+            { name: '高知', lat: 33.559, lon: 133.531 },
+            { name: '松山', lat: 33.839, lon: 132.765 },
+            { name: '岡山', lat: 34.655, lon: 133.919 },
+            { name: '兒島(瀨戶大橋)', lat: 34.462, lon: 133.805 }
+        ];
+
+        const lats = cities.map(c => c.lat).join(',');
+        const lons = cities.map(c => c.lon).join(',');
+        const url = `https://api.open-meteo.com/v1/jma?latitude=${lats}&longitude=${lons}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_gusts_10m_max&wind_speed_unit=ms&timezone=Asia%2FTokyo&start_date=2026-12-10&end_date=2026-12-12`;
+
+        try {
+            const res = await fetch(url);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const data = await res.json();
+            if (!Array.isArray(data) || data.length < 5) throw new Error('資料格式異常');
+
+            const getDay = (cityIdx, dayIdx) => {
+                const d = data[cityIdx].daily;
+                const w = decodeWmoWeather(d.weather_code[dayIdx]);
+                return {
+                    icon: w.icon,
+                    text: w.text,
+                    tmax: Math.round(d.temperature_2m_max[dayIdx]),
+                    tmin: Math.round(d.temperature_2m_min[dayIdx]),
+                    pop: d.precipitation_probability_max ? d.precipitation_probability_max[dayIdx] : null,
+                    gust: d.wind_gusts_10m_max ? Math.round(d.wind_gusts_10m_max[dayIdx]) : null
+                };
+            };
+
+            const marugameD1 = getDay(0, 0);
+            const kochiD1 = getDay(1, 0);
+            const kochiD2 = getDay(1, 1);
+            const matsuyamaD2 = getDay(2, 1);
+            const matsuyamaD3 = getDay(2, 2);
+            const okayamaD3 = getDay(3, 2);
+            const kojimaD3 = getDay(4, 2);
+
+            // 更新總覽卡片
+            document.getElementById('ov-d1-icon').textContent = `${kochiD1.icon} ${kochiD1.text}`;
+            document.getElementById('ov-d1-temp').innerHTML = `<strong>氣溫：</strong>高知 <strong>${kochiD1.tmin}°C – ${kochiD1.tmax}°C</strong> ／ 丸龜 <strong>${marugameD1.tmin}°C – ${marugameD1.tmax}°C</strong>`;
+            document.getElementById('ov-d1-desc').innerHTML = `<strong>最新預報：</strong>丸龜${marugameD1.text}${marugameD1.pop !== null ? `（降雨 ${marugameD1.pop}%）` : ''}、高知${kochiD1.text}${kochiD1.pop !== null ? `（降雨 ${kochiD1.pop}%）` : ''}。`;
+
+            document.getElementById('ov-d2-icon').textContent = `${matsuyamaD2.icon} ${matsuyamaD2.text}`;
+            document.getElementById('ov-d2-temp').innerHTML = `<strong>氣溫：</strong>高知 <strong>${kochiD2.tmin}°C – ${kochiD2.tmax}°C</strong> ／ 松山 <strong>${matsuyamaD2.tmin}°C – ${matsuyamaD2.tmax}°C</strong>`;
+            document.getElementById('ov-d2-desc').innerHTML = `<strong>最新預報：</strong>高知${kochiD2.text}${kochiD2.pop !== null ? `（降雨 ${kochiD2.pop}%）` : ''}；松山${matsuyamaD2.text}${matsuyamaD2.pop !== null ? `（降雨 ${matsuyamaD2.pop}%）` : ''}，16:00 抵達道後先看西方雲層決定是否登神社。`;
+
+            document.getElementById('ov-d3-icon').textContent = `${okayamaD3.icon} ${okayamaD3.text}`;
+            document.getElementById('ov-d3-temp').innerHTML = `<strong>氣溫：</strong>松山 <strong>${matsuyamaD3.tmin}°C – ${matsuyamaD3.tmax}°C</strong> ／ 岡山 <strong>${okayamaD3.tmin}°C – ${okayamaD3.tmax}°C</strong>`;
+            document.getElementById('ov-d3-desc').innerHTML = `<strong>最新預報：</strong>松山${matsuyamaD3.text}${matsuyamaD3.pop !== null ? `（降雨 ${matsuyamaD3.pop}%）` : ''}、岡山${okayamaD3.text}${okayamaD3.pop !== null ? `（降雨 ${okayamaD3.pop}%）` : ''}${kojimaD3.gust !== null ? `；瀨戶大橋最大陣風約 <strong>${kojimaD3.gust} m/s</strong>` : ''}。`;
+
+            // 更新 Day 1 / Day 2 / Day 3 橫幅
+            const d1TextEl = document.getElementById('d1-weather-text');
+            if (d1TextEl) {
+                d1TextEl.innerHTML = `丸龜（${marugameD1.icon} ${marugameD1.text} <strong>${marugameD1.tmin}°C – ${marugameD1.tmax}°C</strong>）・高知（${kochiD1.icon} ${kochiD1.text} <strong>${kochiD1.tmin}°C – ${kochiD1.tmax}°C</strong>${kochiD1.pop !== null ? `，降雨機率 ${kochiD1.pop}%` : ''}），傍晚逛弘人市場建議加件防風外套。`;
+            }
+
+            const d2TextEl = document.getElementById('d2-weather-text');
+            if (d2TextEl) {
+                d2TextEl.innerHTML = `• <strong>上午高知：</strong>${kochiD2.icon} ${kochiD2.text}（氣溫 <strong>${kochiD2.tmin}°C – ${kochiD2.tmax}°C</strong>${kochiD2.pop !== null ? `，降雨機率 ${kochiD2.pop}%` : ''}）。<br>• <strong>下午～晚間松山（道後溫泉）：</strong>${matsuyamaD2.icon} ${matsuyamaD2.text}（氣溫 <strong>${matsuyamaD2.tmin}°C – ${matsuyamaD2.tmax}°C</strong>${matsuyamaD2.pop !== null ? `，降雨機率 ${matsuyamaD2.pop}%` : ''}），16:00 抵達道後先看西方雲層決定是否爬階梯看夕陽。`;
+            }
+
+            const d3TextEl = document.getElementById('d3-weather-text');
+            if (d3TextEl) {
+                d3TextEl.innerHTML = `• <strong>清晨松山（07:02 潮風號）：</strong>${matsuyamaD3.icon} ${matsuyamaD3.text}（<strong>${matsuyamaD3.tmin}°C – ${matsuyamaD3.tmax}°C</strong>${matsuyamaD3.pop !== null ? `，降雨機率 ${matsuyamaD3.pop}%` : ''}）${kojimaD3.gust !== null ? `，兒島／瀨戶大橋陣風約 <strong>${kojimaD3.gust} m/s</strong>` : ''}。<br>• <strong>白天岡山：</strong>${okayamaD3.icon} ${okayamaD3.text}（<strong>氣溫 ${okayamaD3.tmin}°C – ${okayamaD3.tmax}°C</strong>${okayamaD3.pop !== null ? `，降雨機率 ${okayamaD3.pop}%` : ''}），請穿暖並隨身攜帶雨具。`;
+            }
+
+            // 瀨戶大橋陣風自動警示（>= 15 m/s 時亮起紅框提醒）
+            const windMsg = `⚠️ 瀨戶大橋風速自動提醒：12/12 兒島一帶預報最大陣風約 ${kojimaD3.gust} m/s（已達強風警戒門檻），12/12 早上 06:00 出門前請務必點開「JR 四國運行情報」確認瀨戶大橋線是否停駛，必要時改搭高速巴士 Madonna Express！`;
+            ['setoWindAlert', 'd3WindAlert'].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                if (kojimaD3.gust !== null && kojimaD3.gust >= 15) {
+                    el.textContent = windMsg;
+                    el.style.display = 'block';
+                } else {
+                    el.style.display = 'none';
+                }
+            });
+
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            if (statusEl) {
+                statusEl.innerHTML = `✅ <strong>已自動同步日本氣象廳（JMA）最新預報</strong>（更新時間：${hh}:${mm}）`;
+            }
+        } catch (err) {
+            if (statusEl) {
+                statusEl.innerHTML = `ℹ️ 目前為離線模式或暫無即時連線，已顯示最新預存預報數據（可點右側按鈕重試）`;
+            }
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        loadChecklistState();
+        fetchLatestJapanWeather();
+    });
 </script>
 
 </body>
 </html>
+
 
 
 
