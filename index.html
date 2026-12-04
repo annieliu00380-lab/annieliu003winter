@@ -30,6 +30,9 @@
             --stamp-bg: #faf5ff;
             --stamp-border: #805ad5;
             --stamp-text: #44337a;
+            --xmas-bg: #fff5f7;
+            --xmas-border: #d53f8c;
+            --xmas-text: #702459;
             --text-main: #2d2b2a;
             --text-muted: #6e6963;
             --border-light: #e5dec9;
@@ -346,6 +349,24 @@
 
         .food-box li {
             margin-bottom: 6px;
+        }
+
+        /* 聖誕燈飾專屬資訊盒 */
+        .xmas-box {
+            background-color: var(--xmas-bg);
+            border: 1px solid #fbb6ce;
+            border-left: 5px solid var(--xmas-border);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 0.93rem;
+            color: var(--xmas-text);
+        }
+
+        .xmas-box h4 {
+            color: #97266d;
+            margin-bottom: 6px;
+            font-size: 0.98rem;
         }
 
         /* 夕陽專屬資訊盒 */
@@ -710,7 +731,7 @@
 
 <header>
     <h1>四國三日優化行程（2026/12/10 - 12/12）</h1>
-    <p>關西機場進 ➔ 丸龜・高知 ➔ 松山道後夕陽 ➔ 岡山漫步離境</p>
+    <p>關西機場進 ➔ 丸龜・高知 ➔ 松山道後夕陽・大街道聖誕燈飾 ➔ 岡山漫步離境</p>
 </header>
 
 <div class="container">
@@ -720,7 +741,7 @@
         <button class="tab-btn active" onclick="switchTab(this, 'overview')">📌 總覽・自動天氣・JR運行</button>
         <button class="tab-btn" onclick="switchTab(this, 'day1')">Day 1 正案（丸龜・高知）</button>
         <button class="tab-btn" onclick="switchTab(this, 'day1-backup')">Day 1 備案</button>
-        <button class="tab-btn" onclick="switchTab(this, 'day2')">Day 2（高知・松山・道後夕陽）</button>
+        <button class="tab-btn" onclick="switchTab(this, 'day2')">Day 2（高知・松山・道後・聖誕燈飾）</button>
         <button class="tab-btn" onclick="switchTab(this, 'day3')">Day 3（07:20潮風8號➔10:00岡山）</button>
         <button class="tab-btn" onclick="switchTab(this, 'day3-backup')">Day 3 備案（丸龜城）</button>
         <button class="tab-btn" onclick="switchTab(this, 'souvenirs')">🍽️ 三日美食・冬季水果名產</button>
@@ -769,7 +790,7 @@
                 <div class="weather-card">
                     <h4><span>D2（12/11 週五）高知 ➔ 松山</span><span id="ov-d2-icon">☁️ 多雲偶雨</span></h4>
                     <p id="ov-d2-temp"><strong>氣溫：</strong>高知 <strong>10°C – 18°C</strong> ／ 松山 <strong>12°C – 18°C</strong></p>
-                    <p id="ov-d2-desc"><strong>天氣動態：</strong>高知多雲（10°C–18°C）；松山多雲、晚間可能有小雨，16:00 抵達道後先看西方雲層決定是否登神社看夕陽。</p>
+                    <p id="ov-d2-desc"><strong>天氣動態：</strong>高知多雲（10°C–18°C）；松山多雲、晚間可能有小雨，晚間回大街道可順遊巨大聖誕樹與蜜柑犬燈飾。</p>
                     <p><strong>穿搭建議：</strong>隨身帶摺疊傘，傍晚在道後吹風需戴圍巾。</p>
                 </div>
                 <div class="weather-card">
@@ -1176,13 +1197,18 @@
             <div class="timeline-item">
                 <div class="time-badge">17:20 – 21:00</div>
                 <div class="timeline-content">
-                    漫步 <a href="https://maps.google.com/?q=Dogo+Haikara+Dori+Shopping+Arcade" target="_blank" class="map-link">道後商店街（ハイカラ通り）</a>（少爺機關鐘整點報時）、道後溫泉本館與飛鳥乃湯泉泡湯晚餐。
+                    漫步 <a href="https://maps.google.com/?q=Dogo+Haikara+Dori+Shopping+Arcade" target="_blank" class="map-link">道後商店街（ハイカラ通り）</a>（少爺機關鐘整點報時）、道後溫泉本館與飛鳥乃湯泉泡湯晚餐 ➔ 搭電車回大街道站。
                     
                     <div class="food-box">
                         <h4>🍢 12/11（五）道後溫泉傍晚錯峰用餐動線：</h4>
                         <ul>
                             <li><strong>17:30–18:30 先用餐避人潮 — <a href="https://maps.google.com/?q=名代つるちゃん+道後店" target="_blank" class="map-link">名代 つるちゃん（道後店）</a></strong>：道後溫泉傍晚泡湯人潮較多，建議 17:30–18:30 先進店吃熱呼呼的<strong>味噌關東煮</strong>（此時關東煮種類最齊全）與宇和島鯛魚飯，吃飽出來散步看整點少爺機關鐘或再去泡湯最愜意！</li>
                         </ul>
+                    </div>
+
+                    <div class="xmas-box">
+                        <h4>🎄 晚間順遊聖誕燈飾打卡（就在回飯店路上！）：</h4>
+                        <p>從道後溫泉搭路面電車回到「大街道」站下車後（就在<strong>東橫INN 松山一番町</strong>旁），別忘了走進<strong><a href="https://maps.google.com/?q=大街道商店街+松山" target="_blank" class="map-link">大街道商店街</a></strong>拱廊（點燈至<strong>隔日 01:00</strong>，完全不怕太晚）：仰頭有雪花與彩色光球燈飾，商店街內還立有一座<strong>紫粉色巨大聖誕樹</strong>，樹腳下擺著愛媛吉祥物<strong>「蜜柑犬（みきゃん）」與「ダークみきゃん」</strong>的聖誕造型，超適合拍照打卡再回飯店休息！</p>
                     </div>
 
                     <div class="highlight-important">
@@ -1768,7 +1794,7 @@
 
             document.getElementById('ov-d2-icon').textContent = `${matsuyamaD2.icon} ${matsuyamaD2.text}`;
             document.getElementById('ov-d2-temp').innerHTML = `<strong>氣溫：</strong>高知 <strong>${kochiD2.tmin}°C – ${kochiD2.tmax}°C</strong> ／ 松山 <strong>${matsuyamaD2.tmin}°C – ${matsuyamaD2.tmax}°C</strong>`;
-            document.getElementById('ov-d2-desc').innerHTML = `<strong>最新預報：</strong>高知${kochiD2.text}${kochiD2.pop !== null ? `（降雨 ${kochiD2.pop}%）` : ''}；松山${matsuyamaD2.text}${matsuyamaD2.pop !== null ? `（降雨 ${matsuyamaD2.pop}%）` : ''}，16:00 抵達道後先看西方雲層決定是否登神社。`;
+            document.getElementById('ov-d2-desc').innerHTML = `<strong>最新預報：</strong>高知${kochiD2.text}${kochiD2.pop !== null ? `（降雨 ${kochiD2.pop}%）` : ''}；松山${matsuyamaD2.text}${matsuyamaD2.pop !== null ? `（降雨 ${matsuyamaD2.pop}%）` : ''}，晚間回大街道可順遊巨大聖誕樹與蜜柑犬燈飾。`;
 
             document.getElementById('ov-d3-icon').textContent = `${okayamaD3.icon} ${okayamaD3.text}`;
             document.getElementById('ov-d3-temp').innerHTML = `<strong>氣溫：</strong>松山 <strong>${matsuyamaD3.tmin}°C – ${matsuyamaD3.tmax}°C</strong> ／ 岡山 <strong>${okayamaD3.tmin}°C – ${okayamaD3.tmax}°C</strong>`;
@@ -1824,6 +1850,8 @@
 
 </body>
 </html>
+
+
 
 
 
