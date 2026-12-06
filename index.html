@@ -461,7 +461,7 @@
             color: #103252;
         }
 
-        .epass-box ul {
+        .epass-box ul, .epass-box ol {
             padding-left: 20px;
             font-size: 0.95rem;
         }
@@ -593,14 +593,14 @@
             font-size: 0.8rem;
         }
 
-        ul.item-details {
+        ul.item-details, ol.item-details {
             margin-top: 6px;
             padding-left: 20px;
             font-size: 0.95rem;
             color: var(--text-main);
         }
 
-        ul.item-details li {
+        ul.item-details li, ol.item-details li {
             margin-bottom: 4px;
         }
 
@@ -741,7 +741,7 @@
         <button class="tab-btn active" onclick="switchTab(this, 'overview')">📌 總覽・自動天氣・JR運行</button>
         <button class="tab-btn" onclick="switchTab(this, 'day1')">Day 1 正案（丸龜・高知）</button>
         <button class="tab-btn" onclick="switchTab(this, 'day1-backup')">Day 1 備案</button>
-        <button class="tab-btn" onclick="switchTab(this, 'day2')">Day 2（高知・松山・道後・聖誕燈飾）</button>
+        <button class="tab-btn" onclick="switchTab(this, 'day2')">Day 2（高知城早散步・10:25巴士・松山）</button>
         <button class="tab-btn" onclick="switchTab(this, 'day3')">Day 3（07:20潮風8號➔10:00岡山）</button>
         <button class="tab-btn" onclick="switchTab(this, 'day3-backup')">Day 3 備案（丸龜城）</button>
         <button class="tab-btn" onclick="switchTab(this, 'souvenirs')">🍽️ 三日美食・冬季水果名產</button>
@@ -790,7 +790,7 @@
                 <div class="weather-card">
                     <h4><span>D2（12/11 週五）高知 ➔ 松山</span><span id="ov-d2-icon">☁️ 多雲偶雨</span></h4>
                     <p id="ov-d2-temp"><strong>氣溫：</strong>高知 <strong>10°C – 18°C</strong> ／ 松山 <strong>12°C – 18°C</strong></p>
-                    <p id="ov-d2-desc"><strong>天氣動態：</strong>高知多雲（10°C–18°C）；松山多雲、晚間可能有小雨，晚間回大街道可順遊巨大聖誕樹與蜜柑犬燈飾。</p>
+                    <p id="ov-d2-desc"><strong>天氣動態：</strong>上午高知多雲時晴（10°C–18°C）適合 08:30 提早進高知城；松山多雲、晚間可能有小雨，回大街道可順遊巨大聖誕樹與蜜柑犬燈飾。</p>
                     <p><strong>穿搭建議：</strong>隨身帶摺疊傘，傍晚在道後吹風需戴圍巾。</p>
                 </div>
                 <div class="weather-card">
@@ -803,11 +803,13 @@
         </div>
 
         <div class="card">
-            <h2 class="card-title">🚌 全程巴士上下車點防呆指南（非同一站牌）</h2>
+            <h2 class="card-title">🚌 全程巴士上下車點與站牌具體位置防呆指南</h2>
             <div class="alert-box" style="margin-bottom: 0;">
-                <h4>⚠️ 各段巴士搭車位置不同，請務必看清楚再候車：</h4>
+                <h4>⚠️ 各段巴士搭車位置與站牌地標不同，請務必看清楚再候車：</h4>
                 <ul>
-                    <li><strong>【D2 高知 ➔ 松山】播磨屋橋（はりまや橋）上車 ➔ 大街道下車：</strong>往松山方向的「Whale Express」與「南國快車號」是在<strong>播磨屋橋周邊的高速巴士站牌</strong>候車（非高知站巴士總站；播磨屋橋一帶有多個公車與路面電車站牌，建議提前 10 分鐘抵達核對站牌上的「松山」字樣）。抵達松山後於<strong>「大街道」</strong>下車，步行至東橫INN 松山一番町與松山城纜車站都很近。</li>
+                    <li><strong>【D2 高知 ➔ 松山】<a href="https://maps.google.com/?q=はりまや橋+高速バスのりば+高知" target="_blank" class="map-link">播磨屋橋（はりまや橋）高速巴士站牌</a>（10:25 南國快車號）➔ 大街道下車（12:57）：</strong><br>
+                    • <strong>具體位置與地標：</strong>從多美迎高知飯店步行約 5–7 分鐘（約 450 公尺）。位於<strong>播磨屋橋十字路口東南側・北向車道（往高知站方向一側，鄰近高知大丸百貨斜對面、播磨屋橋觀光巴士總站周邊人行道）</strong>，<strong>不是</strong>高知站巴士總站！播磨屋橋路口四個角落公車站牌很多，請務必在 <strong>10:15 前抵達</strong>，確認站牌頂部標示<strong>「高速バス 松山行き（なんごくエクスプレス）」</strong>再排隊。<br>
+                    • <strong>松山端下車與寄行李：</strong>12:57 抵達松山<strong>「大街道」</strong>站牌下車，步行 3 分鐘即達<strong>東橫INN 松山一番町</strong>，可直接於櫃檯免費寄放行李（無需等到 15:00）。</li>
                     <li><strong>【D3 強風備案】松山 ➔ 岡山站西口（Madonna Express）：</strong>若遇瀨戶大橋線強風停開改搭 Madonna Express，請依當日乘車指示在<strong>大街道</strong>或 <strong>JR 松山站前</strong>對應站牌上車，終點抵達<strong>岡山站西口</strong>。</li>
                     <li><strong>【D3 岡山站 ➔ 岡山機場】務必在「岡山站西口」搭乘（非東口）：</strong>去機場的利木津巴士是在<strong>岡山站「西口」</strong>巴士乘車處搭乘，<strong>不是</strong>「東口」（桃太郎雕像與路面電車那一側）。從車站往「西口」方向走出即可看到機場巴士乘車處。</li>
                 </ul>
@@ -833,12 +835,12 @@
                     <tr>
                         <td><strong>高知城</strong></td>
                         <td><strong>天守閣入口處（售票／剪票口旁）</strong></td>
-                        <td>D2 09:00 準時進場，只看天守＋蓋章約 45–55 分鐘即可完成</td>
+                        <td>D2 08:30 提早入園拍追手門與石垣，09:00 第一批進天守＋蓋章（09:35 下山接 10:25 巴士）</td>
                     </tr>
                     <tr>
                         <td><strong>松山城</strong></td>
                         <td>天守閣入口管理處／本丸售票處附近</td>
-                        <td>D2 下午搭纜車上山參觀時順道蓋章，注意 15:55 前準備下山赴道後</td>
+                        <td>D2 14:00–15:35 搭纜車上山參觀時順道蓋章，15:45 前下山赴道後</td>
                     </tr>
                     <tr>
                         <td><strong>岡山城</strong></td>
@@ -864,15 +866,15 @@
                 </div>
                 <div class="info-box">
                     <h4>🏨 飯店住宿資訊</h4>
-                    <p><strong>D1 住宿：</strong><a href="https://maps.google.com/?q=Dormy+Inn+Kochi" target="_blank" class="map-link">多美迎高知飯店 (Dormy Inn)</a>（鄰近超市買水果超方便）</p>
-                    <p><strong>D2 住宿：</strong><a href="https://maps.google.com/?q=Toyoko+Inn+Matsuyama+Ichibancho" target="_blank" class="map-link">東橫INN 松山一番町</a></p>
+                    <p><strong>D1 住宿：</strong><a href="https://maps.google.com/?q=Dormy+Inn+Kochi" target="_blank" class="map-link">多美迎高知飯店 (Dormy Inn)</a>（鄰近超市與高知城步行圈）</p>
+                    <p><strong>D2 住宿：</strong><a href="https://maps.google.com/?q=Toyoko+Inn+Matsuyama+Ichibancho" target="_blank" class="map-link">東橫INN 松山一番町</a>（13:00 抵達大街道即可先寄行李）</p>
                     <p><strong>D3：</strong>06:30 退房 ➔ 06:50 抵松山站補票＆買麥當勞早餐 ➔ 07:20 しおかぜ 8 號（10:00 抵岡山）➔ 逛岡山城 ➔ 岡山機場</p>
                 </div>
             </div>
         </div>
 
         <div class="card">
-            <h2 class="card-title">📱 JR 四國 3 日券（已購電子票）實戰操作指南</h2>
+            <h2 class="card-title">📱 JR 四國 3 日券（已購電子票）與跨區綠色售票機操作指南</h2>
             <div class="epass-box">
                 <h4>🎫 電子票（QR Code 版）啟用與進出站規則：</h4>
                 <ul>
@@ -883,11 +885,28 @@
                 </ul>
             </div>
 
+            <div class="epass-box" style="background-color: #f4f9fd; border-color: #4299e1;">
+                <h4>🏧 綠色售票機「みどりの券売機」購買跨區補票券（¥1,270）一步步圖解流程：</h4>
+                <ol>
+                    <li><strong>【Day 1 岡山站買：岡山 ➔ 兒島（¥1,270）】</strong>
+                        <br>① 找到 2F 綠色<strong>「みどりの券売機」</strong>，右上角切換<strong>「繁體中文」</strong>。
+                        <br>② 點選<strong>「從路線／轉乘查詢購買」</strong>（日文：乗換案内から購入）➔ 出發站：<strong>岡山</strong>、到達站輸入<strong>「児島（兒島）」</strong>、時間選 <strong>11:00</strong> 後按檢索。
+                        <br>③ 選擇 <strong>11:05 南風 7 號</strong> ➔ 點選<strong>「自由席」</strong>。
+                        <br>④ 關鍵一步：務必選<strong>「購買乘車券＋特急券」</strong>（乗車券＋特急券を購入，總計 <strong>¥1,270</strong>），付款取票後直接放入自動閘門進站。
+                        <br><em>（※ 若時間太趕來不及操作售票機，可直接走人工通道或直接上「南風 7 號」自由席，車掌查票時出示 JR 四國電子票並說「岡山から児島まで」，車上現金補票 ¥1,270 即可，不會罰款。）</em>
+                    </li>
+                    <li style="margin-top: 8px;"><strong>【Day 3 松山站預買回程：兒島 ➔ 岡山（¥1,270，他站出發）】</strong>
+                        <br>① 06:50 到 JR 松山站綠色售票機（支援繁體中文），主畫面點選<strong>「變更／他站出發車票」</strong>（日文：変更・他駅発のきっぷ）或「乘車券・特急券」。
+                        <br>② 將出發站從松山改選為<strong>「児島（兒島）」</strong>、到達站選<strong>「岡山」</strong>（若用轉乘查詢，日期選 12/12、時間選 09:30 左右檢索「しおかぜ 8 號」自由席）。
+                        <br>③ 同樣點選<strong>「購買乘車券＋特急券（¥1,270）」</strong>付款取票。進松山站掃手機 QR Code，到岡山站走<strong>人工通道</strong>同時出示手機畫面與這張紙本券即可秒速出站！
+                        <br><em>（※ 若 06:50 售票機排隊人多，也可直接掃手機 QR Code 進松山站搭車，抵達岡山站後再走人工通道現金補票 ¥1,270。）</em>
+                    </li>
+                </ol>
+            </div>
+
             <div class="alert-box">
-                <h4>🚨 跨區補票與路面電車「刷卡差異」重點提醒：</h4>
+                <h4>🚨 路面電車「刷卡差異」與岡山時間底線提醒：</h4>
                 <ul>
-                    <li><strong>【D1 補票】岡山 ➔ 兒島（¥1,270）：</strong>抵達岡山站後，先至 2F 綠色售票機買好「岡山 ➔ 兒島」紙本乘車券＋自由席特急券，直接放入自動閘門進站。</li>
-                    <li><strong>【D3 補票】兒島 ➔ 岡山（¥1,270）：</strong>早上 06:50 到 JR 松山站時，先在綠色窗口／售票機買好「兒島 ➔ 岡山」紙本車票，進松山站掃手機 QR Code，到岡山站走人工通道出示兩者直接出站（免排隊精算補票，省時間逛岡山！）。</li>
                     <li><strong>【D2 高知路面電車】土佐電交通：</strong>✅ <strong>可用電子周遊券</strong>（下車向司機出示手機動態畫面即可）。</li>
                     <li><strong>【D2-D3 松山路面電車】伊予鐵道：</strong>❌ <strong>不可用周遊券！</strong>（2026/3/7 起已退出周遊券範圍），往返道後溫泉與 JR 松山站請直接<strong>刷 ICOCA</strong>。</li>
                     <li><strong>【D3 岡山觀光底線】</strong>11:50 前必須離開岡山城景區返回車站；若改搭 08:10（10:58 抵岡山）則不進岡山城，改逛站內連通商場。</li>
@@ -912,7 +931,7 @@
                     <tr>
                         <td>D1</td>
                         <td>岡山 ➔ 兒島（特急南風號）</td>
-                        <td><span class="ticket-tag tag-buy">補票 ¥1,270</span> 岡山站事先買紙本自由席券進站</td>
+                        <td><span class="ticket-tag tag-buy">補票 ¥1,270</span> 岡山站綠色售票機買「乘車券＋自由席特急券」進站</td>
                     </tr>
                     <tr>
                         <td>D1</td>
@@ -926,8 +945,8 @@
                     </tr>
                     <tr>
                         <td>D2</td>
-                        <td>高知 ➔ 松山（高速巴士）</td>
-                        <td><span class="ticket-tag tag-buy">已購 11:50 保底</span> 播磨屋橋上車／大街道下車，可視進度於 10:25 前改訂 10:25</td>
+                        <td>高知 ➔ 松山（10:25 南國快車號）</td>
+                        <td><span class="ticket-tag tag-pass">已確認 10:25 車票</span> 播磨屋橋十字路口東南側（北向車道）上車 ➔ 12:57 大街道下車</td>
                     </tr>
                     <tr>
                         <td>D2-D3</td>
@@ -937,12 +956,12 @@
                     <tr>
                         <td>D3</td>
                         <td>JR 松山（07:20 しおかぜ 8 號）➔ 兒島</td>
-                        <td><span class="ticket-tag tag-pass">JR 四國電子票</span> 06:50 到站先買兒島➔岡山補票券，再掃 QR 進站</td>
+                        <td><span class="ticket-tag tag-pass">JR 四國電子票</span> 06:50 到站預買他站出發「兒島➔岡山」補票券，再掃 QR 進站</td>
                     </tr>
                     <tr>
                         <td>D3</td>
                         <td>兒島 ➔ 岡山（特急潮風 8 號，10:00 抵）</td>
-                        <td><span class="ticket-tag tag-buy">補票 ¥1,270</span> 早上在松山站先買好紙本券</td>
+                        <td><span class="ticket-tag tag-buy">補票 ¥1,270</span> 早上在松山站先買好紙本券（或到岡山站人工通道補票）</td>
                     </tr>
                     <tr>
                         <td>D3</td>
@@ -996,9 +1015,12 @@
                 <div class="time-badge">10:25 – 11:00</div>
                 <div class="timeline-content">
                     <div class="highlight-important">
-                        <strong>⚠️ 跨區補票與電子票啟用步驟：</strong><br>
-1. 至岡山站 2F 綠色售票機買好<strong>「岡山 ➔ 兒島」紙本車票（¥1,270）</strong>，將紙本票放入自動閘門進站。<br>
-2. 準備進入兒島站時，於手機點擊<strong>啟用（Activate）JR 四國 3 日電子票</strong>。
+                        <strong>⚠️ 岡山站綠色售票機「補票 ¥1,270」與電子票啟用一步步操作：</strong><br>
+1. <strong>找綠色「みどりの券売機」切換繁體中文：</strong>在岡山站 2F 中央剪票口旁（或轉乘口綠色售票機），點右上角切換「繁體中文」。<br>
+2. <strong>操作路徑：</strong>點選<strong>「從路線／轉乘查詢購買」</strong>（乗換案内から購入）➔ 出發站：<strong>岡山</strong>、到達站輸入<strong>「児島（兒島）」</strong>、時間選 <strong>11:00</strong> 後按檢索。<br>
+3. <strong>選班次與票種：</strong>點選 <strong>11:05 南風 7 號「自由席」</strong> ➔ 務必選<strong>「購買乘車券＋特急券」</strong>（乗車券＋特急券を購入，總計 <strong>¥1,270</strong>），付款取票後直接放入自動閘門進站。<br>
+4. <strong>啟用電子票：</strong>準備進入兒島站時，於手機點擊<strong>啟用（Activate）JR 四國 3 日電子票</strong>。<br>
+<em>（※ 若排隊太長來不及在機器買，可直接上「南風 7 號」自由席，車掌查票時出示電子票並說「岡山から児島まで」，車上現金補票 ¥1,270 即可。）</em>
                     </div>
                 </div>
             </div>
@@ -1065,7 +1087,7 @@
             <div class="timeline-item">
                 <div class="time-badge">13:35 – 13:50</div>
                 <div class="timeline-content">
-                    岡山站 2F 綠色售票機補買<strong>「岡山 ➔ 兒島」紙本車票（¥1,270）</strong>進站，並啟用 JR 四國電子票。
+                    岡山站 2F 綠色售票機切換繁體中文 ➔ 「從路線／轉乘查詢購買」➔ 選<strong>「児島（兒島）」</strong>自由席 ➔ 點選<strong>「購買乘車券＋特急券（¥1,270）」</strong>進站，並於兒島站前啟用 JR 四國電子票。
                 </div>
             </div>
             <div class="timeline-item">
@@ -1080,13 +1102,13 @@
     <!-- 頁籤內容：Day 2 -->
     <div id="day2" class="tab-content">
         <div class="day-header">
-            <span>DAY 2（12/11 週五）：高知 ➔ 松山 ➔ 伊佐爾波神社夕陽・道後溫泉</span>
+            <span>DAY 2（12/11 週五）：高知城早散步 ➔ 10:25 巴士 ➔ 松山城・道後夕陽・大街道燈飾</span>
             <span>宿：東橫INN 松山一番町</span>
         </div>
 
         <div class="weather-banner" id="d2-weather-banner">
             <strong>☁️ 今日天氣預測（12/11）：</strong><br>
-            <span id="d2-weather-text">• <strong>上午高知：</strong>多雲（氣溫 <strong>10°C – 18°C</strong>），早晨逛高知城舒適涼爽。<br>• <strong>下午～晚間松山（道後溫泉）：</strong><strong>多雲、晚間可能有小雨（氣溫 12°C – 18°C）</strong>，下午戶外參觀影響不大，傍晚彩霞機率中等，請隨身帶摺疊傘。</span>
+            <span id="d2-weather-text">• <strong>上午高知（逛高知城・搭巴士）：</strong><strong>多雲時晴（氣溫 10°C – 18°C）</strong>，降雨機率低，08:30 提早散步走石垣步道非常涼爽舒適（建議加件防風外套）。<br>• <strong>下午～晚間松山（松山城・道後溫泉）：</strong><strong>多雲、傍晚至晚間可能有短暫小雨（氣溫 12°C – 18°C）</strong>，14:00 逛松山城影響不大，16:00 去道後與伊佐爾波神社賞夕陽請帶摺疊傘與圍巾。</span>
             <div class="weather-btn-group">
                 <a href="https://tenki.jp/forecast/8/42/7410/39201/1hour.html" target="_blank" class="weather-btn">⛅ 查看高知市每小時預報</a>
                 <a href="https://tenki.jp/forecast/8/41/7310/38201/1hour.html" target="_blank" class="weather-btn">🌅 查看松山市每小時預報</a>
@@ -1095,109 +1117,88 @@
 
         <div class="timeline">
             <div class="timeline-item">
-                <div class="time-badge">07:45 – 10:15</div>
+                <div class="time-badge">07:30 – 08:30</div>
                 <div class="timeline-content">
-                    <a href="https://maps.google.com/?q=Lamp+Kochi" target="_blank" class="map-link">咖啡屋らんぷ</a> 朝食 ➔ 09:00 準時參訪 <a href="https://maps.google.com/?q=Kochi+Castle" target="_blank" class="map-link">高知城 🏯</a>（市區電車出示 <span class="ticket-tag tag-pass">JR電子票</span> 免費）。
-                    <div class="stamp-box">
-                        🏯 <strong>高知城快閃＋百名城章位置：</strong>若只鎖定「看天守閣」與「蓋百名城章（位於<strong>天守閣入口處／售票剪票口旁</strong>）」，約 <strong>45–55 分鐘</strong>即可完成；若想悠閒慢逛，11:15 前離開去播磨屋橋搭 11:50 原票班次也完全從容。
-                    </div>
-                    <div class="highlight-important">
-                        🍓 <strong>下高知城回程順路買草莓（帶上高速巴士吃）：</strong><br>
-• <strong><a href="https://maps.google.com/?q=毎日屋+大橋通り店+高知" target="_blank" class="map-link">毎日屋 大橋通り店（09:30 開門）</a></strong>：從高知城步行下山約 5 分鐘（弘人市場對面），09:45 逛完天守閣下來剛好開門，買一盒草莓回多美迎領行李最順路！<br>
-• <strong><a href="https://maps.google.com/?q=高知大丸+本館" target="_blank" class="map-link">高知大丸百貨 B1 生鮮蔬果（10:00 開門）</a></strong>：就在播磨屋橋巴士站旁，若搭 11:50 巴士可順道挑選精緻盒裝草莓。
-                    </div>
+                    <strong>朝食 ➔ 08:30 多美迎高知飯店退房＋櫃檯寄放行李</strong>
+                    <p>可先享用飯店早餐或步行至 <a href="https://maps.google.com/?q=Lamp+Kochi" target="_blank" class="map-link">咖啡屋らんぷ</a> 朝食，<strong>08:30</strong> 前於多美迎高知飯店辦理退房並將大行李寄放櫃檯，輕裝步行出發。</p>
                 </div>
             </div>
+
             <div class="timeline-item">
-                <div class="time-badge">11:50 – 14:13<br>（可彈性改 10:25）</div>
+                <div class="time-badge">08:30 – 09:35</div>
                 <div class="timeline-content">
-                    <strong>高速巴士</strong>：<a href="https://maps.google.com/?q=Harimayabashi+Bus+Stop+Kochi" target="_blank" class="map-link">播磨屋橋</a> ➔ <a href="https://maps.google.com/?q=Okaido+Matsuyama" target="_blank" class="map-link">大街道</a> <span class="ticket-tag tag-buy">已購 11:50 保底</span>
+                    <strong>提早散步進 <a href="https://maps.google.com/?q=Kochi+Castle" target="_blank" class="map-link">高知城 🏯</a>（沿路美景＋09:00 第一批進天守閣）</strong>
                     <ul class="item-details">
-                        <li><strong>乘車位置提醒：</strong>請在<strong>播磨屋橋周邊的高速巴士站牌</strong>上車（<strong>不是</strong>高知站巴士總站；播磨屋橋附近公車與路面電車站牌多，建議提早 10 分鐘抵達核對站牌上的「松山」路線名稱）。</li>
-                        <li><strong>下車位置：</strong>於松山<strong>「大街道」</strong>下車，步行至東橫INN 松山一番町與松山城纜車站都很近。</li>
+                        <li><strong>08:30 – 08:55 沿路風景散步（高知城公園 24 小時開放）：</strong>從多美迎步行約 8–10 分鐘抵達<strong>追手門</strong>，清晨順光拍日本唯一<strong>「追手門＋天守閣同框」</strong>經典角度與板垣退助銅像；接著沿杉之段、高聳石垣與古老巨木步道上山，遊客極少、可俯瞰高知市區與群山。</li>
+                        <li><strong>08:55 卡位 ➔ 09:00 第一批進場（約 35 分鐘）：</strong>09:00 準時買票進懷德館與天守閣頂樓眺望，並在<strong>天守閣入口處（售票剪票口旁）</strong>蓋好日本百名城章，<strong>09:35</strong> 準時往山下走！</li>
                     </ul>
                     <div class="highlight-important">
-                        🔄 <strong>已購 11:50 車票「當天彈性改搭 10:25」操作指南：</strong><br>
-                        • <strong>保底原則：</strong>11:50（Whale Express）已購票可安心保底；若 <strong>09:45</strong> 提早逛完高知城、時間充裕，可在 <strong>10:25 發車前</strong>改搭「南國快車號」（10:25 播磨屋橋發 ➔ 12:57 抵大街道）。<br>
-                        • <strong>改票方式：</strong>11:50 與 10:25 為不同聯營公司班次，通常需先退票（手續費約 ¥100）再重訂。<strong>播磨屋橋站牌現場無售票窗口</strong>——網路購票者請直接在手機原訂票網站線上退票重訂；持紙本票者需至<strong>高知站巴士總站窗口</strong>辦理。
-                        <table class="jp-table">
-                            <thead>
-                                <tr>
-                                    <th>路線名稱</th>
-                                    <th>高知站出發</th>
-                                    <th>播磨屋橋出發</th>
-                                    <th>抵達大街道</th>
-                                    <th>備註</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Whale Express</td>
-                                    <td>07:30</td>
-                                    <td>07:35</td>
-                                    <td>10:04</td>
-                                    <td>高知城 09:00 尚未開門</td>
-                                </tr>
-                                <tr>
-                                    <td>南國快車號</td>
-                                    <td>08:30</td>
-                                    <td>08:35</td>
-                                    <td>11:07</td>
-                                    <td>高知城 09:00 尚未開門</td>
-                                </tr>
-                                <tr>
-                                    <td>南國快車號（可改搭）</td>
-                                    <td>10:20</td>
-                                    <td>10:25</td>
-                                    <td>12:57</td>
-                                    <td>09:45 逛完高知城可於 10:25 前改訂</td>
-                                </tr>
-                                <tr class="row-highlight">
-                                    <td>✅ Whale Express（已購保底）</td>
-                                    <td>11:45</td>
-                                    <td>11:50</td>
-                                    <td>14:13</td>
-                                    <td>原訂班次，節奏從容不趕場</td>
-                                </tr>
-                            </tbody>
-                        </table>
+                        🍓 <strong>09:35 下山順路買草莓 ➔ 09:55 回飯店取行李：</strong><br>
+• 下山走帶屋町商店街返回飯店途中，剛好經過 <strong><a href="https://maps.google.com/?q=毎日屋+大橋通り店+高知" target="_blank" class="map-link">毎日屋 大橋通り店（09:30 開門）</a></strong>（弘人市場正對面），順手買一盒高知新鮮草莓帶上車，<strong>09:55</strong> 回到多美迎櫃檯領取行李剛剛好！
                     </div>
                 </div>
             </div>
+
             <div class="timeline-item">
-                <div class="time-badge">14:30 – 15:55</div>
+                <div class="time-badge">10:05 – 12:57<br>（10:25 發車）</div>
                 <div class="timeline-content">
-                    東橫INN 寄行李 ➔ <a href="https://maps.google.com/?q=Matsuyama+Castle" target="_blank" class="map-link">松山城 🏯</a> 參觀（留意時間，15:55 前搭纜車下山準備前往道後追夕陽）。
+                    <strong>高速巴士（南國快車號）</strong>：<a href="https://maps.google.com/?q=はりまや橋+高速バスのりば+高知" target="_blank" class="map-link">播磨屋橋高速巴士站牌</a> ➔ <a href="https://maps.google.com/?q=Okaido+Matsuyama" target="_blank" class="map-link">松山・大街道</a> <span class="ticket-tag tag-pass">已確認 10:25 車票</span>
+                    <ul class="item-details">
+                        <li><strong>10:05 出發步行 5–7 分鐘（約 450 公尺）➔ 10:15 前抵達站牌：</strong>從多美迎飯店沿大馬路往東步行至播磨屋橋十字路口。</li>
+                        <li><strong>📍 播磨屋橋高速巴士站牌具體位置與辨認方式：</strong>位於<strong>播磨屋橋十字路口東南側・北向車道（往高知站方向一側，鄰近高知大丸百貨斜對面、播磨屋橋觀光巴士總站周邊人行道）</strong>，<strong>不是</strong>高知站巴士總站！因播磨屋橋路口四個角落站牌很多，請務必提早 10 分鐘抵達核對站牌頂部<strong>「高速バス 松山行き（なんごくエクスプレス）」</strong>字樣再排隊。</li>
+                        <li><strong>運行時刻：</strong>10:20 高知站發 ➔ <strong>10:25 播磨屋橋發</strong> ➔ <strong>12:57 抵達松山「大街道」</strong>。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="time-badge">12:57 – 13:55</div>
+                <div class="timeline-content">
+                    <strong>12:57 抵大街道 ➔ 13:00 先至 <a href="https://maps.google.com/?q=Toyoko+Inn+Matsuyama+Ichibancho" target="_blank" class="map-link">東橫INN 松山一番町</a> 免費寄放行李 ➔ 午餐</strong>
+                    <ul class="item-details">
+                        <li><strong>12:57 – 13:08 先寄行李（完全不用等 15:00 入住）：</strong>大街道下車後步行 3 分鐘至東橫INN 櫃檯出示訂房資料免費寄放行李（<em>チェックイン前ですが、荷物を預かっていただけますか？</em>），領取行李牌後兩手空空出發！</li>
+                    </ul>
                     
                     <div class="food-box">
-                        <h4>🍜 12/11（五）大街道・松山城纜車街午餐覓食攻略（依抵達時間擇一）：</h4>
+                        <h4>🍜 13:10 兩手空空午餐與現炸魚餅動線：</h4>
                         <ul>
-                            <li><strong><a href="https://maps.google.com/?q=鍋焼うどん+アサヒ+松山" target="_blank" class="map-link">鍋燒烏龍麵 アサヒ (Asahi)</a></strong>：若改搭 10:25 巴士（<strong>12:57 抵大街道</strong>）可第一站衝這間（⚠️ <strong>只收現金</strong>，賣完會提早收攤，若 14:13 才抵大街道可能已完售）。</li>
-                            <li><strong><a href="https://maps.google.com/?q=結庵+松山+大街道" target="_blank" class="map-link">結庵（ゆいあん）</a></strong>：若維持 11:50 巴士（<strong>14:13 抵大街道</strong>）或「アサヒ」已售完，優先改吃這間最穩妥！</li>
-                            <li><strong><a href="https://maps.google.com/?q=東雲かまぼこ+松山城ロープウェイ街" target="_blank" class="map-link">東雲かまぼこ（松山城纜車街）</a></strong>：吃飽後往松山城纜車站方向散步，順路買現炸熱騰騰的愛媛名物<strong>じゃこ天（炸魚餅）</strong>！</li>
+                            <li><strong>13:10 首選衝這間 — <a href="https://maps.google.com/?q=鍋焼うどん+アサヒ+松山" target="_blank" class="map-link">鍋燒烏龍麵 アサヒ (Asahi)</a></strong>：12:57 抵大街道放下行李後 13:10 就能直接報到，趁還沒賣完前吃到昭和老字號鍋燒烏龍麵（⚠️ <strong>只收現金</strong>；若當日已售完則改吃附近的 <strong><a href="https://maps.google.com/?q=結庵+松山+大街道" target="_blank" class="map-link">結庵（ゆいあん）</a></strong>）。</li>
+                            <li><strong>13:45 散步點心 — <a href="https://maps.google.com/?q=東雲かまぼこ+松山城ロープウェイ街" target="_blank" class="map-link">東雲かまぼこ（松山城纜車街）</a></strong>：吃飽後往松山城纜車站方向散步，順路買現炸熱騰騰的愛媛名物<strong>じゃこ天（炸魚餅）</strong>！</li>
                         </ul>
                     </div>
+                </div>
+            </div>
 
+            <div class="timeline-item">
+                <div class="time-badge">14:00 – 15:35</div>
+                <div class="timeline-content">
+                    <strong>從容搭纜車參觀 <a href="https://maps.google.com/?q=Matsuyama+Castle" target="_blank" class="map-link">松山城 🏯</a>（足足 1.5 小時，完全不趕！）</strong>
+                    <ul class="item-details">
+                        <li>14:00 搭松山城纜車上山（單趟約 3–6 分鐘，每 10 分鐘一班），步行至本丸廣場進天守閣參觀、眺望松山市區與瀨戶內海（冬季 12 月天守閣開放至 16:30，此時段光線與時間都最充裕）。</li>
+                        <li>約 <strong>15:25 – 15:35</strong> 搭纜車下山，轉路面電車前往道後溫泉。</li>
+                    </ul>
                     <div class="stamp-box">
                         🏯 <strong>百名城章提示（松山城）：</strong>請於天守閣入口管理處或本丸售票處附近蓋章。
                     </div>
                 </div>
             </div>
+
             <div class="timeline-item">
-                <div class="time-badge">16:00 – 17:20</div>
+                <div class="time-badge">15:50 – 17:20</div>
                 <div class="timeline-content">
                     <strong>搭路面電車前往道後溫泉 <span class="ticket-tag tag-ic">刷 ICOCA</span> ➔ <a href="https://maps.google.com/?q=Isaniwa+Shrine" target="_blank" class="map-link">伊佐爾波神社（伊波爾神社）</a> 賞夕陽</strong>
                     <div class="sunset-box">
                         🌅 <strong>12/11 伊佐爾波神社夕陽時刻與看雲層應變攻略：</strong><br>
                         • <strong>當日日落（日の入り）時刻：</strong><strong>17:00</strong>（暮光餘暉約持續至 <strong>17:16</strong>）。<br>
-                        • <strong>現場看雲層決定動線（彩霞機率約 40%–50%）：</strong><strong>16:00</strong> 抵達道後溫泉站時先抬頭觀察<strong>西方天際線雲層</strong>——若西方雲層有破口或透光，建議 <strong>16:25–16:35</strong> 爬上 135 階石階迎接夕陽霞光；若低雲厚重完全遮蔽西方，則不必爬階梯吹冷風，直接逛道後商店街喝熱蜜柑汁或先去泡湯！
+                        • <strong>現場看雲層決定動線（彩霞機率約 40%–50%）：</strong>抵達道後溫泉站時先抬頭觀察<strong>西方天際線雲層</strong>——若西方雲層有破口或透光，建議 <strong>16:25–16:35</strong> 爬上 135 階石階迎接夕陽霞光；若低雲厚重完全遮蔽西方，則不必爬階梯吹冷風，直接逛道後商店街喝熱蜜柑汁或先去泡湯！
                     </div>
                 </div>
             </div>
+
             <div class="timeline-item">
                 <div class="time-badge">17:20 – 21:00</div>
                 <div class="timeline-content">
-                    漫步 <a href="https://maps.google.com/?q=Dogo+Haikara+Dori+Shopping+Arcade" target="_blank" class="map-link">道後商店街（ハイカラ通り）</a>（少爺機關鐘整點報時）、道後溫泉本館與飛鳥乃湯泉泡湯晚餐 ➔ 搭電車回大街道站。
+                    漫步 <a href="https://maps.google.com/?q=Dogo+Haikara+Dori+Shopping+Arcade" target="_blank" class="map-link">道後商店街（ハイカラ通り）</a>（少爺機關鐘整點報時）、道後溫泉本館與飛鳥乃湯泉泡湯晚餐 ➔ 搭電車回大街道站取行李入住。
                     
                     <div class="food-box">
                         <h4>🍢 12/11（五）道後溫泉傍晚錯峰用餐動線：</h4>
@@ -1208,7 +1209,7 @@
 
                     <div class="xmas-box">
                         <h4>🎄 晚間順遊聖誕燈飾打卡（就在回飯店路上！）：</h4>
-                        <p>從道後溫泉搭路面電車回到「大街道」站下車後（就在<strong>東橫INN 松山一番町</strong>旁），別忘了走進<strong><a href="https://maps.google.com/?q=大街道商店街+松山" target="_blank" class="map-link">大街道商店街</a></strong>拱廊（點燈至<strong>隔日 01:00</strong>，完全不怕太晚）：仰頭有雪花與彩色光球燈飾，商店街內還立有一座<strong>紫粉色巨大聖誕樹</strong>，樹腳下擺著愛媛吉祥物<strong>「蜜柑犬（みきゃん）」與「ダークみきゃん」</strong>的聖誕造型，超適合拍照打卡再回飯店休息！</p>
+                        <p>從道後溫泉搭路面電車回到「大街道」站下車後（就在<strong>東橫INN 松山一番町</strong>旁），別忘了走進<strong><a href="https://maps.google.com/?q=大街道商店街+松山" target="_blank" class="map-link">大街道商店街</a></strong>拱廊（點燈至<strong>隔日 01:00</strong>，完全不怕太晚）：仰頭有雪花與彩色光球燈飾，商店街內還立有一座<strong>紫粉色巨大聖誕樹</strong>，樹腳下擺著愛媛吉祥物<strong>「蜜柑犬（みきゃん）」與「ダークみきゃん」</strong>的聖誕造型，超適合拍照打卡再回飯店領行李辦理入住！</p>
                     </div>
 
                     <div class="highlight-important">
@@ -1270,9 +1271,10 @@
             <div class="timeline-item">
                 <div class="time-badge">06:50 – 06:56</div>
                 <div class="timeline-content">
-                    <strong>JR 松山站購買「兒島 ➔ 岡山」補票券（6 分鐘）</strong>
+                    <strong>JR 松山站預買「兒島 ➔ 岡山（他站出發）」補票券（6 分鐘）</strong>
                     <ul class="item-details">
-                        <li>先走進車站綠色窗口或綠色售票機，買好<strong>「兒島 ➔ 岡山」紙本乘車券＋自由席特急券（¥1,270）</strong>，先把車票任務搞定最安心。</li>
+                        <li><strong>綠色售票機操作步驟：</strong>切換繁體中文 ➔ 主畫面點選<strong>「變更／他站出發車票」</strong>（日文：変更・他駅発のきっぷ）➔ 出發站改選<strong>「児島（兒島）」</strong>、到達站選<strong>「岡山」</strong>（選 12/12 09:30 左右「しおかぜ 8 號」自由席）➔ 點選<strong>「購買乘車券＋特急券（¥1,270）」</strong>付款取票，先把車票任務搞定最安心！</li>
+                        <li><em>（※ 若 06:50 售票機排隊人多，也可直接掃手機 QR Code 進松山站搭車，抵達岡山站後再走人工通道現金補票 ¥1,270。）</em></li>
                     </ul>
                 </div>
             </div>
@@ -1367,7 +1369,7 @@
         <div class="timeline">
             <div class="timeline-item">
                 <div class="time-badge">06:30 – 07:20</div>
-                <div class="timeline-content">06:30 東橫INN 退房出發 ➔ 06:50 抵 JR 松山站買兒島➔岡山補票券 ➔ 06:56 站前 <a href="https://maps.google.com/?q=マクドナルド+JR松山駅前店" target="_blank" class="map-link">麥當勞 JR松山站前店</a> 買早餐 ➔ 07:05 上月台排隊。</div>
+                <div class="timeline-content">06:30 東橫INN 退房出發 ➔ 06:50 抵 JR 松山站預買兒島➔岡山補票券 ➔ 06:56 站前 <a href="https://maps.google.com/?q=マクドナルド+JR松山駅前店" target="_blank" class="map-link">麥當勞 JR松山站前店</a> 買早餐 ➔ 07:05 上月台排隊。</div>
             </div>
             <div class="timeline-item">
                 <div class="time-badge">07:20 – 09:19 左右</div>
@@ -1413,22 +1415,22 @@
                             <td><strong>D2 12/11</strong><br>早餐 07:45</td>
                             <td><a href="https://maps.google.com/?q=Lamp+Kochi" target="_blank" class="map-link">咖啡屋らんぷ 高知店</a></td>
                             <td>高知・高知城附近</td>
-                            <td>復古町家咖啡廳，早起吃厚片吐司＋手沖咖啡，09:00 準時進高知城。</td>
+                            <td>復古町家咖啡廳，早起吃厚片吐司＋手沖咖啡，08:30 準時進高知城散步。</td>
                         </tr>
                         <tr>
-                            <td><strong>D2 12/11</strong><br>午餐 13:00<br><span style="font-size:0.8rem; color:#9c4221;">(限改搭10:25巴士)</span></td>
+                            <td><strong>D2 12/11</strong><br>午餐 13:10<br><span style="font-size:0.8rem; color:#22543d;">(10:25巴士首選)</span></td>
                             <td><a href="https://maps.google.com/?q=鍋焼うどん+アサヒ+松山" target="_blank" class="map-link">鍋燒烏龍麵 アサヒ (Asahi)</a></td>
                             <td>松山・大街道周邊</td>
-                            <td>昭和感老字號鍋燒烏龍麵。若改搭 10:25 巴士（12:57 抵大街道）可第一站衝這間；<strong>賣完會提早收攤，⚠️ 只收現金</strong>。</td>
+                            <td>昭和感老字號鍋燒烏龍麵。12:57 抵大街道先至東橫INN 寄行李，13:10 兩手空空第一站衝這間；<strong>賣完會提早收攤，⚠️ 只收現金</strong>。</td>
                         </tr>
                         <tr>
-                            <td><strong>D2 12/11</strong><br>午餐 14:15<br><span style="font-size:0.8rem; color:#22543d;">(11:50巴士穩妥選)</span></td>
+                            <td><strong>D2 12/11</strong><br>午餐備選 13:20</td>
                             <td><a href="https://maps.google.com/?q=結庵+松山+大街道" target="_blank" class="map-link">結庵（ゆいあん）</a></td>
                             <td>松山・大街道周邊</td>
-                            <td>若維持 11:50 巴士（14:13 抵大街道）或「アサヒ」已售完，優先改吃這間最穩妥。</td>
+                            <td>若「アサヒ」當日已售完，優先改吃這間最穩妥。</td>
                         </tr>
                         <tr>
-                            <td><strong>D2 12/11</strong><br>午後點心 14:40</td>
+                            <td><strong>D2 12/11</strong><br>午後點心 13:45</td>
                             <td><a href="https://maps.google.com/?q=東雲かまぼこ+松山城ロープウェイ街" target="_blank" class="map-link">東雲かまぼこ</a></td>
                             <td>松山・松山城纜車街</td>
                             <td>吃完午餐往松山城纜車站散步途中，順路買現炸熱騰騰的愛媛名物<strong>じゃこ天（炸魚餅）</strong>。</td>
@@ -1473,7 +1475,7 @@
                 <div class="souvenir-card">
                     <h4>🍓 12/10–12/12 沿途必買「冬季首波草莓」</h4>
                     <ul>
-                        <li><strong>高知買點（D1 晚 / D2 早）</strong>：<strong><a href="https://maps.google.com/?q=毎日屋+大橋通り店+高知" target="_blank" class="map-link">毎日屋 大橋通り店</a></strong>（弘人市場正對面，09:30–21:00）價格親民；<strong><a href="https://maps.google.com/?q=高知大丸+本館" target="_blank" class="map-link">高知大丸 B1</a></strong>（播磨屋橋旁，10:00 開門）品相精緻。</li>
+                        <li><strong>高知買點（D1 晚 / D2 09:35 下高知城順路）</strong>：<strong><a href="https://maps.google.com/?q=毎日屋+大橋通り店+高知" target="_blank" class="map-link">毎日屋 大橋通り店</a></strong>（弘人市場正對面，09:30 開門）價格親民，09:35 下高知城回多美迎取行李時剛好順手買一盒帶上巴士！</li>
                         <li><strong>松山／道後買點（D2 下午～晚）</strong>：<strong><a href="https://maps.google.com/?q=Matsuyama+Mitsukoshi" target="_blank" class="map-link">松山三越 B1 超市</a></strong>、<strong><a href="https://maps.google.com/?q=Fuji+Grand+Matsuyama" target="_blank" class="map-link">Fuji Grand 松山店</a></strong>（12 月愛媛與高知草莓剛上市，香氣濃、酸甜平衡），道後商店街也可順手買草莓大福。</li>
                         <li><strong>岡山最後補貨（D3 中午）</strong>：<strong>岡山站 さんすて岡山內超市</strong> 買一盒在候機室或搭機場巴士前吃完。</li>
                     </ul>
@@ -1523,7 +1525,7 @@
                 </label>
                 <label class="check-item" data-key="chk-bus-ticket">
                     <input type="checkbox" onchange="toggleCheckItem(this)">
-                    <span>高知 ➔ 松山高速巴士（11:50 Whale Express）訂票／取票憑證</span>
+                    <span>高知 ➔ 松山高速巴士車票憑證（已確認 12/11 10:25 播磨屋橋發・南國快車號）</span>
                 </label>
             </div>
 
@@ -1555,7 +1557,7 @@
                 </label>
                 <label class="check-item" data-key="chk-umbrella">
                     <input type="checkbox" onchange="toggleCheckItem(this)">
-                    <span>輕量摺疊傘／防潑水外套（D2 高知與 D3 松山・岡山皆有陣雨機率）</span>
+                    <span>輕量摺疊傘／防潑水外套（D2 晚間松山與 D3 松山・岡山皆有陣雨機率）</span>
                 </label>
                 <label class="check-item" data-key="chk-shoes">
                     <input type="checkbox" onchange="toggleCheckItem(this)">
@@ -1576,7 +1578,7 @@
     <!-- 頁籤內容：實用日文與確認清單 -->
     <div id="jp-tools" class="tab-content">
         <div class="card">
-            <h2 class="card-title">🗣️ 旅途實用日文對話（含在地特色美食・點餐送桌・買水果・巴士改票）</h2>
+            <h2 class="card-title">🗣️ 旅途實用日文對話（含寄放行李・補票・在地美食・買水果・機場巴士）</h2>
             
             <table class="jp-table">
                 <thead>
@@ -1586,6 +1588,14 @@
                     </tr>
                 </thead>
                 <tbody>
+                    <tr>
+                        <td><strong>飯店提前寄放行李</strong>：我今天有預約住宿，還沒到入住時間，可以先寄放行李嗎？</td>
+                        <td>本日宿泊の予約をしていますが、チェックイン前でも荷物を預かっていただけますか？</td>
+                    </tr>
+                    <tr>
+                        <td><strong>晚間取回行李並入住</strong>：我要辦理入住，並領回早上寄放的行李（出示行李牌）。</td>
+                        <td>チェックインをお願いします。朝預けた荷物も受け取りたいです。</td>
+                    </tr>
                     <tr>
                         <td><strong>四萬十雞炭火串燒</strong>：請給我四萬十雞炭火串燒與雞翅（手羽先）各兩串。</td>
                         <td>四万十鶏の炭火焼き鳥と手羽先を2本ずつください。</td>
@@ -1623,16 +1633,12 @@
                         <td>岡山から児島までの乗車券と自由席特急券をください</td>
                     </tr>
                     <tr>
-                        <td>我要買「兒島到岡山」的乘車券與自由席特急券</td>
-                        <td>児島から岡山までの乗車券と自由席特急券をください</td>
+                        <td>我要買「兒島到岡山」的乘車券與自由席特急券（或車上補票）</td>
+                        <td>児島から岡山までの乗車券と自由席特急券をください（乗り越し精算をお願いします）</td>
                     </tr>
                     <tr>
                         <td>我使用 JR 四國電子周遊券（出示 QR Code 畫面）</td>
                         <td>JR四国のデジタルパスを使っています</td>
-                    </tr>
-                    <tr>
-                        <td>我想把這張高速巴士車票退票／改搭較早的班次</td>
-                        <td>この高速バスのチケットを払い戻して、早い便に変更したいです</td>
                     </tr>
                     <tr>
                         <td>請問百名城的印章放在哪裡？</td>
@@ -1808,7 +1814,7 @@
 
             const d2TextEl = document.getElementById('d2-weather-text');
             if (d2TextEl) {
-                d2TextEl.innerHTML = `• <strong>上午高知：</strong>${kochiD2.icon} ${kochiD2.text}（氣溫 <strong>${kochiD2.tmin}°C – ${kochiD2.tmax}°C</strong>${kochiD2.pop !== null ? `，降雨機率 ${kochiD2.pop}%` : ''}）。<br>• <strong>下午～晚間松山（道後溫泉）：</strong>${matsuyamaD2.icon} ${matsuyamaD2.text}（氣溫 <strong>${matsuyamaD2.tmin}°C – ${matsuyamaD2.tmax}°C</strong>${matsuyamaD2.pop !== null ? `，降雨機率 ${matsuyamaD2.pop}%` : ''}），16:00 抵達道後先看西方雲層決定是否爬階梯看夕陽。`;
+                d2TextEl.innerHTML = `• <strong>上午高知（逛高知城・搭巴士）：</strong>${kochiD2.icon} ${kochiD2.text}（氣溫 <strong>${kochiD2.tmin}°C – ${kochiD2.tmax}°C</strong>${kochiD2.pop !== null ? `，降雨機率 ${kochiD2.pop}%` : ''}），08:30 提早散步走石垣步道非常涼爽舒適。<br>• <strong>下午～晚間松山（松山城・道後溫泉）：</strong>${matsuyamaD2.icon} ${matsuyamaD2.text}（氣溫 <strong>${matsuyamaD2.tmin}°C – ${matsuyamaD2.tmax}°C</strong>${matsuyamaD2.pop !== null ? `，降雨機率 ${matsuyamaD2.pop}%` : ''}），16:00 抵達道後先看西方雲層決定是否爬階梯看夕陽。`;
             }
 
             const d3TextEl = document.getElementById('d3-weather-text');
@@ -1850,6 +1856,8 @@
 
 </body>
 </html>
+
+
 
 
 
