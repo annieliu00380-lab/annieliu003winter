@@ -763,6 +763,10 @@
 
             <div id="setoWindAlert" class="wind-alert-dynamic"></div>
 
+            <div class="highlight-important" style="margin-top: 0; margin-bottom: 12px;">
+                🌡️ <strong>12/9 起天氣趨勢提醒：</strong>日本氣象廳發布西日本與四國氣溫偏暖傾向，但水氣與雲量仍易微調，短暫陣雨或轉陰時段可能前後移動 2–3 小時。出發前與當天可點下方「每小時預報」與「JR 運行情報」確認最新雨時與風速（<strong>按「重新抓取」只會更新下方天氣卡片與橫幅，不會改動你的既定行程時間軸</strong>）。
+            </div>
+
             <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 10px;">※ 冬季瀨戶大橋線（宇多津 ⇄ 兒島）受海上強風影響大於降雨，出發前與當天早上請善用下方按鈕確認最新動態：</p>
             
             <div class="weather-btn-group" style="margin-bottom: 8px; background: #f4f9f6; padding: 10px 12px; border-radius: 8px; border: 1px dashed #9ae6b4;">
@@ -987,7 +991,7 @@
 
         <div class="weather-banner" id="d1-weather-banner">
             <strong>🌦️ 今日天氣與列車運行評估（12/10）：</strong><br>
-            <span id="d1-weather-text">丸龜（<strong>10°C – 13°C</strong>，多雲偶飄微風毛毛雨，風速僅 4–7 mph、雨量極小，不影響丸龜城登城與特急南風號通過瀨戶大橋）・高知（<strong>11°C – 17°C</strong>，多雲陣雨轉晴），請隨身帶摺疊傘與防潑水外套。</span>
+            <span id="d1-weather-text">丸龜（<strong>10°C – 13°C</strong>，多雲偶飄微風毛毛雨，風速僅 4–7 mph、雨量極小，不影響丸龜城登城與特急南風號通過瀨戶大橋）・高知（<strong>11°C – 17°C</strong>，多雲陣雨轉晴），12/9 起氣溫偏暖但水氣易微調，請隨身帶摺疊傘與防潑水外套。</span>
             <div class="weather-btn-group">
                 <a href="https://tenki.jp/forecast/8/40/7200/37202/1hour.html" target="_blank" class="weather-btn">⛅ 丸龜市每小時預報</a>
                 <a href="https://tenki.jp/forecast/8/42/7410/39201/1hour.html" target="_blank" class="weather-btn">⛅ 高知市每小時預報</a>
@@ -1119,7 +1123,7 @@
 
         <div class="weather-banner" id="d2-weather-banner">
             <strong>⛅ 今日天氣預測（12/11）：</strong><br>
-            <span id="d2-weather-text">• <strong>上午高知（逛高知城・搭巴士）：</strong><strong>晴朗舒適（氣溫 12°C – 17°C）</strong>，上午幾乎無風、晨光斜照追手門與石垣非常漂亮。<br>• <strong>下午～晚間松山（松山城・湯築城・道後溫泉）：</strong>下午<strong>多雲時晴（降雨 24%，最高 15°C）</strong>，正好趕上松山平地晚秋紅葉尾聲；<strong>入夜後轉雨（降雨 60%，降至 8°C–9°C）</strong>，回有遮雨拱廊的大街道看聖誕樹最剛好，記得隨身帶傘與圍巾。</span>
+            <span id="d2-weather-text">• <strong>上午高知（逛高知城・搭巴士）：</strong><strong>晴朗舒適（氣溫 12°C – 17°C）</strong>，上午幾乎無風、晨光斜照追手門與石垣非常漂亮。<br>• <strong>下午～晚間松山（松山城・湯築城・道後溫泉）：</strong>下午<strong>多雲時晴（降雨 24%，最高 15°C）</strong>，正好趕上松山平地晚秋紅葉尾聲；<strong>入夜後轉雨（降雨 60%，降至 8°C–9°C，水氣時段仍可能微調）</strong>，回有遮雨拱廊的大街道看聖誕樹最剛好，記得隨身帶傘與圍巾。</span>
             <div class="weather-btn-group">
                 <a href="https://tenki.jp/forecast/8/42/7410/39201/1hour.html" target="_blank" class="weather-btn">⛅ 查看高知市每小時預報</a>
                 <a href="https://tenki.jp/forecast/8/41/7310/38201/1hour.html" target="_blank" class="weather-btn">🍁 查看松山市每小時預報</a>
@@ -1778,11 +1782,11 @@
         return { icon: '⛅', text: '多雲' };
     }
 
-    // 自動連線日本氣象廳 (JMA via Open-Meteo) 更新 2026/12/10 - 12/12 天氣與瀨戶大橋風速
+    // 抓取未來 7 天預報並依日期字串比對 2026-12-10 ~ 2026-12-12
     async function fetchLatestJapanWeather() {
         const statusEl = document.getElementById('weatherSyncStatus');
         if (statusEl) {
-            statusEl.textContent = '⏳ 正在自動連線日本氣象廳（JMA）模型更新 12/10–12/12 最新預報...';
+            statusEl.textContent = '⏳ 正在抓取未來 7 天 JMA 預報並比對 12/10–12/12...';
         }
 
         const cities = [
@@ -1795,86 +1799,104 @@
 
         const lats = cities.map(c => c.lat).join(',');
         const lons = cities.map(c => c.lon).join(',');
-        const url = `https://api.open-meteo.com/v1/jma?latitude=${lats}&longitude=${lons}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_gusts_10m_max&wind_speed_unit=ms&timezone=Asia%2FTokyo&start_date=2026-12-10&end_date=2026-12-12`;
+        const url = `https://api.open-meteo.com/v1/jma?latitude=${lats}&longitude=${lons}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_gusts_10m_max&wind_speed_unit=ms&timezone=Asia%2FTokyo&forecast_days=7`;
+
+        const targetDates = ['2026-12-10', '2026-12-11', '2026-12-12'];
 
         try {
             const res = await fetch(url);
             if (!res.ok) throw new Error('HTTP ' + res.status);
             const data = await res.json();
-            if (!Array.isArray(data) || data.length < 5) throw new Error('資料格式異常');
+            if (!Array.isArray(data) || data.length < 5) throw new Error('回傳城市資料不完整');
 
-            const getDay = (cityIdx, dayIdx) => {
-                const d = data[cityIdx].daily;
-                const w = decodeWmoWeather(d.weather_code[dayIdx]);
+            const getDayByDate = (cityIdx, dateStr) => {
+                const d = data[cityIdx] && data[cityIdx].daily;
+                if (!d || !Array.isArray(d.time)) return null;
+                const idx = d.time.indexOf(dateStr);
+                if (idx === -1) return null;
+                const w = decodeWmoWeather(d.weather_code[idx]);
                 return {
+                    date: dateStr,
                     icon: w.icon,
                     text: w.text,
-                    tmax: Math.round(d.temperature_2m_max[dayIdx]),
-                    tmin: Math.round(d.temperature_2m_min[dayIdx]),
-                    pop: d.precipitation_probability_max ? d.precipitation_probability_max[dayIdx] : null,
-                    gust: d.wind_gusts_10m_max ? Math.round(d.wind_gusts_10m_max[dayIdx]) : null
+                    tmax: Math.round(d.temperature_2m_max[idx]),
+                    tmin: Math.round(d.temperature_2m_min[idx]),
+                    pop: d.precipitation_probability_max ? d.precipitation_probability_max[idx] : null,
+                    gust: d.wind_gusts_10m_max ? Math.round(d.wind_gusts_10m_max[idx]) : null
                 };
             };
 
-            const marugameD1 = getDay(0, 0);
-            const kochiD1 = getDay(1, 0);
-            const kochiD2 = getDay(1, 1);
-            const matsuyamaD2 = getDay(2, 1);
-            const matsuyamaD3 = getDay(2, 2);
-            const okayamaD3 = getDay(3, 2);
-            const kojimaD3 = getDay(4, 2);
-
-            // 更新總覽卡片
-            document.getElementById('ov-d1-icon').textContent = `${marugameD1.icon} ${marugameD1.text}`;
-            document.getElementById('ov-d1-temp').innerHTML = `<strong>氣溫：</strong>高知 <strong>${kochiD1.tmin}°C – ${kochiD1.tmax}°C</strong> ／ 丸龜 <strong>${marugameD1.tmin}°C – ${marugameD1.tmax}°C</strong>`;
-            document.getElementById('ov-d1-desc').innerHTML = `<strong>最新預報：</strong>丸龜${marugameD1.text}${marugameD1.pop !== null ? `（降雨 ${marugameD1.pop}%）` : ''}、高知${kochiD1.text}${kochiD1.pop !== null ? `（降雨 ${kochiD1.pop}%）` : ''}。`;
-
-            document.getElementById('ov-d2-icon').textContent = `${matsuyamaD2.icon} ${matsuyamaD2.text}`;
-            document.getElementById('ov-d2-temp').innerHTML = `<strong>氣溫：</strong>高知 <strong>${kochiD2.tmin}°C – ${kochiD2.tmax}°C</strong> ／ 松山 <strong>${matsuyamaD2.tmin}°C – ${matsuyamaD2.tmax}°C</strong>`;
-            document.getElementById('ov-d2-desc').innerHTML = `<strong>最新預報：</strong>高知${kochiD2.text}${kochiD2.pop !== null ? `（降雨 ${kochiD2.pop}%）` : ''}；松山${matsuyamaD2.text}${matsuyamaD2.pop !== null ? `（降雨 ${matsuyamaD2.pop}%）` : ''}，晚間回大街道可順遊巨大聖誕樹與蜜柑犬燈飾。`;
-
-            document.getElementById('ov-d3-icon').textContent = `${okayamaD3.icon} ${okayamaD3.text}`;
-            document.getElementById('ov-d3-temp').innerHTML = `<strong>氣溫：</strong>松山 <strong>${matsuyamaD3.tmin}°C – ${matsuyamaD3.tmax}°C</strong> ／ 岡山 <strong>${okayamaD3.tmin}°C – ${okayamaD3.tmax}°C</strong>`;
-            document.getElementById('ov-d3-desc').innerHTML = `<strong>最新預報：</strong>松山${matsuyamaD3.text}${matsuyamaD3.pop !== null ? `（降雨 ${matsuyamaD3.pop}%）` : ''}、岡山${okayamaD3.text}${okayamaD3.pop !== null ? `（降雨 ${okayamaD3.pop}%）` : ''}${kojimaD3.gust !== null ? `；瀨戶大橋最大陣風約 <strong>${kojimaD3.gust} m/s</strong>` : ''}。`;
-
-            // 更新 Day 1 / Day 2 / Day 3 橫幅
-            const d1TextEl = document.getElementById('d1-weather-text');
-            if (d1TextEl) {
-                d1TextEl.innerHTML = `丸龜（${marugameD1.icon} ${marugameD1.text} <strong>${marugameD1.tmin}°C – ${marugameD1.tmax}°C</strong>${marugameD1.pop !== null ? `，降雨機率 ${marugameD1.pop}%` : ''}）・高知（${kochiD1.icon} ${kochiD1.text} <strong>${kochiD1.tmin}°C – ${kochiD1.tmax}°C</strong>${kochiD1.pop !== null ? `，降雨機率 ${kochiD1.pop}%` : ''}），傍晚逛弘人市場建議加件防風外套並隨身帶傘。`;
+            const matchedDates = targetDates.filter(dt => getDayByDate(2, dt) !== null);
+            if (matchedDates.length === 0) {
+                throw new Error('目前 7 天預報區間尚未涵蓋 2026-12-10～2026-12-12（保留預存數值，請點 tenki.jp 查看）');
             }
 
-            const d2TextEl = document.getElementById('d2-weather-text');
-            if (d2TextEl) {
-                d2TextEl.innerHTML = `• <strong>上午高知（逛高知城・搭巴士）：</strong>${kochiD2.icon} ${kochiD2.text}（氣溫 <strong>${kochiD2.tmin}°C – ${kochiD2.tmax}°C</strong>${kochiD2.pop !== null ? `，降雨機率 ${kochiD2.pop}%` : ''}），08:30 提早散步走石垣步道非常涼爽舒適。<br>• <strong>下午～晚間松山（松山城・湯築城・道後溫泉）：</strong>${matsuyamaD2.icon} ${matsuyamaD2.text}（氣溫 <strong>${matsuyamaD2.tmin}°C – ${matsuyamaD2.tmax}°C</strong>${matsuyamaD2.pop !== null ? `，降雨機率 ${matsuyamaD2.pop}%` : ''}），15:50 抵達道後先去道後公園（湯築城跡）蓋章＋看護城河紅葉。`;
-            }
+            const marugameD1 = getDayByDate(0, '2026-12-10');
+            const kochiD1 = getDayByDate(1, '2026-12-10');
+            const kochiD2 = getDayByDate(1, '2026-12-11');
+            const matsuyamaD2 = getDayByDate(2, '2026-12-11');
+            const matsuyamaD3 = getDayByDate(2, '2026-12-12');
+            const okayamaD3 = getDayByDate(3, '2026-12-12');
+            const kojimaD3 = getDayByDate(4, '2026-12-12');
 
-            const d3TextEl = document.getElementById('d3-weather-text');
-            if (d3TextEl) {
-                d3TextEl.innerHTML = `• <strong>清晨松山（07:20 しおかぜ 8 號）：</strong>${matsuyamaD3.icon} ${matsuyamaD3.text}（<strong>${matsuyamaD3.tmin}°C – ${matsuyamaD3.tmax}°C</strong>${matsuyamaD3.pop !== null ? `，降雨機率 ${matsuyamaD3.pop}%` : ''}）${kojimaD3.gust !== null ? `，兒島／瀨戶大橋陣風約 <strong>${kojimaD3.gust} m/s</strong>` : ''}，坐左側 D/E 席靠窗可順賞瀨戶內海晨光朝霞。<br>• <strong>白天岡山（10:00 抵）：</strong>${okayamaD3.icon} ${okayamaD3.text}（<strong>氣溫 ${okayamaD3.tmin}°C – ${okayamaD3.tmax}°C</strong>${okayamaD3.pop !== null ? `，降雨機率 ${okayamaD3.pop}%` : ''}），10:15–11:50 可從容逛岡山城天守閣＋蓋第 5 枚百名城章，早晨偏冷請穿暖並戴圍巾。`;
-            }
+            if (marugameD1 && kochiD1) {
+                document.getElementById('ov-d1-icon').textContent = `${marugameD1.icon} ${marugameD1.text}`;
+                document.getElementById('ov-d1-temp').innerHTML = `<strong>氣溫：</strong>高知 <strong>${kochiD1.tmin}°C – ${kochiD1.tmax}°C</strong> ／ 丸龜 <strong>${marugameD1.tmin}°C – ${marugameD1.tmax}°C</strong>`;
+                document.getElementById('ov-d1-desc').innerHTML = `<strong>模型抓取值（12/10）：</strong>丸龜${marugameD1.text}${marugameD1.pop !== null ? `（降雨 ${marugameD1.pop}%）` : ''}、高知${kochiD1.text}${kochiD1.pop !== null ? `（降雨 ${kochiD1.pop}%）` : ''}。`;
 
-            // 瀨戶大橋陣風自動警示（>= 15 m/s 時亮起紅框提醒）
-            const windMsg = `⚠️ 瀨戶大橋風速自動提醒：12/12 兒島一帶預報最大陣風約 ${kojimaD3.gust} m/s（已達強風警戒門檻），12/12 早晨出門前請務必點開「JR 四國運行情報」確認瀨戶大橋線是否停駛，必要時改搭高速巴士 Madonna Express！`;
-            ['setoWindAlert', 'd3WindAlert'].forEach(id => {
-                const el = document.getElementById(id);
-                if (!el) return;
-                if (kojimaD3.gust !== null && kojimaD3.gust >= 15) {
-                    el.textContent = windMsg;
-                    el.style.display = 'block';
-                } else {
-                    el.style.display = 'none';
+                const d1TextEl = document.getElementById('d1-weather-text');
+                if (d1TextEl) {
+                    d1TextEl.innerHTML = `丸龜（${marugameD1.icon} ${marugameD1.text} <strong>${marugameD1.tmin}°C – ${marugameD1.tmax}°C</strong>${marugameD1.pop !== null ? `，降雨 ${marugameD1.pop}%` : ''}）・高知（${kochiD1.icon} ${kochiD1.text} <strong>${kochiD1.tmin}°C – ${kochiD1.tmax}°C</strong>${kochiD1.pop !== null ? `，降雨 ${kochiD1.pop}%` : ''}），12/9 起氣溫偏暖但水氣易微調，請備摺疊傘與防風外套。`;
                 }
-            });
+            }
+
+            if (kochiD2 && matsuyamaD2) {
+                document.getElementById('ov-d2-icon').textContent = `${matsuyamaD2.icon} ${matsuyamaD2.text}`;
+                document.getElementById('ov-d2-temp').innerHTML = `<strong>氣溫：</strong>高知 <strong>${kochiD2.tmin}°C – ${kochiD2.tmax}°C</strong> ／ 松山 <strong>${matsuyamaD2.tmin}°C – ${matsuyamaD2.tmax}°C</strong>`;
+                document.getElementById('ov-d2-desc').innerHTML = `<strong>模型抓取值（12/11）：</strong>高知${kochiD2.text}${kochiD2.pop !== null ? `（降雨 ${kochiD2.pop}%）` : ''}；松山${matsuyamaD2.text}${matsuyamaD2.pop !== null ? `（降雨 ${matsuyamaD2.pop}%）` : ''}，晚間回大街道可順遊巨大聖誕樹與蜜柑犬燈飾。`;
+
+                const d2TextEl = document.getElementById('d2-weather-text');
+                if (d2TextEl) {
+                    d2TextEl.innerHTML = `• <strong>上午高知（逛高知城・搭巴士）：</strong>${kochiD2.icon} ${kochiD2.text}（氣溫 <strong>${kochiD2.tmin}°C – ${kochiD2.tmax}°C</strong>${kochiD2.pop !== null ? `，降雨 ${kochiD2.pop}%` : ''}），08:30 提早散步走石垣步道非常涼爽舒適。<br>• <strong>下午～晚間松山（松山城・湯築城・道後溫泉）：</strong>${matsuyamaD2.icon} ${matsuyamaD2.text}（氣溫 <strong>${matsuyamaD2.tmin}°C – ${matsuyamaD2.tmax}°C</strong>${matsuyamaD2.pop !== null ? `，降雨 ${matsuyamaD2.pop}%` : ''}），15:50 抵達道後先去道後公園（湯築城跡）蓋章＋看護城河紅葉。`;
+                }
+            }
+
+            if (matsuyamaD3 && okayamaD3) {
+                document.getElementById('ov-d3-icon').textContent = `${okayamaD3.icon} ${okayamaD3.text}`;
+                document.getElementById('ov-d3-temp').innerHTML = `<strong>氣溫：</strong>松山 <strong>${matsuyamaD3.tmin}°C – ${matsuyamaD3.tmax}°C</strong> ／ 岡山 <strong>${okayamaD3.tmin}°C – ${okayamaD3.tmax}°C</strong>`;
+                document.getElementById('ov-d3-desc').innerHTML = `<strong>模型抓取值（12/12）：</strong>松山${matsuyamaD3.text}${matsuyamaD3.pop !== null ? `（降雨 ${matsuyamaD3.pop}%）` : ''}、岡山${okayamaD3.text}${okayamaD3.pop !== null ? `（降雨 ${okayamaD3.pop}%）` : ''}${kojimaD3 && kojimaD3.gust !== null ? `；瀨戶大橋最大陣風約 <strong>${kojimaD3.gust} m/s</strong>` : ''}。`;
+
+                const d3TextEl = document.getElementById('d3-weather-text');
+                if (d3TextEl) {
+                    d3TextEl.innerHTML = `• <strong>清晨松山（07:20 しおかぜ 8 號）：</strong>${matsuyamaD3.icon} ${matsuyamaD3.text}（<strong>${matsuyamaD3.tmin}°C – ${matsuyamaD3.tmax}°C</strong>${matsuyamaD3.pop !== null ? `，降雨 ${matsuyamaD3.pop}%` : ''}）${kojimaD3 && kojimaD3.gust !== null ? `，兒島／瀨戶大橋陣風約 <strong>${kojimaD3.gust} m/s</strong>` : ''}，坐左側 D/E 席靠窗可順賞瀨戶內海晨光朝霞。<br>• <strong>白天岡山（10:00 抵）：</strong>${okayamaD3.icon} ${okayamaD3.text}（<strong>氣溫 ${okayamaD3.tmin}°C – ${okayamaD3.tmax}°C</strong>${okayamaD3.pop !== null ? `，降雨 ${okayamaD3.pop}%` : ''}），10:15–11:50 可從容逛岡山城天守閣＋蓋第 5 枚百名城章，早晨偏冷請穿暖並戴圍巾。`;
+                }
+            }
+
+            if (kojimaD3 && kojimaD3.gust !== null && kojimaD3.gust >= 15) {
+                const windMsg = `⚠️ 瀨戶大橋風速自動提醒：12/12 兒島一帶預報最大陣風約 ${kojimaD3.gust} m/s（已達強風警戒門檻），12/12 早晨出門前請務必點開「JR 四國運行情報」確認瀨戶大橋線是否停駛，必要時改搭高速巴士 Madonna Express！`;
+                ['setoWindAlert', 'd3WindAlert'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        el.textContent = windMsg;
+                        el.style.display = 'block';
+                    }
+                });
+            } else {
+                ['setoWindAlert', 'd3WindAlert'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.style.display = 'none';
+                });
+            }
 
             const now = new Date();
             const hh = String(now.getHours()).padStart(2, '0');
             const mm = String(now.getMinutes()).padStart(2, '0');
             if (statusEl) {
-                statusEl.innerHTML = `✅ <strong>已自動同步日本氣象廳（JMA）最新預報</strong>（更新時間：${hh}:${mm}）`;
+                statusEl.innerHTML = `✅ <strong>已抓取未來 7 天預報並比對（${matchedDates.join('、')}）</strong>（更新時間：${hh}:${mm}）`;
             }
         } catch (err) {
             if (statusEl) {
-                statusEl.innerHTML = `ℹ️ 目前為離線模式或暫無即時連線，已顯示最新預存預報數據（可點右側按鈕重試）`;
+                statusEl.innerHTML = `ℹ️ <strong>未套用即時覆寫：</strong>${err.message || '網路逾時'}（更新時間：${new Date().toTimeString().slice(0,5)}）`;
             }
         }
     }
@@ -1887,6 +1909,8 @@
 
 </body>
 </html>
+
+
 
 
 
