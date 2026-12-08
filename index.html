@@ -100,10 +100,10 @@
             background-color: #e2d9cc;
             color: var(--primary-dark);
             border: 1px solid var(--border-light);
-            padding: 10px 16px;
+            padding: 10px 18px;
             border-radius: 20px;
             font-weight: bold;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             cursor: pointer;
             white-space: nowrap;
             transition: all 0.3s ease;
@@ -126,7 +126,7 @@
         /* 切換區塊內容 */
         .tab-content {
             display: none;
-            animation: fadeIn 0.35s ease;
+            animation: fadeIn 0.4s ease;
         }
 
         .tab-content.active {
@@ -249,7 +249,18 @@
             align-items: center;
         }
 
-        /* 快捷按鈕樣式 */
+        .weather-banner {
+            background-color: var(--weather-bg);
+            border: 1px solid #c6f6d5;
+            border-left: 5px solid var(--weather-border);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-top: 14px;
+            color: var(--weather-text);
+            font-size: 0.94rem;
+        }
+
+        /* 快捷按鈕樣式 (天氣與JR運行狀態) */
         .weather-btn-group {
             display: flex;
             flex-wrap: wrap;
@@ -314,6 +325,74 @@
             background-color: #00407a;
         }
 
+        /* 美食推薦專屬資訊盒 */
+        .food-box {
+            background-color: var(--food-bg);
+            border: 1px solid #fbd38d;
+            border-left: 5px solid var(--food-border);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 0.93rem;
+            color: #5c2b0c;
+        }
+
+        .food-box h4 {
+            color: #9c4221;
+            margin-bottom: 6px;
+            font-size: 0.98rem;
+        }
+
+        .food-box ul {
+            padding-left: 18px;
+        }
+
+        .food-box li {
+            margin-bottom: 6px;
+        }
+
+        /* 聖誕燈飾專屬資訊盒 */
+        .xmas-box {
+            background-color: var(--xmas-bg);
+            border: 1px solid #fbb6ce;
+            border-left: 5px solid var(--xmas-border);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 0.93rem;
+            color: var(--xmas-text);
+        }
+
+        .xmas-box h4 {
+            color: #97266d;
+            margin-bottom: 6px;
+            font-size: 0.98rem;
+        }
+
+        /* 夕陽專屬資訊盒 */
+        .sunset-box {
+            background: linear-gradient(to right, #fff8f1, #ffedd5);
+            border: 1px solid #fbd38d;
+            border-left: 5px solid var(--sunset-border);
+            padding: 12px 14px;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-size: 0.93rem;
+            color: #7b341e;
+        }
+
+        /* 百名城章提醒盒 */
+        .stamp-box {
+            background-color: var(--stamp-bg);
+            border: 1px solid #d6bcfa;
+            border-left: 5px solid var(--stamp-border);
+            padding: 10px 14px;
+            border-radius: 6px;
+            margin-top: 8px;
+            font-size: 0.92rem;
+            color: var(--stamp-text);
+        }
+
         /* 警示與提醒盒 */
         .alert-box {
             background-color: var(--alert-bg);
@@ -337,6 +416,32 @@
 
         .alert-box li {
             margin-bottom: 6px;
+        }
+
+        /* 強風應變專屬盒 */
+        .contingency-box {
+            background-color: #fff5f5;
+            border: 1px solid #feb2b2;
+            border-left: 5px solid #c53030;
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-top: 12px;
+            font-size: 0.93rem;
+            color: #742a2a;
+        }
+
+        .contingency-box h4 {
+            color: #9b2c2c;
+            margin-bottom: 6px;
+            font-size: 1rem;
+        }
+
+        .contingency-box ul {
+            padding-left: 20px;
+        }
+
+        .contingency-box li {
+            margin-bottom: 5px;
         }
 
         /* 電子票操作專屬提示盒 */
@@ -407,7 +512,7 @@
             color: var(--primary-dark);
             font-weight: bold;
             padding: 12px 16px;
-            min-width: 155px;
+            min-width: 145px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -452,6 +557,11 @@
             border-radius: 4px;
             margin-left: 6px;
             vertical-align: middle;
+        }
+        .tag-pass {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
         }
         .tag-buy {
             background-color: #f8d7da;
@@ -517,6 +627,39 @@
         .jp-table tr.row-highlight {
             background-color: #fff3e6;
             font-weight: bold;
+        }
+
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        /* 伴手禮卡片網格 */
+        .souvenir-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-top: 15px;
+        }
+        .souvenir-card {
+            background: var(--bg-main);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 15px;
+        }
+        .souvenir-card h4 {
+            color: var(--primary-earth);
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+            border-bottom: 1px dashed var(--border-light);
+            padding-bottom: 5px;
+        }
+        .souvenir-card ul {
+            padding-left: 18px;
+            font-size: 0.93rem;
+        }
+        .souvenir-card li {
+            margin-bottom: 6px;
         }
 
         /* 互動檢查清單樣式 */
@@ -594,19 +737,19 @@
 <div class="container">
 
     <!-- 行程天數頁籤選單 -->
-    <div class="tab-nav" role="tablist">
-        <button type="button" class="tab-btn active" data-tab="overview" onclick="switchTab(this, 'overview')">📌 總覽・自動天氣・JR運行</button>
-        <button type="button" class="tab-btn" data-tab="day1" onclick="switchTab(this, 'day1')">Day 1 正案（丸龜・高知）</button>
-        <button type="button" class="tab-btn" data-tab="day1-backup" onclick="switchTab(this, 'day1-backup')">Day 1 備案</button>
-        <button type="button" class="tab-btn" data-tab="day2" onclick="switchTab(this, 'day2')">Day 2（高知城・松山・湯築城）</button>
-        <button type="button" class="tab-btn" data-tab="day3" onclick="switchTab(this, 'day3')">Day 3 正案（07:20潮風8號）</button>
-        <button type="button" class="tab-btn" data-tab="day3-b" onclick="switchTab(this, 'day3-b')">Day 3 B案（06:00神社・08:10潮風10號）</button>
-        <button type="button" class="tab-btn" data-tab="day3-backup" onclick="switchTab(this, 'day3-backup')">Day 3 備案（丸龜城）</button>
-        <button type="button" class="tab-btn" data-tab="checklist" onclick="switchTab(this, 'checklist')">✅ 行前清單</button>
-        <button type="button" class="tab-btn" data-tab="jp-tools" onclick="switchTab(this, 'jp-tools')">🗣️ 實用日文</button>
+    <div class="tab-nav">
+        <button class="tab-btn active" onclick="switchTab(this, 'overview')">📌 總覽・自動天氣・JR運行</button>
+        <button class="tab-btn" onclick="switchTab(this, 'day1')">Day 1 正案（丸龜・高知）</button>
+        <button class="tab-btn" onclick="switchTab(this, 'day1-backup')">Day 1 備案</button>
+        <button class="tab-btn" onclick="switchTab(this, 'day2')">Day 2（高知城・10:25巴士・松山・湯築城）</button>
+        <button class="tab-btn" onclick="switchTab(this, 'day3')">Day 3（07:20潮風8號➔10:00岡山）</button>
+        <button class="tab-btn" onclick="switchTab(this, 'day3-backup')">Day 3 備案（丸龜城）</button>
+        <button class="tab-btn" onclick="switchTab(this, 'souvenirs')">🍽️ 三日美食・冬季水果名產</button>
+        <button class="tab-btn" onclick="switchTab(this, 'checklist')">✅ 行前清單</button>
+        <button class="tab-btn" onclick="switchTab(this, 'jp-tools')">🗣️ 實用日文</button>
     </div>
 
-    <!-- 頁籤 1：總覽 -->
+    <!-- 頁籤內容：總覽與電子票指南 -->
     <div id="overview" class="tab-content active">
         <div class="card">
             <h2 class="card-title">
@@ -620,45 +763,41 @@
 
             <div id="setoWindAlert" class="wind-alert-dynamic"></div>
 
-            <div class="highlight-important" style="margin-top: 0; margin-bottom: 12px;">
-                🌡️ <strong>12/9 起天氣趨勢提醒：</strong>日本氣象廳發布西日本與四國氣溫偏暖傾向，但水氣與雲量仍易微調，短暫陣雨或轉陰時段可能前後移動 2–3 小時。出發前與當天可點下方「每小時預報」與「JR 運行情報」確認最新雨時與風速（<strong>按「重新抓取」只會更新下方天氣卡片與橫幅，不會改動你的既定行程時間軸</strong>）。
-            </div>
-
             <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 10px;">※ 冬季瀨戶大橋線（宇多津 ⇄ 兒島）受海上強風影響大於降雨，出發前與當天早上請善用下方按鈕確認最新動態：</p>
-
+            
             <div class="weather-btn-group" style="margin-bottom: 8px; background: #f4f9f6; padding: 10px 12px; border-radius: 8px; border: 1px dashed #9ae6b4;">
                 <span style="font-weight: bold; font-size: 0.9rem; color: #22543d;">📲 即時每小時預報：</span>
-                <a href="https://tenki.jp/forecast/8/40/7200/37202/1hour.html" target="_blank" rel="noopener" class="weather-btn">⛅ 丸龜市</a>
-                <a href="https://tenki.jp/forecast/8/42/7410/39201/1hour.html" target="_blank" rel="noopener" class="weather-btn">⛅ 高知市</a>
-                <a href="https://tenki.jp/forecast/8/41/7310/38201/1hour.html" target="_blank" rel="noopener" class="weather-btn">⛅ 松山市</a>
-                <a href="https://tenki.jp/forecast/7/36/6610/33100/1hour.html" target="_blank" rel="noopener" class="weather-btn">⛅ 岡山市</a>
-                <a href="https://www.jma.go.jp/bosai/forecast/" target="_blank" rel="noopener" class="weather-btn secondary">🇯🇵 日本氣象廳</a>
+                <a href="https://tenki.jp/forecast/8/40/7200/37202/1hour.html" target="_blank" class="weather-btn">⛅ 丸龜市</a>
+                <a href="https://tenki.jp/forecast/8/42/7410/39201/1hour.html" target="_blank" class="weather-btn">⛅ 高知市</a>
+                <a href="https://tenki.jp/forecast/8/41/7310/38201/1hour.html" target="_blank" class="weather-btn">⛅ 松山市</a>
+                <a href="https://tenki.jp/forecast/7/36/6610/33100/1hour.html" target="_blank" class="weather-btn">⛅ 岡山市</a>
+                <a href="https://www.jma.go.jp/bosai/forecast/" target="_blank" class="weather-btn secondary">🇯🇵 日本氣象廳</a>
             </div>
 
             <div class="weather-btn-group" style="margin-bottom: 14px; background: #ebf8ff; padding: 10px 12px; border-radius: 8px; border: 1px dashed #90cdf4;">
                 <span style="font-weight: bold; font-size: 0.9rem; color: #1a4971;">🚆 列車運行狀態查詢：</span>
-                <a href="https://www.jr-shikoku.co.jp/info/" target="_blank" rel="noopener" class="train-btn">🚄 JR 四國運行情報（南風・潮風・瀨戶大橋線）</a>
-                <a href="https://trafficinfo.westjr.co.jp/chugoku.html" target="_blank" rel="noopener" class="train-btn jr-west">🚄 JR 西日本運行情報（岡山・兒島・新幹線）</a>
+                <a href="https://www.jr-shikoku.co.jp/info/" target="_blank" class="train-btn">🚄 JR 四國運行情報（南風・潮風・瀨戶大橋線）</a>
+                <a href="https://trafficinfo.westjr.co.jp/chugoku.html" target="_blank" class="train-btn jr-west">🚄 JR 西日本運行情報（岡山・兒島・新幹線）</a>
             </div>
 
             <div class="weather-grid">
                 <div class="weather-card">
                     <h4><span>D1（12/10 週四）丸龜・高知</span><span id="ov-d1-icon">🌦️ 微風毛毛雨</span></h4>
                     <p id="ov-d1-temp"><strong>氣溫：</strong>高知 <strong>11°C – 17°C</strong> ／ 丸龜 <strong>10°C – 13°C</strong></p>
-                    <p id="ov-d1-desc"><strong>運行評估：</strong>丸龜中午偶飄微風細雨，不影響丸龜城登城與特急南風號通過瀨戶大橋，請備摺疊傘。</p>
+                    <p id="ov-d1-desc"><strong>運行評估：</strong>丸龜中午偶飄微風細雨（風速僅 4–7 mph，雨量極小），不影響丸龜城登城與特急南風號通過瀨戶大橋，請備摺疊傘。</p>
                     <p><strong>穿搭建議：</strong>洋蔥式穿法（發熱衣＋針織衫＋防潑水防風外套），隨身帶摺疊傘。</p>
                 </div>
                 <div class="weather-card">
                     <h4><span>D2（12/11 週五）高知 ➔ 松山</span><span id="ov-d2-icon">⛅ 多雲時晴</span></h4>
                     <p id="ov-d2-temp"><strong>氣溫：</strong>高知 <strong>12°C – 17°C</strong> ／ 松山 <strong>8°C – 15°C</strong></p>
-                    <p id="ov-d2-desc"><strong>天氣動態：</strong>上午高知晴朗舒適、下午松山多雲時晴；入夜轉雨且氣溫降至 8°C–9°C，適合走有遮雨拱廊的大街道。</p>
+                    <p id="ov-d2-desc"><strong>天氣動態：</strong>上午高知晴朗舒適、下午松山多雲時晴（24%）非常適合逛三城＋賞紅葉；入夜轉雨（60%、降至 8°C–9°C），改走有遮雨拱廊的大街道看聖誕樹最剛好。</p>
                     <p><strong>穿搭建議：</strong>白天舒適、入夜濕冷，務必帶摺疊傘與圍巾。</p>
                 </div>
                 <div class="weather-card">
                     <h4><span>D3（12/12 週六）松山 ➔ 岡山</span><span id="ov-d3-icon">🌤️ 晴時多雲</span></h4>
                     <p id="ov-d3-temp"><strong>氣溫：</strong>松山 <strong>6°C – 13°C</strong> ／ 岡山 <strong>6°C – 15°C</strong></p>
-                    <p id="ov-d3-desc"><strong>運行評估：</strong>清晨氣溫清冷（約 6°C–10°C），白天轉晴時多雲；搭特急しおかぜ選左側 D/E 席可看海景與朝霞。</p>
-                    <p><strong>穿搭建議：</strong>早晨與河岸空氣清冷，請穿保暖厚外套與圍巾。</p>
+                    <p id="ov-d3-desc"><strong>運行評估：</strong>松山清晨雨停放晴、岡山與兒島轉為晴時多雲（降雨僅 10%），07:20 潮風 8 號左側靠海可順賞晨光朝霞，陽光下逛岡山城超漂亮！</p>
+                    <p><strong>穿搭建議：</strong>早晨與河岸空氣清冷（約 6°C–10°C），請穿保暖厚外套與圍巾。</p>
                 </div>
             </div>
         </div>
@@ -668,14 +807,17 @@
             <div class="alert-box" style="margin-bottom: 0;">
                 <h4>⚠️ 各段巴士搭車位置與站牌地標不同，請務必看清楚再候車：</h4>
                 <ul>
-                    <li><strong>【D2 高知 ➔ 松山】<a href="https://maps.google.com/?q=はりまや橋+高速バスのりば+高知" target="_blank" rel="noopener" class="map-link">播磨屋橋（はりまや橋）高速巴士站牌</a>（10:25 南國快車號）➔ 大街道下車（12:57）：</strong>步行 3 分鐘即達<strong>東橫INN 松山一番町</strong>，可先寄放行李。</li>
-                    <li><strong>【D3 岡山站 ➔ 岡山機場】務必在「岡山站西口」搭乘（非東口）：</strong>去機場的利木津巴士在<strong>岡山站「西口」</strong>巴士乘車處搭乘，<strong>不是</strong>「東口」。</li>
+                    <li><strong>【D2 高知 ➔ 松山】<a href="https://maps.google.com/?q=はりまや橋+高速バスのりば+高知" target="_blank" class="map-link">播磨屋橋（はりまや橋）高速巴士站牌</a>（10:25 南國快車號）➔ 大街道下車（12:57）：</strong><br>
+                    • <strong>具體位置與地標：</strong>從多美迎高知飯店步行約 5–7 分鐘（約 450 公尺）。位於<strong>播磨屋橋十字路口東南側・北向車道（往高知站方向一側，鄰近高知大丸百貨斜對面、播磨屋橋觀光巴士總站周邊人行道）</strong>，<strong>不是</strong>高知站巴士總站！播磨屋橋路口四個角落公車站牌很多，請務必在 <strong>10:15 前抵達</strong>，確認站牌頂部標示<strong>「高速バス 松山行き（なんごくエクスプレス）」</strong>再排隊。<br>
+                    • <strong>松山端下車與寄行李：</strong>12:57 抵達松山<strong>「大街道」</strong>站牌下車，步行 3 分鐘即達<strong>東橫INN 松山一番町</strong>，可直接於櫃檯免費寄放行李（無需等到 15:00）。</li>
+                    <li><strong>【D3 強風備案】松山 ➔ 岡山站西口（Madonna Express）：</strong>若遇瀨戶大橋線強風停開改搭 Madonna Express，請依當日乘車指示在<strong>大街道</strong>或 <strong>JR 松山站前</strong>對應站牌上車，終點抵達<strong>岡山站西口</strong>。</li>
+                    <li><strong>【D3 岡山站 ➔ 岡山機場】務必在「岡山站西口」搭乘（非東口）：</strong>去機場的利木津巴士是在<strong>岡山站「西口」</strong>巴士乘車處搭乘，<strong>不是</strong>「東口」（桃太郎雕像與路面電車那一側）。從車站往「西口」方向走出即可看到機場巴士乘車處。</li>
                 </ul>
             </div>
         </div>
 
         <div class="card">
-            <h2 class="card-title">🏯 沿途日本百名城印章位置總表</h2>
+            <h2 class="card-title">🏯 沿途日本百名城印章位置總表（共 5 座）</h2>
             <table class="jp-table">
                 <thead>
                     <tr>
@@ -687,28 +829,28 @@
                 <tbody>
                     <tr>
                         <td><strong>丸龜城</strong></td>
-                        <td>丸龜城內觀光案內所（大手二之門旁）</td>
-                        <td>D1 登城時先在有屋簷的觀光案內所蓋章收好再攻頂</td>
+                        <td><strong>丸龜城內觀光案內所（大手二之門旁）</strong></td>
+                        <td>D1 11:50–13:40 登城時先在有屋簷的觀光案內所蓋章收好再攻頂；雨天走「見返り坂」柏油寬坡道防滑</td>
                     </tr>
                     <tr>
                         <td><strong>高知城</strong></td>
-                        <td>天守閣入口處</td>
-                        <td>D2 08:30 提早入園，09:00 第一批進天守蓋章</td>
+                        <td><strong>天守閣入口處（售票／剪票口旁）</strong></td>
+                        <td>D2 08:30 提早入園拍追手門與石垣，09:00 第一批進天守＋蓋章（09:35 下山接 10:25 巴士）</td>
                     </tr>
                     <tr>
                         <td><strong>松山城</strong></td>
                         <td>天守閣入口管理處／本丸售票處附近</td>
-                        <td>D2 下午搭纜車上山參觀時順道蓋章</td>
+                        <td>D2 14:00–15:35 搭纜車上山參觀時順道蓋章，15:45 前下山赴道後</td>
                     </tr>
                     <tr class="row-highlight">
                         <td><strong>湯築城（道後公園）</strong></td>
-                        <td>道後公園內「湯築城資料館」（09:00–17:00，週二休館）</td>
-                        <td><strong>⚠️ 17:00 閉館！</strong>D2 15:50 抵道後溫泉站後先步行 5–7 分鐘前往</td>
+                        <td><strong>道後公園內「湯築城資料館」（09:00–17:00，週二休館）</strong></td>
+                        <td><strong>⚠️ 17:00 閉館！</strong>D2 15:50 抵達道後溫泉站後，先步行 5–7 分鐘進道後公園蓋章＋看護城河晚秋紅葉</td>
                     </tr>
                     <tr>
                         <td><strong>岡山城</strong></td>
                         <td>天守閣入口售票／接待櫃檯處</td>
-                        <td>Day 3 正案安排參觀；若採 Day 3 B 案（08:10 潮風 10 號抵岡山）則放棄岡山城，改逛站內與 AEON Mall</td>
+                        <td>D3 10:15–11:50 岡山城室內參觀＋蓋章（11:50 前離開景區，集齊第 5 枚章！）</td>
                     </tr>
                 </tbody>
             </table>
@@ -719,324 +861,827 @@
             <div class="info-grid">
                 <div class="info-box">
                     <h4>✈️ 機票與航班資訊</h4>
-                    <p><strong>去程（12/10 週四）：</strong>抵達 <a href="https://maps.google.com/?q=Kansai+International+Airport" target="_blank" rel="noopener" class="map-link">關西國際機場 (KIX)</a></p>
-                    <p><strong>回程（12/12 週六）：</strong>台灣虎航 離境（<strong>15:25</strong> 自 <a href="https://maps.google.com/?q=Okayama+Airport" target="_blank" rel="noopener" class="map-link">岡山機場 OKJ</a> 起飛）</p>
+                    <p><strong>去程（12/10 週四）：</strong>抵達 <a href="https://maps.google.com/?q=Kansai+International+Airport" target="_blank" class="map-link">關西國際機場 (KIX)</a></p>
+                    <p>正案入境時間：06:00 – 07:30</p>
+                    <p>備案入境時間：10:00 抵達（班機晚到時啟動備案）</p>
+                    <hr style="margin: 8px 0; border: 0; border-top: 1px dashed #ccc;">
+                    <p><strong>回程（12/12 週六）：</strong>台灣虎航 離境</p>
+                    <p>起飛時間：<strong>15:25</strong>（<a href="https://maps.google.com/?q=Okayama+Airport" target="_blank" class="map-link">岡山機場 OKJ</a>）</p>
+                    <p>報到登機時間：13:30 – 15:25</p>
                 </div>
                 <div class="info-box">
                     <h4>🏨 飯店住宿資訊</h4>
-                    <p><strong>D1 住宿：</strong><a href="https://maps.google.com/?q=Dormy+Inn+Kochi" target="_blank" rel="noopener" class="map-link">多美迎高知飯店 (Dormy Inn)</a></p>
-                    <p><strong>D2 住宿：</strong><a href="https://maps.google.com/?q=Toyoko+Inn+Matsuyama+Ichibancho" target="_blank" rel="noopener" class="map-link">東橫INN 松山一番町</a></p>
+                    <p><strong>D1 住宿：</strong><a href="https://maps.google.com/?q=Dormy+Inn+Kochi" target="_blank" class="map-link">多美迎高知飯店 (Dormy Inn)</a>（鄰近超市與高知城步行圈）</p>
+                    <p><strong>D2 住宿：</strong><a href="https://maps.google.com/?q=Toyoko+Inn+Matsuyama+Ichibancho" target="_blank" class="map-link">東橫INN 松山一番町</a>（13:00 抵達大街道即可先寄行李）</p>
+                    <p><strong>D3：</strong>06:30 退房 ➔ 06:50 抵松山站補票＆買麥當勞早餐 ➔ 07:20 しおかぜ 8 號（10:00 抵岡山）➔ 逛岡山城 ➔ 岡山機場</p>
                 </div>
             </div>
         </div>
 
         <div class="card">
-            <h2 class="card-title">📱 JR 四國電子票與跨區綠色售票機補票重點</h2>
+            <h2 class="card-title">📱 JR 四國 3 日券（已購電子票）與跨區綠色售票機操作指南</h2>
             <div class="epass-box">
-                <h4>🎫 跨區補票（岡山 ⇄ 兒島 ¥1,270）完整操作與重點提醒：</h4>
+                <h4>🎫 電子票（QR Code 版）啟用與進出站規則：</h4>
+                <ul>
+                    <li><strong>何時啟用（Activate）：</strong>請於 <strong>12/10（Day 1）準備進入兒島以南（或丸龜站出站）時</strong>再點擊啟用，一旦啟用即開始計算連續 3 天（12/10 – 12/12），<strong>切勿提前一天按啟用</strong>。</li>
+                    <li><strong>動態 QR Code 規定：</strong>過閘門與查票時需保持網路連線、調高螢幕亮度開啟即時網頁（<strong>不接受截圖</strong>）。隨身請務必攜帶行動電源。</li>
+                    <li><strong>進出站方式：</strong>主要車站（丸龜、高知、JR松山）有 QR Code 掃描閘門可直接感應；若遇無掃描機的閘門或<strong>跨區路段（岡山 ⇄ 兒島）</strong>，請走<strong>人工通道</strong>同時出示「手機電子票」與「紙本補票券」。</li>
+                    <li><strong>座位與劃位規定：</strong>電子票含「普通車自由席」（建議提早 15 分鐘排隊選<strong>左側 D/E 席</strong>看海景與溪谷）；若想搭指定席，可持電子票與護照至 JR 四國主要車站綠色窗口加購外國人專用指定席回數券（4張 ¥1,200）。</li>
+                </ul>
+            </div>
+
+            <div class="epass-box" style="background-color: #f4f9fd; border-color: #4299e1;">
+                <h4>🏧 綠色售票機「みどりの券売機」購買跨區補票券（¥1,270）一步步圖解流程：</h4>
                 <ol>
-                    <li><strong>【Day 1 岡山站補買：岡山 ➔ 兒島（¥1,270）】</strong>
-                        <br>① 找到綠色<strong>「みどりの券売機」</strong>，右上角切換<strong>「繁體中文」</strong>。
-                        <br>② 點選<strong>「從路線／轉乘查詢購買」</strong>（日文：乗換案内から購入）➔ 出發站：<strong>岡山</strong>、到達站輸入<strong>「児島（兒島）」</strong>、時間選 <strong>11:00</strong> 左右按檢索。
-                        <br>③ 選擇特急南風號（如 <strong>11:05 南風 7 號</strong>）➔ 點選<strong>「自由席」</strong>。
-                        <br>④ 務必選<strong>「購買乘車券＋特急券」</strong>（乗車券＋特急券を購入，總計 <strong>¥1,270</strong>），付款取票後直接進站；若售票機排隊或時間趕，可走<strong>人工通道</strong>或上車後車掌查票時出示 JR 四國電子票並以現金補票 <strong>¥1,270</strong>。
+                    <li><strong>【Day 1 岡山站買：岡山 ➔ 兒島（¥1,270）】</strong>
+                        <br>① 找到 2F 綠色<strong>「みどりの券売機」</strong>，右上角切換<strong>「繁體中文」</strong>。
+                        <br>② 點選<strong>「從路線／轉乘查詢購買」</strong>（日文：乗換案内から購入）➔ 出發站：<strong>岡山</strong>、到達站輸入<strong>「児島（兒島）」</strong>、時間選 <strong>11:00</strong> 後按檢索。
+                        <br>③ 選擇 <strong>11:05 南風 7 號</strong> ➔ 點選<strong>「自由席」</strong>。
+                        <br>④ 關鍵一步：務必選<strong>「購買乘車券＋特急券」</strong>（乗車券＋特急券を購入，總計 <strong>¥1,270</strong>），付款取票後直接放入自動閘門進站。
+                        <br><em>（※ 若時間太趕來不及操作售票機，可直接走人工通道或直接上「南風 7 號」自由席，車掌查票時出示 JR 四國電子票並說「岡山から児島まで」，車上現金補票 ¥1,270 即可，不會罰款。）</em>
                     </li>
                     <li style="margin-top: 8px;"><strong>【Day 3 松山站預買回程：兒島 ➔ 岡山（¥1,270，他站出發）】</strong>
-                        <br>① 到 JR 松山站綠色售票機（支援繁體中文），主畫面點選<strong>「變更／他站出發車票」</strong>（日文：変更・他駅発のきっぷ）或轉乘查詢。
-                        <br>② 出發站選<strong>「児島（兒島）」</strong>、到達站選<strong>「岡山」</strong>，購買<strong>「乘車券＋特急券（¥1,270）」</strong>付款取票；進松山站掃手機 QR Code，到岡山站走<strong>人工通道</strong>同時出示手機電子票與此紙本補票券出站（亦可抵岡山站後再走人工通道現金補票 ¥1,270）。
+                        <br>① 06:50 到 JR 松山站綠色售票機（支援繁體中文），主畫面點選<strong>「變更／他站出發車票」</strong>（日文：変更・他駅発のきっぷ）或「乘車券・特急券」。
+                        <br>② 將出發站從松山改選為<strong>「児島（兒島）」</strong>、到達站選<strong>「岡山」</strong>（若用轉乘查詢，日期選 12/12、時間選 09:30 左右檢索「しおかぜ 8 號」自由席）。
+                        <br>③ 同樣點選<strong>「購買乘車券＋特急券（¥1,270）」</strong>付款取票。進松山站掃手機 QR Code，到岡山站走<strong>人工通道</strong>同時出示手機畫面與這張紙本券即可秒速出站！
+                        <br><em>（※ 若 06:50 售票機排隊人多，也可直接掃手機 QR Code 進松山站搭車，抵達岡山站後再走人工通道現金補票 ¥1,270。）</em>
                     </li>
                 </ol>
             </div>
-        </div>
-    </div>
 
-    <!-- 頁籤 2：Day 1 正案 -->
-    <div id="day1" class="tab-content">
-        <div class="day-header">
-            <span>Day 1（12/10 週四）正案：關西進 ➔ 岡山補買車票 ➔ 丸龜・高知・Montbell</span>
-            <span>住宿：多美迎高知飯店</span>
-        </div>
-        <div class="timeline">
-            <div class="timeline-item">
-                <div class="time-badge">上午 – 搭車前</div>
-                <div class="timeline-content">
-                    <strong>關西機場入境前往岡山 ➔ 補買「岡山 ➔ 兒島（¥1,270）」車票</strong>
-                    <ul class="item-details">
-                        <li>於 <strong>12/10（Day 1）</strong> 啟用 JR 四國電子票（使用期間 12/10 – 12/12），保持網路連線與足夠手機電量。</li>
-                        <li><strong>跨區補票（岡山 ➔ 兒島 ¥1,270）：</strong>在綠色<strong>「みどりの券売機」</strong>切換繁體中文，選「從路線／轉乘查詢購買」➔ 出發站<strong>「岡山」</strong>、到達站<strong>「児島（兒島）」</strong>➔ 選特急南風號（如 11:05 南風 7 號）「自由席」➔ 購買<strong>「乘車券＋特急券（¥1,270）」</strong> <span class="ticket-tag tag-buy">自費 ¥1,270</span>。</li>
-                        <li>若時間緊迫或售票機人多，可走<strong>人工通道</strong>或直接上車，於車掌查票時出示 JR 四國電子票並以現金補票 <strong>¥1,270</strong>。</li>
-                    </ul>
-                </div>
+            <div class="alert-box">
+                <h4>🚨 路面電車「刷卡差異」與岡山時間底線提醒：</h4>
+                <ul>
+                    <li><strong>【D2 高知路面電車】土佐電交通：</strong>✅ <strong>可用電子周遊券</strong>（下車向司機出示手機動態畫面即可）。</li>
+                    <li><strong>【D2-D3 松山路面電車】伊予鐵道：</strong>❌ <strong>不可用周遊券！</strong>（2026/3/7 起已退出周遊券範圍），往返道後溫泉與 JR 松山站請直接<strong>刷 ICOCA</strong>。</li>
+                    <li><strong>【D3 岡山觀光底線】</strong>11:50 前必須離開岡山城景區返回車站；若改搭 08:10（10:58 抵岡山）則不進岡山城，改逛站內連通商場。</li>
+                </ul>
             </div>
 
-            <div class="timeline-item">
-                <div class="time-badge">丸龜 ➔ 高知</div>
-                <div class="timeline-content">
-                    <strong><a href="https://maps.google.com/?q=Marugame+Castle" target="_blank" rel="noopener" class="map-link">丸龜城</a> 登城與百名城蓋章 ➔ 搭特急南風號前往高知</strong>
-                    <ul class="item-details">
-                        <li>先於丸龜城內觀光案內所蓋百名城章再攻頂，留意天氣與防滑，隨後搭特急南風號前往高知。</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">抵達高知後</div>
-                <div class="timeline-content">
-                    <strong>先寄放行李 ➔ 土佐電交通路面電車往菜園場町／宝永町逛 Montbell ➔ 回飯店入住</strong>
-                    <ul class="item-details">
-                        <li><strong>第一步・先寄放行李：</strong>抵達高知後，先將行李寄放於<strong>高知站置物櫃</strong>或先前往 <strong><a href="https://maps.google.com/?q=Dormy+Inn+Kochi" target="_blank" rel="noopener" class="map-link">多美迎高知飯店</a></strong> 寄放行李，減輕隨身負擔。</li>
-                        <li><strong>第二步・搭路面電車逛 Montbell：</strong>搭乘<strong>土佐電交通路面電車</strong> <span class="ticket-tag tag-ic">ICOCA / 車資</span> 至<strong>「菜園場町」</strong>或<strong>「宝永町」</strong>站下車，步行約 <strong>8–10 分鐘</strong>前往 <strong><a href="https://maps.google.com/?q=Montbell+Kochi" target="_blank" rel="noopener" class="map-link">高知 Montbell</a></strong>（營業時間 <strong>10:00–20:00</strong>）挑選戶外裝備。</li>
-                        <li><strong>第三步・辦理入住：</strong>逛完後搭路面電車或步行返回 <strong><a href="https://maps.google.com/?q=Dormy+Inn+Kochi" target="_blank" rel="noopener" class="map-link">多美迎高知飯店</a></strong> 辦理入住手續與休息。</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- 頁籤 3：Day 1 備案 -->
-    <div id="day1-backup" class="tab-content">
-        <div class="day-header">
-            <span>Day 1 備案（12/10 週四）：航班延誤或天候調整</span>
-            <span>住宿：多美迎高知飯店</span>
-        </div>
-        <div class="timeline">
-            <div class="timeline-item">
-                <div class="time-badge">彈性調整</div>
-                <div class="timeline-content">
-                    <strong>岡山補買「岡山 ➔ 兒島（¥1,270）」車票 ➔ 視時間調整丸龜停留</strong>
-                    <ul class="item-details">
-                        <li>啟用 JR 四國電子票後，於綠色售票機購買<strong>「岡山 ➔ 兒島（¥1,270）」</strong>乘車券＋特急券 <span class="ticket-tag tag-buy">自費 ¥1,270</span>（或走人工通道／車上現金補票 ¥1,270）。</li>
-                        <li>若班機晚到或遇雨勢調整，縮短或略過丸龜城停留，優先銜接特急列車前往高知。</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">抵達高知後</div>
-                <div class="timeline-content">
-                    <strong>先寄行李（高知站置物櫃或多美迎高知飯店） ➔ 路面電車往菜園場町／宝永町逛 Montbell ➔ 再回飯店入住</strong>
-                    <ul class="item-details">
-                        <li>抵達高知後，先寄放行李（<strong>高知站置物櫃</strong>或 <strong><a href="https://maps.google.com/?q=Dormy+Inn+Kochi" target="_blank" rel="noopener" class="map-link">多美迎高知飯店</a></strong>），再搭<strong>土佐電交通路面電車</strong>至<strong>「菜園場町」</strong>或<strong>「宝永町」</strong>站步行約 <strong>8–10 分鐘</strong>逛 <strong><a href="https://maps.google.com/?q=Montbell+Kochi" target="_blank" rel="noopener" class="map-link">高知 Montbell</a></strong>（<strong>10:00–20:00</strong>），最後再前往多美迎高知飯店辦理入住。</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- 頁籤 4：Day 2 -->
-    <div id="day2" class="tab-content">
-        <div class="day-header">
-            <span>Day 2（12/11 週五）：高知城 ➔ 10:25 巴士 ➔ 松山・湯築城・大街道</span>
-            <span>住宿：東橫INN 松山一番町</span>
-        </div>
-        <div class="timeline">
-            <div class="timeline-item">
-                <div class="time-badge">08:30 – 09:40</div>
-                <div class="timeline-content">
-                    <strong><a href="https://maps.google.com/?q=Kochi+Castle" target="_blank" rel="noopener" class="map-link">高知城</a> 登城與百名城蓋章</strong>
-                    <ul class="item-details">
-                        <li>08:30 入園、09:00 進天守閣蓋章，抓緊時間返回播磨屋橋站牌候車。</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="time-badge">10:25 – 12:57</div>
-                <div class="timeline-content">
-                    <strong>南國快車號（播磨屋橋 ➔ 松山大街道）</strong>
-                    <ul class="item-details">
-                        <li>12:57 抵達大街道，步行至 <a href="https://maps.google.com/?q=Toyoko+Inn+Matsuyama+Ichibancho" target="_blank" rel="noopener" class="map-link">東橫INN 松山一番町</a> 寄放行李。</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="time-badge">14:00 – 17:00</div>
-                <div class="timeline-content">
-                    <strong><a href="https://maps.google.com/?q=Matsuyama+Castle" target="_blank" rel="noopener" class="map-link">松山城</a> ➔ <a href="https://maps.google.com/?q=Yuzuki+Castle" target="_blank" rel="noopener" class="map-link">湯築城（道後公園）</a></strong>
-                    <ul class="item-details">
-                        <li>松山城蓋章後往道後方向移動，務必於 17:00 閉館前至湯築城資料館蓋章，晚間逛大街道聖誕燈飾。</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- 頁籤 5：Day 3 正案 -->
-    <div id="day3" class="tab-content">
-        <div class="day-header">
-            <span>Day 3 正案（12/12 週六）：07:20 潮風 8 號 ➔ 10:00 抵岡山</span>
-            <span>15:25 岡山機場 (OKJ) 起飛</span>
-        </div>
-        <div class="timeline">
-            <div class="timeline-item">
-                <div class="time-badge">06:30 – 07:20</div>
-                <div class="timeline-content">
-                    <strong>退房 ➔ JR 松山站 ➔ 搭特急しおかぜ 8 號</strong>
-                    <ul class="item-details">
-                        <li>06:30 退房，06:50 抵松山站完成補票與早餐採買，07:20 發車前往岡山（10:00 抵達）。</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="time-badge">10:15 – 12:55</div>
-                <div class="timeline-content">
-                    <strong><a href="https://maps.google.com/?q=Okayama+Castle" target="_blank" rel="noopener" class="map-link">岡山城</a> 參訪與蓋章 ➔ 岡山站西口搭機場巴士</strong>
-                    <ul class="item-details">
-                        <li>完成第 5 枚百名城章後返回岡山站，12:55 前往西口搭乘前往岡山機場的巴士。</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- 頁籤 6：Day 3 B 案（獨立時間軸卡片呈現） -->
-    <div id="day3-b" class="tab-content">
-        <div class="day-header">
-            <span>Day 3 B案（12/12 週六）：06:00 神社晨光 ➔ 08:10 特急しおかぜ 10 號</span>
-            <span>放棄岡山城｜改逛站內＆AEON Mall 岡山</span>
-        </div>
-
-        <div class="highlight-important" style="margin-top: 14px;">
-            🌅 <strong>B 案亮點：</strong>清晨先走訪 <a href="https://maps.google.com/?q=Isaniwa+Shrine" target="_blank" rel="noopener" class="map-link">伊佐爾波神社</a> 迎朝霞、看松山城與瀨戶內海，再搭 <strong>08:10 特急しおかぜ 10 號</strong>（10:58 抵岡山），放棄岡山城，改在岡山站內與 AEON Mall 岡山 從容吃午餐、採買伴手禮與草莓，12:55 至西口搭機場巴士。
-        </div>
-
-        <div class="timeline">
-            <div class="timeline-item">
-                <div class="time-badge">06:00 – 06:30</div>
-                <div class="timeline-content">
-                    <strong>東橫INN 輕裝出發 ➔ 步行 2.0 公里前往伊佐爾波神社</strong>
-                    <ul class="item-details">
-                        <li>行李先放房內，06:00 輕裝自 <a href="https://maps.google.com/?q=Toyoko+Inn+Matsuyama+Ichibancho" target="_blank" rel="noopener" class="map-link">東橫INN 松山一番町</a> 出發。</li>
-                        <li>步行散步約 <strong>2.0 公里</strong> 前往 <a href="https://maps.google.com/?q=Isaniwa+Shrine" target="_blank" rel="noopener" class="map-link">伊佐爾波神社</a>（清晨注意路況與保暖）。</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">06:30 – 06:55</div>
-                <div class="timeline-content">
-                    <strong>登上 135 階石階參拜 ➔ 欣賞朝霞映照下的松山城與瀨戶內海</strong>
-                    <ul class="item-details">
-                        <li>登上 <strong>135 階石階</strong> 完成晨間參拜，把握晨光視角欣賞朝霞映照下的 <a href="https://maps.google.com/?q=Matsuyama+Castle" target="_blank" rel="noopener" class="map-link">松山城</a> 與瀨戶內海景致。</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">06:55 – 07:12</div>
-                <div class="timeline-content">
-                    <strong>步行至「道後溫泉站」搭路面電車返回「大街道站」</strong>
-                    <ul class="item-details">
-                        <li>參拜後步行至 <a href="https://maps.google.com/?q=Dogo+Onsen+Station" target="_blank" rel="noopener" class="map-link">道後溫泉站</a>，搭乘伊予鐵路面電車返回<strong>「大街道站」</strong>（<strong>刷 ICOCA</strong> <span class="ticket-tag tag-ic">ICOCA</span>）。</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">07:12 – 07:30</div>
-                <div class="timeline-content">
-                    <strong>回東橫INN 退房＋拿行李 ➔ 搭 5 號線路面電車（或計程車）抵 JR 松山站</strong>
-                    <ul class="item-details">
-                        <li>返回東橫INN 完成退房並取回行李，隨即於<strong>「大街道站」</strong>搭乘 <strong>5 號線路面電車</strong>（或改搭計程車加快銜接）。</li>
-                        <li><strong>07:30 抵達 <a href="https://maps.google.com/?q=JR+Matsuyama+Station" target="_blank" rel="noopener" class="map-link">JR 松山站</a></strong>。</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">07:30 – 08:00</div>
-                <div class="timeline-content">
-                    <strong>綠色售票機預買補票券 ➔ 買熱早餐與咖啡 ➔ 排自由席左側 D/E 席</strong>
-                    <ul class="item-details">
-                        <li>於綠色售票機預買<strong>「兒島 ➔ 岡山（¥1,270）」</strong>跨區補票券（<strong>或到岡山站人工通道再補票</strong>）<span class="ticket-tag tag-buy">自費 ¥1,270</span>。</li>
-                        <li>於站前麥當勞或 7-Eleven 購買熱早餐與咖啡上車；提前至月台排<strong>自由席左側 D/E 席</strong>。</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="time-badge">08:10 – 10:58</div>
-                <div class="timeline-content">
-                    <strong>搭特急しおかぜ 10 號抵岡山站（放棄岡山城）➔ 逛站內＆AEON Mall 岡山 ➔ 12:55 西口搭機場巴士</strong>
-                    <ul class="item-details">
-                        <li><strong>08:10</strong> 搭乘特急しおかぜ 10 號，<strong>10:58 抵達 <a href="https://maps.google.com/?q=Okayama+Station" target="_blank" rel="noopener" class="map-link">岡山站</a></strong>。</li>
-                        <li>本案<strong>放棄岡山城</strong>，改逛車站內<strong>さんすて岡山（SUN Station Terrace Okayama）</strong>與 <strong><a href="https://maps.google.com/?q=AEON+MALL+Okayama" target="_blank" rel="noopener" class="map-link">AEON Mall 岡山</a></strong> 享用午餐、採買伴手禮與草莓。</li>
-                        <li><strong>12:55</strong> 前往<strong>岡山站西口</strong>搭乘機場巴士前往 <a href="https://maps.google.com/?q=Okayama+Airport" target="_blank" rel="noopener" class="map-link">岡山機場 (OKJ)</a>（15:25 航班）。</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- 頁籤 7：Day 3 備案 -->
-    <div id="day3-backup" class="tab-content">
-        <div class="day-header">
-            <span>Day 3 備案（12/12 週六）：丸龜城／天候與班次應變</span>
-            <span>視當日交通與體力調整</span>
-        </div>
-        <div class="timeline">
-            <div class="timeline-item">
-                <div class="time-badge">彈性備案</div>
-                <div class="timeline-content">
-                    <strong>丸龜城補登或直接前往岡山機場</strong>
-                    <ul class="item-details">
-                        <li>若前段行程未完成丸龜城或遇列車時刻微調，依當日 JR 運行情報與回程航班時間彈性取捨，確保準時至岡山站西口搭機場巴士。</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- 頁籤 8：行前清單 -->
-    <div id="checklist" class="tab-content">
-        <div class="card">
-            <h2 class="card-title">✅ 四國三日行前檢查清單</h2>
-            <div class="checklist-toolbar">
-                <span id="checklistProgress">已完成：0 / 5 項</span>
-                <button type="button" class="reset-btn" onclick="resetChecklist()">🔄 重置勾選</button>
-            </div>
-            <div class="checklist-group">
-                <h4>行前必備與交通票券</h4>
-                <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span>JR 四國電子票帳號與網路連線確認（12/10 啟用）</span></label>
-                <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span>ICOCA 卡／行動支付與足夠日圓現鈔（含岡山 ⇄ 兒島 ¥1,270 補票與巴士車資）</span></label>
-                <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span>日本百名城蓋章本與筆</span></label>
-                <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span>洋蔥式保暖衣物、防潑水外套、摺疊傘與行動電源</span></label>
-                <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span>台灣虎航岡山機場（15:25）機票與護照</span></label>
-            </div>
-        </div>
-    </div>
-
-    <!-- 頁籤 9：實用日文 -->
-    <div id="jp-tools" class="tab-content">
-        <div class="card">
-            <h2 class="card-title">🗣️ 乘車補票與行程實用日文</h2>
+            <h3 style="font-size: 1.05rem; color: var(--primary-dark); margin: 16px 0 8px;">📊 全程各段交通票券對照速查表</h3>
             <table class="jp-table">
                 <thead>
                     <tr>
-                        <th>使用情境</th>
-                        <th>日文表達</th>
-                        <th>中文意思</th>
+                        <th>天數</th>
+                        <th>移動區間</th>
+                        <th>票券使用方式</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>跨區補票（岡山 ➔ 兒島）</td>
-                        <td>岡山から児島までの精算をお願いします。</td>
-                        <td>請幫我辦理岡山到兒島的補票／精算。</td>
+                        <td>D1</td>
+                        <td>關西機場 ➔ 新大阪 ➔ 岡山</td>
+                        <td><span class="ticket-tag tag-buy">另購車票</span> JR 西日本 Haruka ＋ 新幹線</td>
                     </tr>
                     <tr>
-                        <td>跨區補票（兒島 ➔ 岡山）</td>
-                        <td>児島から岡山までの精算をお願いします。</td>
-                        <td>請幫我辦理兒島到岡山的補票／精算。</td>
+                        <td>D1</td>
+                        <td>岡山 ➔ 兒島（特急南風號）</td>
+                        <td><span class="ticket-tag tag-buy">補票 ¥1,270</span> 岡山站綠色售票機買「乘車券＋自由席特急券」進站</td>
                     </tr>
                     <tr>
-                        <td>寄放行李</td>
-                        <td>チェックイン前ですが、荷物を預かっていただけますか？</td>
-                        <td>雖然還沒到入住時間，請問可以寄放行李嗎？</td>
+                        <td>D1</td>
+                        <td>兒島 ➔ 丸龜 ➔ 高知</td>
+                        <td><span class="ticket-tag tag-pass">JR 四國電子票</span> 兒島以南直接適用（免下車）</td>
                     </tr>
                     <tr>
-                        <td>問機場巴士站牌</td>
-                        <td>岡山空港行きのバス乗り場はどこですか？</td>
-                        <td>請問往岡山機場的巴士乘車處在哪裡？</td>
+                        <td>D2</td>
+                        <td>高知市區路面電車（土佐電）</td>
+                        <td><span class="ticket-tag tag-pass">JR 四國電子票</span> 下車出示手機動態 QR 畫面</td>
+                    </tr>
+                    <tr>
+                        <td>D2</td>
+                        <td>高知 ➔ 松山（10:25 南國快車號）</td>
+                        <td><span class="ticket-tag tag-pass">已確認 10:25 車票</span> 播磨屋橋十字路口東南側（北向車道）上車 ➔ 12:57 大街道下車</td>
+                    </tr>
+                    <tr>
+                        <td>D2-D3</td>
+                        <td>松山市區路面電車（伊予鐵道）</td>
+                        <td><span class="ticket-tag tag-ic">刷 ICOCA</span> 2026/3/7起不適用周遊券</td>
+                    </tr>
+                    <tr>
+                        <td>D3</td>
+                        <td>JR 松山（07:20 しおかぜ 8 號）➔ 兒島</td>
+                        <td><span class="ticket-tag tag-pass">JR 四國電子票</span> 06:50 到站預買他站出發「兒島➔岡山」補票券，再掃 QR 進站</td>
+                    </tr>
+                    <tr>
+                        <td>D3</td>
+                        <td>兒島 ➔ 岡山（特急潮風 8 號，10:00 抵）</td>
+                        <td><span class="ticket-tag tag-buy">補票 ¥1,270</span> 早上在松山站先買好紙本券（或到岡山站人工通道補票）</td>
+                    </tr>
+                    <tr>
+                        <td>D3</td>
+                        <td>岡山站西口 ➔ 岡山機場（巴士）</td>
+                        <td><span class="ticket-tag tag-buy">另購車票</span> 岡山站「西口」乘車處購票或刷 IC 卡</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 頁籤內容：Day 1 正案 -->
+    <div id="day1" class="tab-content">
+        <div class="day-header">
+            <span>DAY 1（12/10 週四）：關西機場 ➔ 丸龜城 ➔ 高知</span>
+            <span>宿：多美迎高知飯店</span>
+        </div>
+
+        <div class="weather-banner" id="d1-weather-banner">
+            <strong>🌦️ 今日天氣與列車運行評估（12/10）：</strong><br>
+            <span id="d1-weather-text">丸龜（<strong>10°C – 13°C</strong>，多雲偶飄微風毛毛雨，風速僅 4–7 mph、雨量極小，不影響丸龜城登城與特急南風號通過瀨戶大橋）・高知（<strong>11°C – 17°C</strong>，多雲陣雨轉晴），請隨身帶摺疊傘與防潑水外套。</span>
+            <div class="weather-btn-group">
+                <a href="https://tenki.jp/forecast/8/40/7200/37202/1hour.html" target="_blank" class="weather-btn">⛅ 丸龜市每小時預報</a>
+                <a href="https://tenki.jp/forecast/8/42/7410/39201/1hour.html" target="_blank" class="weather-btn">⛅ 高知市每小時預報</a>
+                <a href="https://www.jr-shikoku.co.jp/info/" target="_blank" class="train-btn">🚄 JR 四國運行情報</a>
+                <a href="https://trafficinfo.westjr.co.jp/chugoku.html" target="_blank" class="train-btn jr-west">🚄 JR 西日本運行情報</a>
+            </div>
+        </div>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="time-badge">06:00 – 07:30</div>
+                <div class="timeline-content">
+                    <strong><a href="https://maps.google.com/?q=Kansai+International+Airport" target="_blank" class="map-link">關西國際機場</a> 入境通關</strong>
+                    <p>辦理入境、領行李、購買 Haruka 車票。</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-badge">07:27 左右</div>
+                <div class="timeline-content">
+                    <strong>特急 Haruka</strong>：關西機場 ➔ <a href="https://maps.google.com/?q=Shin-Osaka+Station" target="_blank" class="map-link">新大阪站</a> <span class="ticket-tag tag-buy">另購車票</span>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-badge">09:41 – 10:25</div>
+                <div class="timeline-content">
+                    <strong>新幹線 Nozomi 9 號</strong>：新大阪 ➔ <a href="https://maps.google.com/?q=Okayama+Station" target="_blank" class="map-link">岡山站</a> <span class="ticket-tag tag-buy">另購車票</span>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-badge">10:25 – 11:00</div>
+                <div class="timeline-content">
+                    <div class="highlight-important">
+                        <strong>⚠️ 岡山站綠色售票機「補票 ¥1,270」與電子票啟用一步步操作：</strong><br>
+1. <strong>找綠色「みどりの券売機」切換繁體中文：</strong>在岡山站 2F 中央剪票口旁（或轉乘口綠色售票機），點右上角切換「繁體中文」。<br>
+2. <strong>操作路徑：</strong>點選<strong>「從路線／轉乘查詢購買」</strong>（乗換案内から購入）➔ 出發站：<strong>岡山</strong>、到達站輸入<strong>「児島（兒島）」</strong>、時間選 <strong>11:00</strong> 後按檢索。<br>
+3. <strong>選班次與票種：</strong>點選 <strong>11:05 南風 7 號「自由席」</strong> ➔ 務必選<strong>「購買乘車券＋特急券」</strong>（乗車券＋特急券を購入，總計 <strong>¥1,270</strong>），付款取票後直接放入自動閘門進站。<br>
+4. <strong>啟用電子票：</strong>準備進入兒島站時，於手機點擊<strong>啟用（Activate）JR 四國 3 日電子票</strong>。<br>
+<em>（※ 若排隊太長來不及在機器買，可直接上「南風 7 號」自由席，車掌查票時出示電子票並說「岡山から児島まで」，車上現金補票 ¥1,270 即可。）</em>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-badge">11:05 – 11:46</div>
+                <div class="timeline-content">
+                    <strong>特急南風 7 號</strong>：岡山 ➔ <a href="https://maps.google.com/?q=Marugame+Station" target="_blank" class="map-link">丸龜站</a> <span class="ticket-tag tag-pass">兒島以南用電子票</span>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-badge">11:50 – 13:40</div>
+                <div class="timeline-content">
+                    <strong>丸龜快閃（車站寄物 ➔ 午餐 ➔ 丸龜城登頂）</strong>
+                    <div class="food-box">
+                        <h4>🍜 丸龜站・往丸龜城順路午餐（週四營業・免繞路）：</h4>
+                        <ul>
+                            <li><strong><a href="https://maps.google.com/?q=マタタビ饂飩店+丸亀" target="_blank" class="map-link">マタタビ饂飩店（JR 丸龜站大樓 1F）</a></strong>：就在車站建築物 1 樓，下車不用淋雨吹風就能吃道地讚岐烏龍麵，省時首選。</li>
+                            <li><strong><a href="https://maps.google.com/?q=とりあたま+街なかうどん+丸亀" target="_blank" class="map-link">とりあたま 街なかうどん（通町商店街內）</a></strong>：往丸龜城途中有遮雨棚的商店街內（10:00–16:00），同時有讚岐烏龍麵與丸龜名物骨付鳥。</li>
+                        </ul>
+                    </div>
+                    <ul class="item-details">
+                        <li><strong>12:25 – 13:25 散步登 <a href="https://maps.google.com/?q=Marugame+Castle" target="_blank" class="map-link">丸龜城</a>：</strong>從車站步行約 10–12 分鐘抵達，上山時請走寬闊柏油鋪面的<strong>「見返り坂（大坂）」主坡道</strong>（避開側面小石階捷徑），毛毛雨天也能穩穩登頂看「扇形斜坡」高石垣與瀨戶內海！</li>
+                    </ul>
+                    <div class="stamp-box">
+                        🏯 <strong>百名城章提示（丸龜城）：</strong>印章位於上山途中的<strong>「丸龜城內觀光案內所（大手二之門旁）」</strong>，建議先在有屋簷的案內所擦乾雙手蓋章並收進防水袋，再輕裝登頂天守閣。
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-badge">13:54 左右起</div>
+                <div class="timeline-content">
+                    <strong>特急南風號</strong>：丸龜 ➔ <a href="https://maps.google.com/?q=Kochi+Station" target="_blank" class="map-link">高知站</a> <span class="ticket-tag tag-pass">電子票掃碼進出</span>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;">自由席提早排隊選<strong>右側（A 席）</strong>觀賞大步危與吉野川峽谷風光。</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-badge">18:00 – 21:00</div>
+                <div class="timeline-content">
+                    入住 <a href="https://maps.google.com/?q=Dormy+Inn+Kochi" target="_blank" class="map-link">多美迎高知飯店</a>，逛 <a href="https://maps.google.com/?q=Hirome+Market" target="_blank" class="map-link">弘人市場</a> 晚餐。
+                    
+                    <div class="food-box">
+                        <h4>🥟 弘人市場內必吃雙推（不用在攤位前罰站等！）：</h4>
+                        <ul>
+                            <li><strong><a href="https://maps.google.com/?q=安兵衛+ひろめ市場店+高知" target="_blank" class="map-link">安兵衛餃子 弘人市場店（市場內 44 號攤位）</a></strong>：與二十代町屋台本店同家名店。外皮極薄、半煎炸至全熟酥脆，咬下有肉汁卻不油膩（1 份 7 顆 ¥530–700）。中午 11:00 即營業，<strong>點餐結帳後告知店員座位區，煎好會直接送到桌邊</strong>（⚠️ <strong>只收現金</strong>）。</li>
+                            <li><strong><a href="https://maps.google.com/?q=イールファーム+ひろめ市場+高知" target="_blank" class="map-link">Eel Farm（イールファーム）弘人市場店</a></strong>：店名雖為 Eel Farm，但主打高知在地肉品炭火燒烤，必點<strong>四萬十雞炭火串燒</strong>（1 串 ¥200 起）、<strong>四萬十雞手羽先</strong>（雞翅 ¥150）與<strong>四萬十豬肉炭火串燒</strong>。</li>
+                        </ul>
+                    </div>
+
+                    <div class="highlight-important">
+                        🍓 <strong>高知買草莓＆水果超順路推薦：</strong><br>
+• <strong><a href="https://maps.google.com/?q=毎日屋+大橋通り店+高知" target="_blank" class="map-link">毎日屋 大橋通り店（09:30–21:00）</a></strong>：就在<strong>弘人市場正對面</strong>，也是回多美迎飯店的必經之路！12 月中旬當季高知草莓與土佐文旦剛上市，價格比百貨實惠，晚上買一盒冰飯店冰箱隔天吃最脆甜。<br>
+• <strong><a href="https://maps.google.com/?q=イオンモール高知" target="_blank" class="map-link">永旺夢樂城高知 (AEON Mall Kochi)</a></strong>：若想逛大型量販超市，晚間也常有切片水果折價。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 頁籤內容：Day 1 備案 -->
+    <div id="day1-backup" class="tab-content">
+        <div class="day-header" style="background: linear-gradient(135deg, #c0392b, #78281f);">
+            <span>DAY 1 備案（10:00 抵達）：直達高知</span>
+            <span>備用方案</span>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="time-badge">10:00 – 13:35</div>
+                <div class="timeline-content">關西機場通關 ➔ 搭 Haruka 至新大阪 ➔ 轉新幹線至岡山站 <span class="ticket-tag tag-buy">另購車票</span>。</div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-badge">13:35 – 13:50</div>
+                <div class="timeline-content">
+                    岡山站 2F 綠色售票機切換繁體中文 ➔ 「從路線／轉乘查詢購買」➔ 選<strong>「児島（兒島）」</strong>自由席 ➔ 點選<strong>「購買乘車券＋特急券（¥1,270）」</strong>進站，並於兒島站前啟用 JR 四國電子票。
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-badge">14:00 後</div>
+                <div class="timeline-content">
+                    搭特急南風號直奔高知站 <span class="ticket-tag tag-pass">兒島以南用電子票</span>，約 17:00 抵達 Check-in 後逛弘人市場（吃 <a href="https://maps.google.com/?q=安兵衛+ひろめ市場店+高知" target="_blank" class="map-link">安兵衛餃子 44 號攤</a>、只收現金，與 <a href="https://maps.google.com/?q=イールファーム+ひろめ市場+高知" target="_blank" class="map-link">Eel Farm 炭火串燒</a>），再去對面的 <a href="https://maps.google.com/?q=毎日屋+大橋通り店+高知" target="_blank" class="map-link">毎日屋 大橋通り店</a> 買新鮮草莓與水果。
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 頁籤內容：Day 2 -->
+    <div id="day2" class="tab-content">
+        <div class="day-header">
+            <span>DAY 2（12/11 週五）：高知城 ➔ 10:25 巴士 ➔ 松山城・湯築城・道後・大街道燈飾</span>
+            <span>宿：東橫INN 松山一番町</span>
+        </div>
+
+        <div class="weather-banner" id="d2-weather-banner">
+            <strong>⛅ 今日天氣預測（12/11）：</strong><br>
+            <span id="d2-weather-text">• <strong>上午高知（逛高知城・搭巴士）：</strong><strong>晴朗舒適（氣溫 12°C – 17°C）</strong>，上午幾乎無風、晨光斜照追手門與石垣非常漂亮。<br>• <strong>下午～晚間松山（松山城・湯築城・道後溫泉）：</strong>下午<strong>多雲時晴（降雨 24%，最高 15°C）</strong>，正好趕上松山平地晚秋紅葉尾聲；<strong>入夜後轉雨（降雨 60%，降至 8°C–9°C）</strong>，回有遮雨拱廊的大街道看聖誕樹最剛好，記得隨身帶傘與圍巾。</span>
+            <div class="weather-btn-group">
+                <a href="https://tenki.jp/forecast/8/42/7410/39201/1hour.html" target="_blank" class="weather-btn">⛅ 查看高知市每小時預報</a>
+                <a href="https://tenki.jp/forecast/8/41/7310/38201/1hour.html" target="_blank" class="weather-btn">🍁 查看松山市每小時預報</a>
+            </div>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="time-badge">07:30 – 08:30</div>
+                <div class="timeline-content">
+                    <strong>朝食 ➔ 08:30 多美迎高知飯店退房＋櫃檯寄放行李</strong>
+                    <p>可先享用飯店早餐或步行至 <a href="https://maps.google.com/?q=Lamp+Kochi" target="_blank" class="map-link">咖啡屋らんぷ</a> 朝食，<strong>08:30</strong> 前於多美迎高知飯店辦理退房並將大行李寄放櫃檯，輕裝步行出發。</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="time-badge">08:30 – 09:35</div>
+                <div class="timeline-content">
+                    <strong>提早散步進 <a href="https://maps.google.com/?q=Kochi+Castle" target="_blank" class="map-link">高知城 🏯</a>（沿路美景＋09:00 第一批進天守閣）</strong>
+                    <ul class="item-details">
+                        <li><strong>08:30 – 08:55 沿路風景散步（高知城公園 24 小時開放）：</strong>從多美迎步行約 8–10 分鐘抵達<strong>追手門</strong>，清晨順光拍日本唯一<strong>「追手門＋天守閣同框」</strong>經典角度與板垣退助銅像；接著沿杉之段、高聳石垣與古老巨木步道上山，遊客極少、可俯瞰高知市區與群山。</li>
+                        <li><strong>08:55 卡位 ➔ 09:00 第一批進場（約 35 分鐘）：</strong>09:00 準時買票進懷德館與天守閣頂樓眺望，並在<strong>天守閣入口處（售票剪票口旁）</strong>蓋好日本百名城章，<strong>09:35</strong> 準時往山下走！</li>
+                    </ul>
+                    <div class="highlight-important">
+                        🍓 <strong>09:35 下山順路買草莓 ➔ 09:55 回飯店取行李：</strong><br>
+• 下山走帶屋町商店街返回飯店途中，剛好經過 <strong><a href="https://maps.google.com/?q=毎日屋+大橋通り店+高知" target="_blank" class="map-link">毎日屋 大橋通り店（09:30 開門）</a></strong>（弘人市場正對面），順手買一盒高知新鮮草莓帶上車，<strong>09:55</strong> 回到多美迎櫃檯領取行李剛剛好！
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="time-badge">10:05 – 12:57<br>（10:25 發車）</div>
+                <div class="timeline-content">
+                    <strong>高速巴士（南國快車號）</strong>：<a href="https://maps.google.com/?q=はりまや橋+高速バスのりば+高知" target="_blank" class="map-link">播磨屋橋高速巴士站牌</a> ➔ <a href="https://maps.google.com/?q=Okaido+Matsuyama" target="_blank" class="map-link">松山・大街道</a> <span class="ticket-tag tag-pass">已確認 10:25 車票</span>
+                    <ul class="item-details">
+                        <li><strong>10:05 出發步行 5–7 分鐘（約 450 公尺）➔ 10:15 前抵達站牌：</strong>從多美迎飯店沿大馬路往東步行至播磨屋橋十字路口。</li>
+                        <li><strong>📍 播磨屋橋高速巴士站牌具體位置與辨認方式：</strong>位於<strong>播磨屋橋十字路口東南側・北向車道（往高知站方向一側，鄰近高知大丸百貨斜對面、播磨屋橋觀光巴士總站周邊人行道）</strong>，<strong>不是</strong>高知站巴士總站！因播磨屋橋路口四個角落站牌很多，請務必提早 10 分鐘抵達核對站牌頂部<strong>「高速バス 松山行き（なんごくエクスプレス）」</strong>字樣再排隊。</li>
+                        <li><strong>運行時刻：</strong>10:20 高知站發 ➔ <strong>10:25 播磨屋橋發</strong> ➔ <strong>12:57 抵達松山「大街道」</strong>。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="time-badge">12:57 – 13:55</div>
+                <div class="timeline-content">
+                    <strong>12:57 抵大街道 ➔ 13:00 先至 <a href="https://maps.google.com/?q=Toyoko+Inn+Matsuyama+Ichibancho" target="_blank" class="map-link">東橫INN 松山一番町</a> 免費寄放行李 ➔ 午餐</strong>
+                    <ul class="item-details">
+                        <li><strong>12:57 – 13:08 先寄行李（完全不用等 15:00 入住）：</strong>大街道下車後步行 3 分鐘至東橫INN 櫃檯出示訂房資料免費寄放行李（<em>チェックイン前ですが、荷物を預かっていただけますか？</em>），領取行李牌後兩手空空出發！</li>
+                    </ul>
+                    
+                    <div class="food-box">
+                        <h4>🍜 13:10 兩手空空午餐與現炸魚餅動線：</h4>
+                        <ul>
+                            <li><strong>13:10 首選衝這間 — <a href="https://maps.google.com/?q=鍋焼うどん+アサヒ+松山" target="_blank" class="map-link">鍋燒烏龍麵 アサヒ (Asahi)</a></strong>：12:57 抵大街道放下行李後 13:10 就能直接報到，趁還沒賣完前吃到昭和老字號鍋燒烏龍麵（⚠️ <strong>只收現金</strong>；若當日已售完則改吃附近的 <strong><a href="https://maps.google.com/?q=結庵+松山+大街道" target="_blank" class="map-link">結庵（ゆいあん）</a></strong>）。</li>
+                            <li><strong>13:45 散步點心 — <a href="https://maps.google.com/?q=東雲かまぼこ+松山城ロープウェイ街" target="_blank" class="map-link">東雲かまぼこ（松山城纜車街）</a></strong>：吃飽後往松山城纜車站方向散步，順路買現炸熱騰騰的愛媛名物<strong>じゃこ天（炸魚餅）</strong>！</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="time-badge">14:00 – 15:35</div>
+                <div class="timeline-content">
+                    <strong>從容搭纜車參觀 <a href="https://maps.google.com/?q=Matsuyama+Castle" target="_blank" class="map-link">松山城 🏯</a>（賞晚秋紅葉＋百名城章）</strong>
+                    <ul class="item-details">
+                        <li>14:00 搭松山城纜車上山（單趟約 3–6 分鐘，每 10 分鐘一班），步行至本丸廣場進天守閣參觀、眺望松山市區與瀨戶內海（12 月上旬正值松山平地紅葉尾聲，天守周邊與山腰步道仍可欣賞紅黃交錯的晚秋葉色）。</li>
+                        <li>約 <strong>15:25 – 15:35</strong> 搭纜車下山，轉路面電車前往道後溫泉。</li>
+                    </ul>
+                    <div class="stamp-box">
+                        🏯 <strong>百名城章提示（松山城）：</strong>請於天守閣入口管理處或本丸售票處附近蓋章。
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="time-badge">15:50 – 17:20</div>
+                <div class="timeline-content">
+                    <strong>搭路面電車前往道後溫泉 <span class="ticket-tag tag-ic">刷 ICOCA</span> ➔ 16:00 <a href="https://maps.google.com/?q=湯築城資料館+道後公園" target="_blank" class="map-link">道後公園（湯築城跡）🏯</a> 蓋百名城章＋護城河紅葉</strong>
+                    <ul class="item-details">
+                        <li><strong>15:50 – 16:25 先衝湯築城資料館蓋章＋賞紅葉（⚠️ 17:00 閉館）：</strong>從路面電車「道後溫泉」站步行約 5–7 分鐘即達免費入園的<strong>道後公園（湯築城跡）</strong>，沿護城河畔欣賞晚秋紅葉倒影，並進<strong>湯築城資料館（09:00–17:00，週二休館）</strong>蓋下<strong>日本100名城 No.80 湯築城</strong>印章！</li>
+                    </ul>
+                    <div class="stamp-box">
+                        🏯 <strong>百名城章提示（湯築城 No.80）：</strong>印章位於道後公園內<strong>「湯築城資料館」</strong>（免費入館，<strong>17:00 準時閉館</strong>），一抵達道後先過去蓋章最安心。
+                    </div>
+                    <div class="sunset-box">
+                        🌅 <strong>16:25 蓋完章後・看天色彈性決定是否上 <a href="https://maps.google.com/?q=Isaniwa+Shrine" target="_blank" class="map-link">伊佐爾波神社（伊波爾神社）</a>：</strong><br>
+                        • <strong>當日日落（日の入り）時刻：</strong><strong>17:00</strong>。<br>
+                        • <strong>現場看雲層決定動線：</strong>16:25 從道後公園出來時抬頭看<strong>西方天際線</strong>——若雲層有破口或透出晚霞，可順道爬上 135 階石階賞夕陽與朱紅社殿；若雲層厚重或轉陰雨，則<strong>免爬階梯吹冷風</strong>，直接走進有遮雨棚的道後商店街喝熱蜜柑汁！
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="time-badge">17:20 – 21:00</div>
+                <div class="timeline-content">
+                    漫步 <a href="https://maps.google.com/?q=Dogo+Haikara+Dori+Shopping+Arcade" target="_blank" class="map-link">道後商店街（ハイカラ通り）</a>（少爺機關鐘整點報時）、道後溫泉本館與飛鳥乃湯泉泡湯晚餐 ➔ 搭電車回大街道站賞燈飾、取行李入住。
+                    
+                    <div class="food-box">
+                        <h4>🍢 12/11（五）道後溫泉傍晚錯峰用餐動線：</h4>
+                        <ul>
+                            <li><strong>17:30–18:30 先用餐避人潮 — <a href="https://maps.google.com/?q=名代つるちゃん+道後店" target="_blank" class="map-link">名代 つるちゃん（道後店）</a></strong>：道後溫泉傍晚泡湯人潮較多，建議 17:30–18:30 先進店吃熱呼呼的<strong>味噌關東煮</strong>（此時關東煮種類最齊全）與宇和島鯛魚飯，吃飽出來散步看整點少爺機關鐘或再去泡湯最愜意！</li>
+                        </ul>
+                    </div>
+
+                    <div class="xmas-box">
+                        <h4>🎄 晚間順遊聖誕燈飾打卡（有遮雨拱廊・就在回飯店路上！）：</h4>
+                        <p>從道後溫泉搭路面電車回到「大街道」站下車後（就在<strong>東橫INN 松山一番町</strong>旁），走進有屋頂遮雨的<strong><a href="https://maps.google.com/?q=大街道商店街+松山" target="_blank" class="map-link">大街道商店街</a></strong>拱廊（點燈至<strong>隔日 01:00</strong>，就算入夜飄雨也不怕淋濕）：仰頭有雪花與彩色光球燈飾，商店街內還立有一座<strong>紫粉色巨大聖誕樹</strong>，樹腳下擺著愛媛吉祥物<strong>「蜜柑犬（みきゃん）」與「ダークみきゃん」</strong>的聖誕造型，拍照打卡後再步行 3 分鐘回飯店領行李辦理入住！</p>
+                    </div>
+
+                    <div class="highlight-important">
+                        🍊🍓 <strong>12/11 道後溫泉＆松山晚間必吃必買（草莓・蜜柑・名產）：</strong><br>
+• <strong>道後商店街現場必吃：</strong><br>
+  1. <strong><a href="https://maps.google.com/?q=10+FACTORY+道後店" target="_blank" class="map-link">10 FACTORY 道後店</a></strong>：可點「三種愛媛蜜柑汁試飲組（みかんジュース飲み比べ）」比較不同品種甜度，還有濃郁蜜柑義式冰淇淋。<br>
+  2. <strong>蛇口蜜柑汁（愛媛の食卓1970 等店）</strong>：轉開水龍頭流出冰涼愛媛蜜柑汁，道後必體驗！<br>
+  3. <strong>道後布丁（道後ぷりん）＆ 一六本舖「炸一六毛巾捲天婦羅」</strong>：柑橘起司布丁與外酥內軟的柚子豆沙卷。<br>
+• <strong>買新鮮草莓＆愛媛蜜柑（帶回飯店享用）：</strong><br>
+  1. <strong>道後商店街在地蔬果小店／土產店</strong>：晚上散步時可順手買袋裝愛媛蜜柑（一袋約 ¥300–¥500）。<br>
+  2. <strong><a href="https://maps.google.com/?q=Matsuyama+Mitsukoshi" target="_blank" class="map-link">松山三越百貨 B1 超市</a></strong>（搭電車回大街道站旁即達，營業至 19:00 左右）：12 月限定夢幻<strong>「紅瑪丹娜（紅まどんな）」</strong>（果凍口感、無籽爆甜）、溫州蜜柑與愛媛／高知產大顆草莓最齊全！<br>
+  3. <strong><a href="https://maps.google.com/?q=Fuji+Grand+Matsuyama" target="_blank" class="map-link">Fuji Grand 松山店 (フジグラン松山)</a></strong>：若過了百貨打烊時間，大型超市品項多、價格更平價。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 頁籤內容：Day 3（07:20 しおかぜ 8 號 ➔ 10:00 抵岡山 ➔ 逛岡山城 ➔ 岡山機場） -->
+    <div id="day3" class="tab-content">
+        <div class="day-header">
+            <span>DAY 3（12/12 週六）：07:20 しおかぜ 8 號 ➔ 10:00 岡山 ➔ 岡山城 ➔ 機場 ✈️</span>
+            <span>多睡 20 分鐘・岡山晴時多雲 10%</span>
+        </div>
+
+        <div class="weather-banner" id="d3-weather-banner">
+            <strong>🌤️ 今日天氣與列車運行評估（12/12）：</strong><br>
+            <span id="d3-weather-text">• <strong>清晨松山（07:20 しおかぜ 8 號）：</strong>凌晨雨勢停歇轉為<strong>晴時多雲（6°C – 13°C，降雨 0%–10%）</strong>，多睡 20 分鐘出發更從容，坐左側 D/E 席靠窗可順賞瀨戶內海晨光朝霞！<br>• <strong>白天岡山・兒島（10:00 抵達）：</strong><strong>晴時多雲（降雨僅 10%，氣溫 6°C – 15°C）</strong>，陽光露臉超適合 10:15–11:50 逛「烏城」岡山城天守閣＋蓋第 5 枚百名城章！早晨空氣清冷（約 6°C–10°C），請務必穿暖並戴圍巾。</span>
+            <div class="weather-btn-group">
+                <a href="https://tenki.jp/forecast/8/41/7310/38201/1hour.html" target="_blank" class="weather-btn">⛅ 松山市每小時預報</a>
+                <a href="https://tenki.jp/forecast/7/36/6610/33100/1hour.html" target="_blank" class="weather-btn">🌤️ 岡山市每小時預報</a>
+                <a href="https://www.jr-shikoku.co.jp/info/" target="_blank" class="train-btn">🚄 JR 四國運行情報</a>
+                <a href="https://trafficinfo.westjr.co.jp/chugoku.html" target="_blank" class="train-btn jr-west">🚄 JR 西日本運行情報</a>
+            </div>
+        </div>
+
+        <div id="d3WindAlert" class="wind-alert-dynamic" style="margin-top: 12px;"></div>
+
+        <div class="contingency-box">
+            <h4>🌪️ 冬季極端強風停駛或改搭 08:10 班次之應變提醒：</h4>
+            <ul>
+                <li><strong>強風備案（若瀨戶大橋線停開）：</strong>若 12/12 早晨「JR 四國運行情報」顯示<strong>宇多津～兒島間因強風停駛</strong>，請改搭高速巴士 <strong>「マドンナエクスプレス（Madonna Express）」</strong>（大街道或 JR 松山站前上車）直達<strong>岡山站西口</strong>，再轉乘機場巴士前往岡山機場趕 15:25 航班。</li>
+                <li><strong>若想睡更晚改搭 08:10（しおかぜ 10 號，10:58 抵岡山）：</strong>因 10:58 抵達後距 11:50 離園底線僅剩不到 1 小時，<strong>改搭 08:10 時請放棄岡山城</strong>，改在岡山站內<strong>さんすて岡山</strong>與地下連通 <strong>AEON Mall 岡山</strong>吃午餐、買伴手禮與草莓，12:55 至西口搭機場巴士。</li>
+            </ul>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="time-badge">06:30 – 06:50</div>
+                <div class="timeline-content">
+                    <strong>東橫INN 松山一番町 06:30 退房出發 ➔ 前往 JR 松山站</strong>
+                    <ul class="item-details">
+                        <li>比原本多睡 20 分鐘！<strong>06:30</strong> 將房卡投入退房箱直接出發，步行 2 分鐘至「大街道」站搭 <strong>5 號線路面電車</strong>（約 06:34 發車，車程 12 分鐘，<strong>06:46</strong> 抵 <a href="https://maps.google.com/?q=Matsuyama+Station" target="_blank" class="map-link">JR 松山站</a>）<span class="ticket-tag tag-ic">刷 ICOCA</span>。</li>
+                        <li><strong>備案提醒：</strong>若錯過電車，改叫計程車（車程約 6 分鐘、約 ¥1,000）或步行約 20 分鐘皆可於 06:50 前抵達。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="time-badge">06:50 – 06:56</div>
+                <div class="timeline-content">
+                    <strong>JR 松山站預買「兒島 ➔ 岡山（他站出發）」補票券（6 分鐘）</strong>
+                    <ul class="item-details">
+                        <li><strong>綠色售票機操作步驟：</strong>切換繁體中文 ➔ 主畫面點選<strong>「變更／他站出發車票」</strong>（日文：変更・他駅発のきっぷ）➔ 出發站改選<strong>「児島（兒島）」</strong>、到達站選<strong>「岡山」</strong>（選 12/12 09:30 左右「しおかぜ 8 號」自由席）➔ 點選<strong>「購買乘車券＋特急券（¥1,270）」</strong>付款取票，先把車票任務搞定最安心！</li>
+                        <li><em>（※ 若 06:50 售票機排隊人多，也可直接掃手機 QR Code 進松山站搭車，抵達岡山站後再走人工通道現金補票 ¥1,270。）</em></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="time-badge">06:56 – 07:04</div>
+                <div class="timeline-content">
+                    <strong>購買熱早餐＆熱咖啡帶上車（8 分鐘）</strong>
+                    <div class="food-box" style="margin-top: 4px;">
+                        <h4>🍔 06:56 JR 松山站前熱食首選（皆 06:00 營業）：</h4>
+                        <ul>
+                            <li><strong>首選：<a href="https://maps.google.com/?q=マクドナルド+JR松山駅前店" target="_blank" class="map-link">麥當勞 JR松山站前店（06:00 營業）</a></strong>：就在車站正對面過馬路即達（步行 1–2 分鐘），外帶（お持ち帰り）滿福堡／鬆餅堡與熱美式／熱拿鐵上車吃最方便。</li>
+                            <li><strong>備選（免過馬路）：<a href="https://maps.google.com/?q=セブン-イレブン+キヨスクJR松山駅店" target="_blank" class="map-link">7-Eleven Kiosk JR松山站店（06:00 營業）</a></strong>（站內檢票口旁買熱關東煮、中華肉包與現煮熱咖啡）或站前 <strong><a href="https://maps.google.com/?q=吉野家+JR松山駅前店" target="_blank" class="map-link">吉野家（24H）</a></strong>。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="time-badge">07:05 – 07:20</div>
+                <div class="timeline-content">
+                    <strong>刷手機電子票進站・月台排隊卡位（15 分鐘）</strong>
+                    <p>開啟 JR 四國電子票動態 QR Code 進站，提早 15 分鐘至自由席車廂門口排隊，鎖定<strong>左側（D/E 席）</strong>靠窗座位。</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="time-badge">07:20 – 10:00</div>
+                <div class="timeline-content">
+                    <strong>特急しおかぜ 8 號（潮風號）</strong>：JR 松山站 ➔ <a href="https://maps.google.com/?q=Okayama+Station" target="_blank" class="map-link">岡山站</a> <span class="ticket-tag tag-pass">松山➔兒島用電子票</span> <span class="ticket-tag tag-buy">兒島➔岡山補票</span>
+                    <div class="sunset-box">
+                        🌅 <strong>海岸晨光亮點：</strong>發車時剛過松山日出（<strong>07:03</strong>），且 12/12 清晨雨停雲散，坐<strong>左側（D/E 席）靠窗位</strong>邊吃熱呼呼的麥當勞早餐，可順賞<strong>瀨戶內海晨光朝霞與雲彩</strong>，10:00 準時抵達岡山站，保留充足時間逛岡山城！
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="time-badge">10:00 – 10:15</div>
+                <div class="timeline-content">
+                    <strong>抵達岡山站・人工通道出站＆寄放行李</strong>
+                    <p>出站時走<strong>人工通道</strong>同時出示「手機電子票」與「兒島➔岡山紙本補票券」，隨即將行李寄放於岡山站置物櫃。</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="time-badge">10:15 – 11:50</div>
+                <div class="timeline-content">
+                    <strong>岡山城從容參觀＋蓋百名城章（約 1 小時 35 分）</strong>
+                    <ul class="item-details">
+                        <li>搭岡山路面電車（東山線至「城下」站，刷 ICOCA）或沿桃太郎大通散步前往 <a href="https://maps.google.com/?q=Okayama+Castle" target="_blank" class="map-link">岡山城 🏯</a>。</li>
+                        <li><strong>晴天逛法：</strong>12/12 岡山晴時多雲（降雨僅 10%），陽光灑在漆黑的「烏城」天守閣上非常亮眼，可從容參觀展覽、眺望旭川與後樂園景色。</li>
+                    </ul>
+                    <div class="stamp-box">
+                        🏯 <strong>百名城章提示（岡山城）：</strong>請於天守閣入口售票／接待櫃檯處蓋章（集齊第 5 枚百名城章！）。
+                    </div>
+                    <div class="highlight-important">
+                        <strong>⚠️ 嚴格時間底線：</strong>最晚 <strong>11:50</strong> 必須離開景區搭車返回岡山站，預留充足午餐與採買時間！
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="time-badge">12:00 – 12:45</div>
+                <div class="timeline-content">
+                    <strong>返回岡山站・採買便當、伴手禮並領取行李</strong>
+                    <div class="highlight-important">
+                        🛒 <strong>岡山買水果／伴手禮最後補貨：</strong><br>
+- <strong><a href="https://maps.google.com/?q=岡山駅一番街+サンステーションテラス岡山" target="_blank" class="map-link">岡山站 Sun Station Terrace (さんすて岡山) 內超市 / 土產街</a></strong>：岡山是水果王國，站內商場有新鮮當季草莓、白桃甜點禮盒與各式鐵路便當，領行李前一次買齊最方便！（※ 新鮮水果不可帶回台灣，請在進岡山機場海關前吃完）
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="time-badge">12:55 – 13:25</div>
+                <div class="timeline-content">
+                    於 <a href="https://maps.google.com/?q=Okayama+Station+West+Exit+Bus+Stop" target="_blank" class="map-link">岡山站西口</a> 搭乘機場利木津巴士前往 <a href="https://maps.google.com/?q=Okayama+Airport" target="_blank" class="map-link">岡山機場</a> <span class="ticket-tag tag-buy">另購巴士票 / IC卡</span>。
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;"><strong>搭車位置提醒：</strong>務必至岡山站<strong>「西口」</strong>巴士乘車處搭乘（<strong>非東口</strong>的桃太郎雕像與路面電車側）。</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="time-badge">13:30 – 15:25</div>
+                <div class="timeline-content">抵達岡山機場，辦理台灣虎航報到、逛免稅店，搭乘 <strong>15:25</strong> 航班快樂返台 ✈️。</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 頁籤內容：Day 3 備案 (丸龜城快閃) -->
+    <div id="day3-backup" class="tab-content">
+        <div class="day-header" style="background: linear-gradient(135deg, #d35400, #b9770e);">
+            <span>DAY 3 備案：松山 07:20 ➔ 丸龜城快閃 ➔ 岡山 ➔ 機場</span>
+            <span>備用方案</span>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="time-badge">06:30 – 07:20</div>
+                <div class="timeline-content">06:30 東橫INN 退房出發 ➔ 06:50 抵 JR 松山站預買兒島➔岡山補票券 ➔ 06:56 站前 <a href="https://maps.google.com/?q=マクドナルド+JR松山駅前店" target="_blank" class="map-link">麥當勞 JR松山站前店</a> 買早餐 ➔ 07:05 上月台排隊。</div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-badge">07:20 – 09:19 左右</div>
+                <div class="timeline-content">特急しおかぜ 8 號：松山 ➔ 丸龜站 <span class="ticket-tag tag-pass">電子票</span>，快閃丸龜城（若 Day 1 未去到丸龜可改今天補去）。</div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-badge">10:39 左右</div>
+                <div class="timeline-content">搭特急南風號前往岡山站（約 11:20 抵達），在岡山站內超市快速買水果與午餐後，至<strong>岡山站西口（非東口）</strong>搭 12:55 機場巴士前往岡山機場。</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 頁籤內容：三日美食速查表・12月冬季水果與道後・四國・岡山必買清單 -->
+    <div id="souvenirs" class="tab-content">
+        <div class="card">
+            <h2 class="card-title">🍽️ D1 – D3 三日正餐與小吃動線速查表</h2>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px;">※ 已依每日行程時段排序，點選店名即可直接開啟 Google 地圖導航：</p>
+            
+            <div class="table-scroll">
+                <table class="jp-table">
+                    <thead>
+                        <tr>
+                            <th style="min-width: 95px;">日期／時段</th>
+                            <th style="min-width: 175px;">店家名稱（Google 地圖）</th>
+                            <th style="min-width: 130px;">地區／位置</th>
+                            <th style="min-width: 240px;">必點招牌與付款／排隊重點</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>D1 12/10</strong><br>午餐 11:55</td>
+                            <td><a href="https://maps.google.com/?q=マタタビ饂飩店+丸亀" target="_blank" class="map-link">マタタビ饂飩店</a></td>
+                            <td>丸龜・JR 丸龜站大樓 1F</td>
+                            <td>就在車站大樓 1 樓，下車不用淋雨吹風即可快速吃完讚岐烏龍麵再去登城。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>D1 12/10</strong><br>午餐備選 12:00</td>
+                            <td><a href="https://maps.google.com/?q=とりあたま+街なかうどん+丸亀" target="_blank" class="map-link">とりあたま 街なかうどん</a></td>
+                            <td>丸龜・通町商店街內</td>
+                            <td>往丸龜城順路、有遮雨棚的商店街內（10:00–16:00），同時吃得到讚岐烏龍麵與丸龜骨付鳥。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>D1 12/10</strong><br>晚餐 18:30</td>
+                            <td><a href="https://maps.google.com/?q=安兵衛+ひろめ市場店+高知" target="_blank" class="map-link">安兵衛餃子 弘人市場店</a></td>
+                            <td>高知・弘人市場內 <strong>44 號攤位</strong></td>
+                            <td>皮極薄半煎炸酥脆餃子（7顆 ¥530–700）。11:00 起營業，結帳後<strong>告知座位區會直接送到桌邊</strong>，免站著等。<strong>⚠️ 只收現金</strong>。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>D1 12/10</strong><br>晚餐 18:30</td>
+                            <td><a href="https://maps.google.com/?q=イールファーム+ひろめ市場+高知" target="_blank" class="map-link">Eel Farm（イールファーム）</a></td>
+                            <td>高知・弘人市場內</td>
+                            <td>主打高知在地肉品炭火燒烤：<strong>四萬十雞炭火串燒</strong>（¥200起）、<strong>四萬十雞手羽先</strong>（雞翅 ¥150）、四萬十豬肉串燒。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>D2 12/11</strong><br>早餐 07:45</td>
+                            <td><a href="https://maps.google.com/?q=Lamp+Kochi" target="_blank" class="map-link">咖啡屋らんぷ 高知店</a></td>
+                            <td>高知・高知城附近</td>
+                            <td>復古町家咖啡廳，早起吃厚片吐司＋手沖咖啡，08:30 準時進高知城散步。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>D2 12/11</strong><br>午餐 13:10<br><span style="font-size:0.8rem; color:#22543d;">(10:25巴士首選)</span></td>
+                            <td><a href="https://maps.google.com/?q=鍋焼うどん+アサヒ+松山" target="_blank" class="map-link">鍋燒烏龍麵 アサヒ (Asahi)</a></td>
+                            <td>松山・大街道周邊</td>
+                            <td>昭和感老字號鍋燒烏龍麵。12:57 抵大街道先至東橫INN 寄行李，13:10 兩手空空第一站衝這間；<strong>賣完會提早收攤，⚠️ 只收現金</strong>。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>D2 12/11</strong><br>午餐備選 13:20</td>
+                            <td><a href="https://maps.google.com/?q=結庵+松山+大街道" target="_blank" class="map-link">結庵（ゆいあん）</a></td>
+                            <td>松山・大街道周邊</td>
+                            <td>若「アサヒ」當日已售完，優先改吃這間最穩妥。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>D2 12/11</strong><br>午後點心 13:45</td>
+                            <td><a href="https://maps.google.com/?q=東雲かまぼこ+松山城ロープウェイ街" target="_blank" class="map-link">東雲かまぼこ</a></td>
+                            <td>松山・松山城纜車街</td>
+                            <td>吃完午餐往松山城纜車站散步途中，順路買現炸熱騰騰的愛媛名物<strong>じゃこ天（炸魚餅）</strong>。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>D2 12/11</strong><br>晚餐 17:30</td>
+                            <td><a href="https://maps.google.com/?q=名代つるちゃん+道後店" target="_blank" class="map-link">名代 つるちゃん 道後店</a></td>
+                            <td>松山・道後商店街內</td>
+                            <td>趁傍晚泡湯人潮多時，<strong>17:30–18:30 先進店吃味噌關東煮</strong>（此時種類最齊全）與宇和島鯛魚飯，吃飽再看少爺機關鐘或泡湯。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>D3 12/12</strong><br>早餐 06:56</td>
+                            <td><a href="https://maps.google.com/?q=マクドナルド+JR松山駅前店" target="_blank" class="map-link">麥當勞 JR松山站前店</a></td>
+                            <td>松山・JR 松山站正對面</td>
+                            <td><strong>06:00 營業</strong>，06:50 買好補票券後過馬路外帶（お持ち帰り）熱滿福堡與熱咖啡上 07:20 しおかぜ 8 號享用。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>D3 12/12</strong><br>午餐 12:15</td>
+                            <td><a href="https://maps.google.com/?q=岡山駅一番街+サンステーションテラス岡山" target="_blank" class="map-link">さんすて岡山 便當／熟食街</a></td>
+                            <td>岡山・JR 岡山站內商場</td>
+                            <td>11:50 離開岡山城後，於站內買特色鐵路便當與當季草莓，12:55 至西口搭機場巴士。</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 class="card-title">🍓 12 月冬季必吃水果（重點：草莓・愛媛蜜柑）與道後溫泉名產指南</h2>
+            <p style="margin-bottom: 12px; color: var(--alert-text); font-weight: bold;">⚠️ 檢疫提醒：日本新鮮草莓、蜜柑等生鮮水果「嚴禁帶回台灣」，請務必在抵達岡山機場海關前全部享用完畢！</p>
+            
+            <div class="souvenir-grid">
+                <div class="souvenir-card">
+                    <h4>🍊 12/11 道後溫泉＆愛媛必吃必買「蜜柑」</h4>
+                    <ul>
+                        <li><strong>紅瑪丹娜（紅まどんな）</strong>：<strong>12 月限定夢幻品種！</strong>果皮極薄、果肉像果凍般滑嫩多汁、完全無籽，在愛媛當地買比台灣便宜超多（松山三越 B1 或產地直售店必找）。</li>
+                        <li><strong>溫州蜜柑（早生・中生）</strong>：12 月盛產大出，超市或道後商店街在地蔬果行一大袋約 ¥300–¥500，挑<strong>果蒂泛黃、拿起來沉甸甸</strong>的最甜。</li>
+                        <li><strong>道後現場必體驗</strong>：<strong><a href="https://maps.google.com/?q=10+FACTORY+道後店" target="_blank" class="map-link">10 FACTORY 道後店</a></strong>（3 種蜜柑汁試飲比拚、蜜柑義式冰淇淋）、<strong>水龍頭蛇口蜜柑汁</strong>。</li>
+                    </ul>
+                </div>
+
+                <div class="souvenir-card">
+                    <h4>🍓 12/10–12/12 沿途必買「冬季首波草莓」</h4>
+                    <ul>
+                        <li><strong>高知買點（D1 晚 / D2 09:35 下高知城順路）</strong>：<strong><a href="https://maps.google.com/?q=毎日屋+大橋通り店+高知" target="_blank" class="map-link">毎日屋 大橋通り店</a></strong>（弘人市場正對面，09:30 開門）價格親民，09:35 下高知城回多美迎取行李時剛好順手買一盒帶上巴士！</li>
+                        <li><strong>松山／道後買點（D2 下午～晚）</strong>：<strong><a href="https://maps.google.com/?q=Matsuyama+Mitsukoshi" target="_blank" class="map-link">松山三越 B1 超市</a></strong>、<strong><a href="https://maps.google.com/?q=Fuji+Grand+Matsuyama" target="_blank" class="map-link">Fuji Grand 松山店</a></strong>（12 月愛媛與高知草莓剛上市，香氣濃、酸甜平衡），道後商店街也可順手買草莓大福。</li>
+                        <li><strong>岡山最後補貨（D3 中午）</strong>：<strong>岡山站 さんすて岡山內超市</strong> 買一盒在候機室或搭機場巴士前吃完。</li>
+                    </ul>
+                </div>
+
+                <div class="souvenir-card">
+                    <h4>♨️ 道後溫泉商店街必買名產</h4>
+                    <ul>
+                        <li><strong>一六本舖「一六毛巾捲蛋糕（一六タルト）」</strong>：愛媛代表銘菓，柚子香氣紅豆餡海綿捲；道後店還有現炸熱騰騰的「毛巾捲天婦羅」。</li>
+                        <li><strong>つぼや菓子舗「少爺糰子（坊っちゃん団子）」</strong>：抹茶、蛋黃、紅豆三色手工小糰子，配熱茶絕配。</li>
+                        <li><strong>母惠夢（ベビー母恵夢）</strong>：愛媛經典奶油和菓子，冬季常有柑橘或草莓限定口味。</li>
+                        <li><strong>道後布丁＆愛媛柑橘果凍</strong>：10 FACTORY 隨手吸蜜柑果凍飲，常溫好攜帶（果凍液體需放托運行李）。</li>
+                        <li><strong>今治毛巾（伊織 道後湯之町店）</strong>：吸水性與柔軟度日本第一的伴手禮。</li>
+                    </ul>
+                </div>
+
+                <div class="souvenir-card">
+                    <h4>🍊 高知＆岡山經典伴手禮</h4>
+                    <ul>
+                        <li><strong>高知「土佐文旦」＆「蜜富士蘋果」</strong>：12 月超市常見剝好盒裝的土佐文旦，以及脆甜多汁的サンふじ蘋果。</li>
+                        <li><strong>高知「野村米蕾餅乾」＆「水車亭鹽味地瓜條」</strong>：弘人市場與高知站土產店必掃零食。</li>
+                        <li><strong>岡山「山方永壽堂 吉備糰子」＆「白桃貓舌餅乾」</strong>：岡山站 さんすて岡山 一站買齊。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 頁籤內容：行前準備與百名城章檢查清單（localStorage 自動記憶） -->
+    <div id="checklist" class="tab-content">
+        <div class="card">
+            <h2 class="card-title">✅ 行前準備與百名城章檢查清單（自動記憶勾選）</h2>
+            <div class="checklist-toolbar">
+                <span id="checklistProgress" style="font-weight: bold; color: var(--primary-dark);">已完成：0 / 12 項</span>
+                <button type="button" class="reset-btn" onclick="resetChecklist()">🔄 重設所有勾選</button>
+            </div>
+
+            <div class="checklist-group">
+                <h4>🏯 百名城章、證件與票券</h4>
+                <label class="check-item" data-key="chk-passport">
+                    <input type="checkbox" onchange="toggleCheckItem(this)">
+                    <span>護照（效期充足）、Visit Japan Web 登錄、日圓現金（安兵衛餃子、アサヒ烏龍麵只收現金）與 ICOCA</span>
+                </label>
+                <label class="check-item" data-key="chk-stampbook">
+                    <input type="checkbox" onchange="toggleCheckItem(this)">
+                    <span>日本百名城集印本／印章簿與集章筆（共 5 座：丸龜城・高知城・松山城・湯築城・岡山城）</span>
+                </label>
+                <label class="check-item" data-key="chk-bus-ticket">
+                    <input type="checkbox" onchange="toggleCheckItem(this)">
+                    <span>高知 ➔ 松山高速巴士車票憑證（已確認 12/11 10:25 播磨屋橋發・南國快車號）</span>
+                </label>
+            </div>
+
+            <div class="checklist-group">
+                <h4>📱 電子票與行動電源</h4>
+                <label class="check-item" data-key="chk-epass">
+                    <input type="checkbox" onchange="toggleCheckItem(this)">
+                    <span>JR 四國 3 日電子票帳號與網路連線確認（12/10 進兒島以南再按啟用，勿截圖）</span>
+                </label>
+                <label class="check-item" data-key="chk-powerbank">
+                    <input type="checkbox" onchange="toggleCheckItem(this)">
+                    <span>大容量行動電源與充電線（全程需保持手機電量與動態 QR Code 顯示）</span>
+                </label>
+                <label class="check-item" data-key="chk-sim">
+                    <input type="checkbox" onchange="toggleCheckItem(this)">
+                    <span>日本上網 SIM 卡／eSIM 與漫遊設定完成</span>
+                </label>
+            </div>
+
+            <div class="checklist-group">
+                <h4>🧥 6°C – 17°C 晴雨穿搭與裝備</h4>
+                <label class="check-item" data-key="chk-layers">
+                    <input type="checkbox" onchange="toggleCheckItem(this)">
+                    <span>洋蔥式保暖衣物（發熱衣、針織衫／刷毛層、防風防潑水外套，應對岡山 6°C 與高知 17°C 溫差）</span>
+                </label>
+                <label class="check-item" data-key="chk-scarf">
+                    <input type="checkbox" onchange="toggleCheckItem(this)">
+                    <span>圍巾／毛帽與保暖手套（D2 傍晚松山入夜降溫與 D3 岡山早晨 6°C 保暖）</span>
+                </label>
+                <label class="check-item" data-key="chk-umbrella">
+                    <input type="checkbox" onchange="toggleCheckItem(this)">
+                    <span>輕量摺疊傘／防潑水外套（D1 丸龜微風毛毛雨與 D2 松山入夜轉雨 60% 必備）</span>
+                </label>
+                <label class="check-item" data-key="chk-shoes">
+                    <input type="checkbox" onchange="toggleCheckItem(this)">
+                    <span>好走防滑的健行／步行鞋（爬城垣石階與雨天坡道防滑必備）</span>
+                </label>
+                <label class="check-item" data-key="chk-fruitbag">
+                    <input type="checkbox" onchange="toggleCheckItem(this)">
+                    <span>可裝水果與伴手禮的折疊購物袋、濕紙巾與保鮮袋</span>
+                </label>
+                <label class="check-item" data-key="chk-meds">
+                    <input type="checkbox" onchange="toggleCheckItem(this)">
+                    <span>個人常備藥品與護唇膏／護手霜（冬季空氣較乾冷）</span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- 頁籤內容：實用日文與確認清單 -->
+    <div id="jp-tools" class="tab-content">
+        <div class="card">
+            <h2 class="card-title">🗣️ 旅途實用日文對話（含寄放行李・補票・在地美食・買水果・機場巴士）</h2>
+            
+            <table class="jp-table">
+                <thead>
+                    <tr>
+                        <th>情境與中文意思</th>
+                        <th>日語發音與對照</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>飯店提前寄放行李</strong>：我今天有預約住宿，還沒到入住時間，可以先寄放行李嗎？</td>
+                        <td>本日宿泊の予約をしていますが、チェックイン前でも荷物を預かっていただけますか？</td>
+                    </tr>
+                    <tr>
+                        <td><strong>晚間取回行李並入住</strong>：我要辦理入住，並領回早上寄放的行李（出示行李牌）。</td>
+                        <td>チェックインをお願いします。朝預けた荷物も受け取りたいです。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>四萬十雞炭火串燒</strong>：請給我四萬十雞炭火串燒與雞翅（手羽先）各兩串。</td>
+                        <td>四万十鶏の炭火焼き鳥と手羽先を2本ずつください。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>鍋燒烏龍麵</strong>：請問一碗鍋燒烏龍麵要多少錢？/ 湯頭請不要太鹹。</td>
+                        <td>鍋焼きうどんはいくらですか？ / 味は薄め（塩分控えめ）でお願いします。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>現炸じゃこ天</strong>：請給我一個現炸的じゃこ天（炸魚餅）。</td>
+                        <td>揚げたてのじゃこ天を1つください。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>味噌關東煮</strong>：我想點味噌關東煮（例如蘿蔔、雞蛋、牛筋）。</td>
+                        <td>味噌おでんをお願いします（大根、たまご、牛すじなど）。</td>
+                    </tr>
+                    <tr>
+                        <td>（安兵衛餃子）我坐在那邊的座位，煎好請幫我送過去。</td>
+                        <td>あちらの席に座っていますので、できたら運んでください。</td>
+                    </tr>
+                    <tr>
+                        <td>（麥當勞／早餐）我要外帶。/ 漢堡請不要加醬汁（清淡一點）。</td>
+                        <td>お持ち帰りでお願いします。 / ソース抜きでお願いします。</td>
+                    </tr>
+                    <tr>
+                        <td>請問有賣愛媛的「紅瑪丹娜」蜜柑嗎？</td>
+                        <td>愛媛の「紅まどんな」はありますか？</td>
+                    </tr>
+                    <tr>
+                        <td>請給我一盒草莓／蜜柑。</td>
+                        <td>いちご／みかんを一パック（ひとはこ）ください。</td>
+                    </tr>
+                    <tr>
+                        <td>我要買「岡山到兒島」的乘車券與自由席特急券</td>
+                        <td>岡山から児島までの乗車券と自由席特急券をください</td>
+                    </tr>
+                    <tr>
+                        <td>我要買「兒島到岡山」的乘車券與自由席特急券（或車上補票）</td>
+                        <td>児島から岡山までの乗車券と自由席特急券をください（乗り越し精算をお願いします）</td>
+                    </tr>
+                    <tr>
+                        <td>我使用 JR 四國電子周遊券（出示 QR Code 畫面）</td>
+                        <td>JR四国のデジタルパスを使っています</td>
+                    </tr>
+                    <tr>
+                        <td>請問百名城的印章放在哪裡？</td>
+                        <td>100名城のスタンプはどこにありますか？</td>
+                    </tr>
+                    <tr>
+                        <td>請問去岡山機場的巴士在「西口」的幾號站牌搭乘？</td>
+                        <td>岡山空港行きのバスは、西口の何番乗り場から出ますか？</td>
+                    </tr>
+                    <tr>
+                        <td>請幫我叫一輛計程車到 JR 松山站。</td>
+                        <td>JR松山駅までタクシーを1台呼んでください。</td>
                     </tr>
                 </tbody>
             </table>
@@ -1046,97 +1691,203 @@
 </div>
 
 <script>
-    function switchTab(btnEl, tabId) {
+    const CHECKLIST_STORAGE_KEY = 'shikoku_2026_checklist_v1';
+
+    function switchTab(btn, tabId) {
         const buttons = document.querySelectorAll('.tab-btn');
+        buttons.forEach(b => b.classList.remove('active'));
+
         const contents = document.querySelectorAll('.tab-content');
+        contents.forEach(c => c.classList.remove('active'));
 
-        buttons.forEach(btn => btn.classList.remove('active'));
-        contents.forEach(content => content.classList.remove('active'));
-
-        if (btnEl) {
-            btnEl.classList.add('active');
-            btnEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-        } else {
-            const targetBtn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
-            if (targetBtn) targetBtn.classList.add('active');
-        }
-
-        const targetContent = document.getElementById(tabId);
-        if (targetContent) {
-            targetContent.classList.add('active');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+        btn.classList.add('active');
+        document.getElementById(tabId).classList.add('active');
     }
 
-    function updateChecklist(checkbox) {
-        const label = checkbox.closest('.check-item');
-        if (label) {
-            label.classList.toggle('checked', checkbox.checked);
+    function loadChecklistState() {
+        let saved = {};
+        try {
+            saved = JSON.parse(localStorage.getItem(CHECKLIST_STORAGE_KEY) || '{}');
+        } catch (e) {
+            saved = {};
         }
-        const all = document.querySelectorAll('.checklist-group input[type="checkbox"]');
-        const checkedCount = document.querySelectorAll('.checklist-group input[type="checkbox"]:checked').length;
-        const progressEl = document.getElementById('checklistProgress');
-        if (progressEl) {
-            progressEl.textContent = `已完成：${checkedCount} / ${all.length} 項`;
+
+        const items = document.querySelectorAll('#checklist .check-item');
+        items.forEach(item => {
+            const key = item.getAttribute('data-key');
+            const checkbox = item.querySelector('input[type="checkbox"]');
+            const isChecked = Boolean(saved[key]);
+            checkbox.checked = isChecked;
+            item.classList.toggle('checked', isChecked);
+        });
+        updateChecklistProgress();
+    }
+
+    function toggleCheckItem(checkbox) {
+        const item = checkbox.closest('.check-item');
+        const key = item.getAttribute('data-key');
+        item.classList.toggle('checked', checkbox.checked);
+
+        let saved = {};
+        try {
+            saved = JSON.parse(localStorage.getItem(CHECKLIST_STORAGE_KEY) || '{}');
+        } catch (e) {
+            saved = {};
         }
+        saved[key] = checkbox.checked;
+        try {
+            localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(saved));
+        } catch (e) {}
+
+        updateChecklistProgress();
     }
 
     function resetChecklist() {
-        const all = document.querySelectorAll('.checklist-group input[type="checkbox"]');
-        all.forEach(cb => {
-            cb.checked = false;
-            const label = cb.closest('.check-item');
-            if (label) label.classList.remove('checked');
+        const items = document.querySelectorAll('#checklist .check-item');
+        items.forEach(item => {
+            const checkbox = item.querySelector('input[type="checkbox"]');
+            checkbox.checked = false;
+            item.classList.remove('checked');
         });
+        try {
+            localStorage.removeItem(CHECKLIST_STORAGE_KEY);
+        } catch (e) {}
+        updateChecklistProgress();
+    }
+
+    function updateChecklistProgress() {
+        const items = document.querySelectorAll('#checklist .check-item');
+        const checkedCount = document.querySelectorAll('#checklist .check-item input[type="checkbox"]:checked').length;
         const progressEl = document.getElementById('checklistProgress');
         if (progressEl) {
-            progressEl.textContent = `已完成：0 / ${all.length} 項`;
+            progressEl.textContent = `已完成：${checkedCount} / ${items.length} 項`;
         }
     }
 
+    // WMO 天氣代碼轉換為中文與圖示
+    function decodeWmoWeather(code) {
+        if (code === 0) return { icon: '☀️', text: '晴朗' };
+        if (code === 1) return { icon: '🌤️', text: '大致晴朗' };
+        if (code === 2) return { icon: '⛅', text: '多雲時晴' };
+        if (code === 3) return { icon: '☁️', text: '陰天多雲' };
+        if (code === 45 || code === 48) return { icon: '🌫️', text: '起霧' };
+        if ([51, 53, 55, 56, 57].includes(code)) return { icon: '🌦️', text: '毛毛雨' };
+        if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return { icon: '🌧️', text: '陣雨／降雨' };
+        if ([71, 73, 75, 77, 85, 86].includes(code)) return { icon: '❄️', text: '降雪' };
+        if ([95, 96, 99].includes(code)) return { icon: '⛈️', text: '雷陣雨' };
+        return { icon: '⛅', text: '多雲' };
+    }
+
+    // 自動連線日本氣象廳 (JMA via Open-Meteo) 更新 2026/12/10 - 12/12 天氣與瀨戶大橋風速
     async function fetchLatestJapanWeather() {
         const statusEl = document.getElementById('weatherSyncStatus');
-        const windAlertEl = document.getElementById('setoWindAlert');
         if (statusEl) {
-            statusEl.textContent = '⏳ 正在同步日本氣象廳（JMA）模型最新預報...';
+            statusEl.textContent = '⏳ 正在自動連線日本氣象廳（JMA）模型更新 12/10–12/12 最新預報...';
         }
 
-        try {
-            const url = 'https://api.open-meteo.com/v1/forecast?latitude=33.8392,34.6551&longitude=132.7657,133.9195&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FTokyo&start_date=2026-12-10&end_date=2026-12-12';
-            const res = await fetch(url);
-            if (!res.ok) throw new Error('Network response was not ok');
-            const data = await res.json();
+        const cities = [
+            { name: '丸龜', lat: 34.289, lon: 133.797 },
+            { name: '高知', lat: 33.559, lon: 133.531 },
+            { name: '松山', lat: 33.839, lon: 132.765 },
+            { name: '岡山', lat: 34.655, lon: 133.919 },
+            { name: '兒島(瀨戶大橋)', lat: 34.462, lon: 133.805 }
+        ];
 
-            const now = new Date();
-            const timeStr = now.toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' });
-            if (statusEl) {
-                statusEl.textContent = `✅ 已同步最新預報（更新時間：${timeStr}）— 既定行程時間軸維持不變`;
+        const lats = cities.map(c => c.lat).join(',');
+        const lons = cities.map(c => c.lon).join(',');
+        const url = `https://api.open-meteo.com/v1/jma?latitude=${lats}&longitude=${lons}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_gusts_10m_max&wind_speed_unit=ms&timezone=Asia%2FTokyo&start_date=2026-12-10&end_date=2026-12-12`;
+
+        try {
+            const res = await fetch(url);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const data = await res.json();
+            if (!Array.isArray(data) || data.length < 5) throw new Error('資料格式異常');
+
+            const getDay = (cityIdx, dayIdx) => {
+                const d = data[cityIdx].daily;
+                const w = decodeWmoWeather(d.weather_code[dayIdx]);
+                return {
+                    icon: w.icon,
+                    text: w.text,
+                    tmax: Math.round(d.temperature_2m_max[dayIdx]),
+                    tmin: Math.round(d.temperature_2m_min[dayIdx]),
+                    pop: d.precipitation_probability_max ? d.precipitation_probability_max[dayIdx] : null,
+                    gust: d.wind_gusts_10m_max ? Math.round(d.wind_gusts_10m_max[dayIdx]) : null
+                };
+            };
+
+            const marugameD1 = getDay(0, 0);
+            const kochiD1 = getDay(1, 0);
+            const kochiD2 = getDay(1, 1);
+            const matsuyamaD2 = getDay(2, 1);
+            const matsuyamaD3 = getDay(2, 2);
+            const okayamaD3 = getDay(3, 2);
+            const kojimaD3 = getDay(4, 2);
+
+            // 更新總覽卡片
+            document.getElementById('ov-d1-icon').textContent = `${marugameD1.icon} ${marugameD1.text}`;
+            document.getElementById('ov-d1-temp').innerHTML = `<strong>氣溫：</strong>高知 <strong>${kochiD1.tmin}°C – ${kochiD1.tmax}°C</strong> ／ 丸龜 <strong>${marugameD1.tmin}°C – ${marugameD1.tmax}°C</strong>`;
+            document.getElementById('ov-d1-desc').innerHTML = `<strong>最新預報：</strong>丸龜${marugameD1.text}${marugameD1.pop !== null ? `（降雨 ${marugameD1.pop}%）` : ''}、高知${kochiD1.text}${kochiD1.pop !== null ? `（降雨 ${kochiD1.pop}%）` : ''}。`;
+
+            document.getElementById('ov-d2-icon').textContent = `${matsuyamaD2.icon} ${matsuyamaD2.text}`;
+            document.getElementById('ov-d2-temp').innerHTML = `<strong>氣溫：</strong>高知 <strong>${kochiD2.tmin}°C – ${kochiD2.tmax}°C</strong> ／ 松山 <strong>${matsuyamaD2.tmin}°C – ${matsuyamaD2.tmax}°C</strong>`;
+            document.getElementById('ov-d2-desc').innerHTML = `<strong>最新預報：</strong>高知${kochiD2.text}${kochiD2.pop !== null ? `（降雨 ${kochiD2.pop}%）` : ''}；松山${matsuyamaD2.text}${matsuyamaD2.pop !== null ? `（降雨 ${matsuyamaD2.pop}%）` : ''}，晚間回大街道可順遊巨大聖誕樹與蜜柑犬燈飾。`;
+
+            document.getElementById('ov-d3-icon').textContent = `${okayamaD3.icon} ${okayamaD3.text}`;
+            document.getElementById('ov-d3-temp').innerHTML = `<strong>氣溫：</strong>松山 <strong>${matsuyamaD3.tmin}°C – ${matsuyamaD3.tmax}°C</strong> ／ 岡山 <strong>${okayamaD3.tmin}°C – ${okayamaD3.tmax}°C</strong>`;
+            document.getElementById('ov-d3-desc').innerHTML = `<strong>最新預報：</strong>松山${matsuyamaD3.text}${matsuyamaD3.pop !== null ? `（降雨 ${matsuyamaD3.pop}%）` : ''}、岡山${okayamaD3.text}${okayamaD3.pop !== null ? `（降雨 ${okayamaD3.pop}%）` : ''}${kojimaD3.gust !== null ? `；瀨戶大橋最大陣風約 <strong>${kojimaD3.gust} m/s</strong>` : ''}。`;
+
+            // 更新 Day 1 / Day 2 / Day 3 橫幅
+            const d1TextEl = document.getElementById('d1-weather-text');
+            if (d1TextEl) {
+                d1TextEl.innerHTML = `丸龜（${marugameD1.icon} ${marugameD1.text} <strong>${marugameD1.tmin}°C – ${marugameD1.tmax}°C</strong>${marugameD1.pop !== null ? `，降雨機率 ${marugameD1.pop}%` : ''}）・高知（${kochiD1.icon} ${kochiD1.text} <strong>${kochiD1.tmin}°C – ${kochiD1.tmax}°C</strong>${kochiD1.pop !== null ? `，降雨機率 ${kochiD1.pop}%` : ''}），傍晚逛弘人市場建議加件防風外套並隨身帶傘。`;
             }
 
-            if (Array.isArray(data) && data.length >= 2) {
-                const matsuyamaMaxWind = Math.max(...(data[0].daily?.wind_speed_10m_max || [0]));
-                const okayamaMaxWind = Math.max(...(data[1].daily?.wind_speed_10m_max || [0]));
-                const peakWind = Math.max(matsuyamaMaxWind, okayamaMaxWind);
-                if (windAlertEl && peakWind >= 45) {
-                    windAlertEl.style.display = 'block';
-                    windAlertEl.textContent = `⚠️ 偵測到沿海最大陣風約 ${Math.round(peakWind)} km/h，請留意瀨戶大橋線與高架路段列車運行公告。`;
-                } else if (windAlertEl) {
-                    windAlertEl.style.display = 'none';
+            const d2TextEl = document.getElementById('d2-weather-text');
+            if (d2TextEl) {
+                d2TextEl.innerHTML = `• <strong>上午高知（逛高知城・搭巴士）：</strong>${kochiD2.icon} ${kochiD2.text}（氣溫 <strong>${kochiD2.tmin}°C – ${kochiD2.tmax}°C</strong>${kochiD2.pop !== null ? `，降雨機率 ${kochiD2.pop}%` : ''}），08:30 提早散步走石垣步道非常涼爽舒適。<br>• <strong>下午～晚間松山（松山城・湯築城・道後溫泉）：</strong>${matsuyamaD2.icon} ${matsuyamaD2.text}（氣溫 <strong>${matsuyamaD2.tmin}°C – ${matsuyamaD2.tmax}°C</strong>${matsuyamaD2.pop !== null ? `，降雨機率 ${matsuyamaD2.pop}%` : ''}），15:50 抵達道後先去道後公園（湯築城跡）蓋章＋看護城河紅葉。`;
+            }
+
+            const d3TextEl = document.getElementById('d3-weather-text');
+            if (d3TextEl) {
+                d3TextEl.innerHTML = `• <strong>清晨松山（07:20 しおかぜ 8 號）：</strong>${matsuyamaD3.icon} ${matsuyamaD3.text}（<strong>${matsuyamaD3.tmin}°C – ${matsuyamaD3.tmax}°C</strong>${matsuyamaD3.pop !== null ? `，降雨機率 ${matsuyamaD3.pop}%` : ''}）${kojimaD3.gust !== null ? `，兒島／瀨戶大橋陣風約 <strong>${kojimaD3.gust} m/s</strong>` : ''}，坐左側 D/E 席靠窗可順賞瀨戶內海晨光朝霞。<br>• <strong>白天岡山（10:00 抵）：</strong>${okayamaD3.icon} ${okayamaD3.text}（<strong>氣溫 ${okayamaD3.tmin}°C – ${okayamaD3.tmax}°C</strong>${okayamaD3.pop !== null ? `，降雨機率 ${okayamaD3.pop}%` : ''}），10:15–11:50 可從容逛岡山城天守閣＋蓋第 5 枚百名城章，早晨偏冷請穿暖並戴圍巾。`;
+            }
+
+            // 瀨戶大橋陣風自動警示（>= 15 m/s 時亮起紅框提醒）
+            const windMsg = `⚠️ 瀨戶大橋風速自動提醒：12/12 兒島一帶預報最大陣風約 ${kojimaD3.gust} m/s（已達強風警戒門檻），12/12 早晨出門前請務必點開「JR 四國運行情報」確認瀨戶大橋線是否停駛，必要時改搭高速巴士 Madonna Express！`;
+            ['setoWindAlert', 'd3WindAlert'].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                if (kojimaD3.gust !== null && kojimaD3.gust >= 15) {
+                    el.textContent = windMsg;
+                    el.style.display = 'block';
+                } else {
+                    el.style.display = 'none';
                 }
+            });
+
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            if (statusEl) {
+                statusEl.innerHTML = `✅ <strong>已自動同步日本氣象廳（JMA）最新預報</strong>（更新時間：${hh}:${mm}）`;
             }
         } catch (err) {
             if (statusEl) {
-                statusEl.textContent = 'ℹ️ 目前顯示預載天氣參考資訊（可點右側「每小時預報」或「JR 運行情報」查詢即時動態）';
+                statusEl.innerHTML = `ℹ️ 目前為離線模式或暫無即時連線，已顯示最新預存預報數據（可點右側按鈕重試）`;
             }
         }
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', () => {
+        loadChecklistState();
         fetchLatestJapanWeather();
     });
 </script>
+
 </body>
 </html>
+
 
 
 
